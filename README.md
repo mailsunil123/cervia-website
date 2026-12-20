@@ -11,7 +11,8 @@ Live at [cervia.ai](https://cervia.ai).
 | `public/` icons: `favicon.ico`, `favicon.svg`, `favicon-32.png`, `apple-touch-icon.png`, `icon-192.png`, `icon-512.png` | Spark C logo icons |
 | `public/site.webmanifest` | App/home-screen icon settings |
 | `design/` | Source design files (home page and logo explorations) |
-| `server.js`, `package.json` | Small Express server for GoDaddy Node.js Hosting |
+| `server.js`, `package.json` | Express server for GoDaddy Node.js Hosting (serves `public/`, handles the contact form) |
+| `src/server/email.js` | GoDaddy email gateway helper |
 | `tools/build_site.py` | Rebuilds `index.html` from `design/Main.dc.html` |
 
 ## Deploying
@@ -24,7 +25,12 @@ The site is plain HTML — no build step needed to host it.
 
 ## Contact form
 
-The form opens the visitor's email app with a message to support@cervia.ai.
+The form posts to `/api/contact` in `server.js`, which sends the message through GoDaddy Node.js Hosting's built-in email gateway (`src/server/email.js`). Replies go straight to the visitor (Reply-To).
+
+**Required setting:** in the Node.js Hosting app, add the environment variable
+`CONTACT_FORM_RECIPIENT_EMAIL` = `support@cervia.ai`. Without it the form shows an error and asks visitors to email support@cervia.ai directly.
+
+Spam protection: a hidden honeypot field and a limit of 5 messages per visitor per 10 minutes.
 
 ## Rebuilding after a design change
 
