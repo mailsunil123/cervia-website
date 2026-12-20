@@ -55,16 +55,65 @@ body = body.replace('<input type="text" placeholder="Jane Smith"', '<input type=
 body = body.replace('<input type="email" placeholder="jane@company.com"', '<input type="email" name="email" required placeholder="jane@company.com"', 1)
 body = body.replace('<input type="text" placeholder="Company name (optional)"', '<input type="text" name="company" placeholder="Company name (optional)"', 1)
 body = body.replace('<textarea rows="5"', '<textarea name="message" required rows="5"', 1)
-body = body.replace('<button type="button"', '<button type="submit"', 1)
+body = body.replace('<button type="button"', '<button type="submit" id="contact-submit"', 1)
+# Hidden honeypot field (bots fill it, people never see it) and a status line under the button.
+body = body.replace('<form id="contact-form" style="', '<form id="contact-form" novalidate style="', 1)
+body = body.replace('<button type="submit" id="contact-submit"',
+    '<div aria-hidden="true" style="position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden"><label>Website<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>\n'
+    '<button type="submit" id="contact-submit"', 1)
+body = re.sub(r'(<button type="submit" id="contact-submit".*?</button>)',
+    r'\1\n<p id="contact-status" role="status" aria-live="polite" style="display:none;margin:0;font-size:15px;line-height:1.5;padding:12px 14px;border-radius:10px"></p>',
+    body, count=1, flags=re.S)
 
 script = """<script>
-document.getElementById('contact-form').addEventListener('submit', function (e) {
-  e.preventDefault();
-  var f = e.target;
-  var subject = 'Project enquiry from ' + f.name.value + (f.company.value ? ' (' + f.company.value + ')' : '');
-  var text = f.message.value + '\\n\\n' + f.name.value + '\\n' + f.email.value + (f.company.value ? '\\n' + f.company.value : '');
-  window.location.href = 'mailto:support@cervia.ai?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(text);
-});
+(function () {
+  var form = document.getElementById('contact-form');
+  var btn = document.getElementById('contact-submit');
+  var status = document.getElementById('contact-status');
+  function show(ok, msg) {
+    status.style.display = 'block';
+    status.style.background = ok ? '#E8F6EE' : '#FDECEC';
+    status.style.color = ok ? '#14532D' : '#7F1D1D';
+    status.textContent = msg;
+  }
+  form.addEventListener('submit', async function (e) {
+    e.preventDefault();
+    var f = form.elements;
+    if (!f.name.value.trim() || !f.email.value.trim() || !f.message.value.trim()) {
+      show(false, 'Please fill in your name, email and message.');
+      return;
+    }
+    if (!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(f.email.value.trim())) {
+      show(false, 'Please enter a valid email address.');
+      return;
+    }
+    btn.disabled = true; btn.style.opacity = '0.6'; btn.textContent = 'Sending…';
+    try {
+      var res = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({
+          name: f.name.value, email: f.email.value, company: f.company.value,
+          message: f.message.value, website: f.website.value
+        })
+      });
+      var data = {};
+      try { data = await res.json(); } catch (_) {}
+      if (res.ok && data.success) {
+        form.reset();
+        show(true, 'Thanks! Your message has been sent. We will reply within one business day.');
+      } else if (res.status === 400 || res.status === 429) {
+        show(false, data.error || 'Please check the form and try again.');
+      } else {
+        show(false, 'Sorry, we could not send your message. Please email us at support@cervia.ai.');
+      }
+    } catch (err) {
+      show(false, 'Sorry, we could not send your message. Please email us at support@cervia.ai.');
+    } finally {
+      btn.disabled = false; btn.style.opacity = ''; btn.textContent = 'Send message';
+    }
+  });
+})();
 </script>"""
 
 page = f"""<!doctype html>

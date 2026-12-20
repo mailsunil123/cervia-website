@@ -215,14 +215,16 @@ Featured service</p>
 <p style="font-size: 17px; line-height: 1.65; color: #4A4F57">Tell us what you’re building or where you’re stuck. We’ll reply within one business day with next steps — no obligation.</p>
 <a href="mailto:support@cervia.ai" style="font-size: 20px; font-weight: 600; color: #2B4DE0">support@cervia.ai</a>
 </div>
-<form id="contact-form" style="flex: 1 1 520px; min-width: 0; background: #FFFFFF; border: 1px solid #E2E2DC; border-radius: 20px; padding: 32px; display: flex; flex-direction: column; gap: 18px">
+<form id="contact-form" novalidate style="flex: 1 1 520px; min-width: 0; background: #FFFFFF; border: 1px solid #E2E2DC; border-radius: 20px; padding: 32px; display: flex; flex-direction: column; gap: 18px">
 <div style="display: flex; flex-wrap: wrap; gap: 18px">
 <label style="flex: 1 1 200px; display: flex; flex-direction: column; gap: 8px; font-size: 14px; font-weight: 600">Name<input type="text" name="name" required placeholder="Jane Smith" style="padding: 14px; border: 1px solid #C9C9C1; border-radius: 10px; font-size: 15px; background: #FBFBF9"></label>
 <label style="flex: 1 1 200px; display: flex; flex-direction: column; gap: 8px; font-size: 14px; font-weight: 600">Email<input type="email" name="email" required placeholder="jane@company.com" style="padding: 14px; border: 1px solid #C9C9C1; border-radius: 10px; font-size: 15px; background: #FBFBF9"></label>
 </div>
 <label style="display: flex; flex-direction: column; gap: 8px; font-size: 14px; font-weight: 600">Company<input type="text" name="company" placeholder="Company name (optional)" style="padding: 14px; border: 1px solid #C9C9C1; border-radius: 10px; font-size: 15px; background: #FBFBF9"></label>
 <label style="display: flex; flex-direction: column; gap: 8px; font-size: 14px; font-weight: 600">How can we help?<textarea name="message" required rows="5" placeholder="A few lines about your project, timeline and budget" style="padding: 14px; border: 1px solid #C9C9C1; border-radius: 10px; font-size: 15px; background: #FBFBF9; resize: vertical"></textarea></label>
-<button type="submit" style="align-self: flex-start; background: #2B4DE0; color: #FFFFFF; border: none; padding: 16px 28px; border-radius: 12px; font-weight: 600; font-size: 16px; cursor: pointer; font-family: Inter, sans-serif">Send message</button>
+<div aria-hidden="true" style="position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden"><label>Website<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+<button type="submit" id="contact-submit" style="align-self: flex-start; background: #2B4DE0; color: #FFFFFF; border: none; padding: 16px 28px; border-radius: 12px; font-weight: 600; font-size: 16px; cursor: pointer; font-family: Inter, sans-serif">Send message</button>
+<p id="contact-status" role="status" aria-live="polite" style="display:none;margin:0;font-size:15px;line-height:1.5;padding:12px 14px;border-radius:10px"></p>
 </form>
 </section>
 
@@ -237,13 +239,54 @@ Featured service</p>
 </footer>
 </div>
 <script>
-document.getElementById('contact-form').addEventListener('submit', function (e) {
-  e.preventDefault();
-  var f = e.target;
-  var subject = 'Project enquiry from ' + f.name.value + (f.company.value ? ' (' + f.company.value + ')' : '');
-  var text = f.message.value + '\n\n' + f.name.value + '\n' + f.email.value + (f.company.value ? '\n' + f.company.value : '');
-  window.location.href = 'mailto:support@cervia.ai?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(text);
-});
+(function () {
+  var form = document.getElementById('contact-form');
+  var btn = document.getElementById('contact-submit');
+  var status = document.getElementById('contact-status');
+  function show(ok, msg) {
+    status.style.display = 'block';
+    status.style.background = ok ? '#E8F6EE' : '#FDECEC';
+    status.style.color = ok ? '#14532D' : '#7F1D1D';
+    status.textContent = msg;
+  }
+  form.addEventListener('submit', async function (e) {
+    e.preventDefault();
+    var f = form.elements;
+    if (!f.name.value.trim() || !f.email.value.trim() || !f.message.value.trim()) {
+      show(false, 'Please fill in your name, email and message.');
+      return;
+    }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.email.value.trim())) {
+      show(false, 'Please enter a valid email address.');
+      return;
+    }
+    btn.disabled = true; btn.style.opacity = '0.6'; btn.textContent = 'Sending…';
+    try {
+      var res = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({
+          name: f.name.value, email: f.email.value, company: f.company.value,
+          message: f.message.value, website: f.website.value
+        })
+      });
+      var data = {};
+      try { data = await res.json(); } catch (_) {}
+      if (res.ok && data.success) {
+        form.reset();
+        show(true, 'Thanks! Your message has been sent. We will reply within one business day.');
+      } else if (res.status === 400 || res.status === 429) {
+        show(false, data.error || 'Please check the form and try again.');
+      } else {
+        show(false, 'Sorry, we could not send your message. Please email us at support@cervia.ai.');
+      }
+    } catch (err) {
+      show(false, 'Sorry, we could not send your message. Please email us at support@cervia.ai.');
+    } finally {
+      btn.disabled = false; btn.style.opacity = ''; btn.textContent = 'Send message';
+    }
+  });
+})();
 </script>
 </body>
 </html>
