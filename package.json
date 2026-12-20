@@ -1,0 +1,17 @@
+{
+  "name": "cervia-website",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Cervia marketing website (cervia.ai)",
+  "main": "server.js",
+  "scripts": {
+    "build": "echo build",
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "express": "^4.18.0"
+  }
+}
