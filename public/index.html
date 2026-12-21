@@ -214,7 +214,7 @@ Featured service</p>
 <p style="font-size: 14px; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; color: #2B4DE0">Contact</p>
 <h2 style="font-size: 44px; line-height: 1.1; letter-spacing: -1.2px; font-weight: 600">Let’s talk about your project.</h2>
 <p style="font-size: 17px; line-height: 1.65; color: #4A4F57">Tell us what you’re building or where you’re stuck. We’ll reply within one business day with next steps — no obligation.</p>
-<a href="mailto:support@cervia.ai" style="font-size: 20px; font-weight: 600; color: #2B4DE0">support@cervia.ai</a>
+<a href="mailto:support@cervia.ai?subject=Enquiry%20from%20cervia.ai" style="font-size: 20px; font-weight: 600; color: #2B4DE0">support@cervia.ai</a>
 </div>
 <form id="contact-form" novalidate style="flex: 1 1 520px; min-width: 0; background: #FFFFFF; border: 1px solid #E2E2DC; border-radius: 20px; padding: 32px; display: flex; flex-direction: column; gap: 18px">
 <div style="display: flex; flex-wrap: wrap; gap: 18px">
@@ -235,7 +235,7 @@ Featured service</p>
 <span style="display: flex; align-items: center; gap: 6px; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 18px; letter-spacing: -0.5px; color: #0E1116"><svg width="26" height="26" viewBox="0 0 48 48" aria-hidden="true"><path d="M35.3 12.7 A16 16 0 1 0 35.3 35.3" stroke="#0E1116" stroke-width="5.5" fill="none" stroke-linecap="round"></path><path d="M39 17 L40.8 22.2 L46 24 L40.8 25.8 L39 31 L37.2 25.8 L32 24 L37.2 22.2 Z" fill="#2B4DE0"></path></svg>Cervia</span>
 <p>© 2026 Cervia. All rights reserved.</p>
 </div>
-<div style="display: flex; flex-wrap: wrap; gap: 12px 24px"><a href="#services" style="color: #5D626B">Services</a><a href="#process" style="color: #5D626B">Process</a><a href="#contact" style="color: #5D626B">Contact us</a><a href="mailto:support@cervia.ai" style="color: #5D626B">support@cervia.ai</a></div>
+<div style="display: flex; flex-wrap: wrap; gap: 12px 24px"><a href="#services" style="color: #5D626B">Services</a><a href="#process" style="color: #5D626B">Process</a><a href="#contact" style="color: #5D626B">Contact us</a><a href="mailto:support@cervia.ai?subject=Enquiry%20from%20cervia.ai" style="color: #5D626B">support@cervia.ai</a></div>
 </div>
 </footer>
 </div>
@@ -244,11 +244,23 @@ Featured service</p>
   var form = document.getElementById('contact-form');
   var btn = document.getElementById('contact-submit');
   var status = document.getElementById('contact-status');
+  var MAILTO = 'mailto:support@cervia.ai?subject=Enquiry%20from%20cervia.ai';
   function show(ok, msg) {
     status.style.display = 'block';
     status.style.background = ok ? '#E8F6EE' : '#FDECEC';
     status.style.color = ok ? '#14532D' : '#7F1D1D';
-    status.textContent = msg;
+    status.textContent = '';
+    // Turn any mention of the support address into a clickable email link.
+    var parts = msg.split('support@cervia.ai');
+    parts.forEach(function (part, i) {
+      status.appendChild(document.createTextNode(part));
+      if (i < parts.length - 1) {
+        var a = document.createElement('a');
+        a.href = MAILTO; a.textContent = 'support@cervia.ai';
+        a.style.color = 'inherit'; a.style.fontWeight = '600'; a.style.textDecoration = 'underline';
+        status.appendChild(a);
+      }
+    });
   }
   form.addEventListener('submit', async function (e) {
     e.preventDefault();
@@ -286,6 +298,25 @@ Featured service</p>
     } finally {
       btn.disabled = false; btn.style.opacity = ''; btn.textContent = 'Send message';
     }
+  });
+})();
+// Email links: open the visitor's email app AND copy the address, for people who use webmail.
+(function () {
+  var toast = document.createElement('div');
+  toast.setAttribute('role', 'status');
+  toast.setAttribute('aria-live', 'polite');
+  toast.style.cssText = 'position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#0E1116;color:#fff;padding:12px 18px;border-radius:10px;font:500 14px Inter,sans-serif;box-shadow:0 10px 30px rgba(0,0,0,.25);z-index:100;display:none;max-width:90vw;text-align:center';
+  document.body.appendChild(toast);
+  var timer;
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href^="mailto:support@cervia.ai"]');
+    if (!a || !navigator.clipboard) return;
+    navigator.clipboard.writeText('support@cervia.ai').then(function () {
+      toast.textContent = 'Email address copied: support@cervia.ai';
+      toast.style.display = 'block';
+      clearTimeout(timer);
+      timer = setTimeout(function () { toast.style.display = 'none'; }, 3500);
+    }).catch(function () {});
   });
 })();
 </script>

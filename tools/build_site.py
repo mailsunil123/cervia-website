@@ -70,11 +70,23 @@ script = """<script>
   var form = document.getElementById('contact-form');
   var btn = document.getElementById('contact-submit');
   var status = document.getElementById('contact-status');
+  var MAILTO = 'mailto:support@cervia.ai?subject=Enquiry%20from%20cervia.ai';
   function show(ok, msg) {
     status.style.display = 'block';
     status.style.background = ok ? '#E8F6EE' : '#FDECEC';
     status.style.color = ok ? '#14532D' : '#7F1D1D';
-    status.textContent = msg;
+    status.textContent = '';
+    // Turn any mention of the support address into a clickable email link.
+    var parts = msg.split('support@cervia.ai');
+    parts.forEach(function (part, i) {
+      status.appendChild(document.createTextNode(part));
+      if (i < parts.length - 1) {
+        var a = document.createElement('a');
+        a.href = MAILTO; a.textContent = 'support@cervia.ai';
+        a.style.color = 'inherit'; a.style.fontWeight = '600'; a.style.textDecoration = 'underline';
+        status.appendChild(a);
+      }
+    });
   }
   form.addEventListener('submit', async function (e) {
     e.preventDefault();
@@ -112,6 +124,25 @@ script = """<script>
     } finally {
       btn.disabled = false; btn.style.opacity = ''; btn.textContent = 'Send message';
     }
+  });
+})();
+// Email links: open the visitor's email app AND copy the address, for people who use webmail.
+(function () {
+  var toast = document.createElement('div');
+  toast.setAttribute('role', 'status');
+  toast.setAttribute('aria-live', 'polite');
+  toast.style.cssText = 'position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#0E1116;color:#fff;padding:12px 18px;border-radius:10px;font:500 14px Inter,sans-serif;box-shadow:0 10px 30px rgba(0,0,0,.25);z-index:100;display:none;max-width:90vw;text-align:center';
+  document.body.appendChild(toast);
+  var timer;
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href^="mailto:support@cervia.ai"]');
+    if (!a || !navigator.clipboard) return;
+    navigator.clipboard.writeText('support@cervia.ai').then(function () {
+      toast.textContent = 'Email address copied: support@cervia.ai';
+      toast.style.display = 'block';
+      clearTimeout(timer);
+      timer = setTimeout(function () { toast.style.display = 'none'; }, 3500);
+    }).catch(function () {});
   });
 })();
 </script>"""
