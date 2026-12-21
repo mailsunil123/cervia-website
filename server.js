@@ -52,13 +52,15 @@ app.post('/api/contact', async (req, res) => {
   }
 
   try {
-    await sendEmail({
+    const { messageId } = await sendEmail({
       to: recipient,
       replyTo: email, // reply goes straight to the visitor
       subject: `Website enquiry: ${name}${company ? ` (${company})` : ''}`.replace(/[\r\n]+/g, ' '),
       text: `New message from the cervia.ai contact form\n\nName: ${name}\nEmail: ${email}\nCompany: ${company || '-'}\n\n${message}`,
       // No html field: user input is never interpolated into HTML.
     });
+    // Logged for tracing in the Node.js Hosting logs (and for GoDaddy support).
+    console.log('email.contact_form.sent', { messageId, recipientDomain: recipient.split('@')[1] });
     res.json({ success: true });
   } catch (error) {
     console.error('email.send.failed', error);
