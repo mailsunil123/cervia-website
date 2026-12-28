@@ -13,6 +13,8 @@ Live at [cervia.ai](https://cervia.ai).
 | `design/` | Source design files (home page and logo explorations) |
 | `server.js`, `package.json` | Express server for GoDaddy Node.js Hosting (serves `public/`, handles the contact form) |
 | `src/server/email.js` | GoDaddy email gateway helper |
+| `public/knowledge-base/index.html` | Knowledge base: common system problems in problem → solution format |
+| `tools/build_kb.py` | Builds the knowledge base page; articles live at the top of this file |
 | `tools/build_site.py` | Rebuilds `index.html` from `design/Main.dc.html` |
 
 ## Deploying
@@ -36,4 +38,12 @@ Spam protection: a hidden honeypot field and a limit of 5 messages per visitor p
 
 ```bash
 python3 tools/build_site.py design/Main.dc.html public
+```
+
+## Knowledge base
+
+Articles are defined in `tools/build_kb.py` (problem, signs, solution, watch-outs). To add or edit one, change the list and run:
+
+```bash
+python3 tools/build_kb.py public
 ```

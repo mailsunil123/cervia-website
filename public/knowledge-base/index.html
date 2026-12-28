@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Knowledge base — Common system problems and how to fix them | Cervia</title>
+<meta name="description" content="Plain-English answers to the problems growing software systems run into — slow pages, outages, double charges and out-of-date data — with the fix and the trade-offs of each.">
+<meta property="og:title" content="Cervia knowledge base: common system problems and how to fix them">
+<meta property="og:description" content="Slow pages, outages, double charges, stale data — the problem, the fix, and what to watch out for.">
+<meta property="og:image" content="https://cervia.ai/icon-512.png">
+<meta name="theme-color" content="#0E1116">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+html{scroll-behavior:smooth}@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+body{margin:0;background:#F6F6F3;font-family:Inter,sans-serif;color:#0E1116}
+a{color:#0E1116;text-decoration:none}a:hover{color:#2B4DE0}
+h1,h2,h3{font-family:'Space Grotesk',sans-serif;margin:0}p{margin:0}
+.wrap{max-width:1200px;margin:0 auto;padding:0 32px}
+header{position:sticky;top:0;z-index:50;background:#F6F6F3;border-bottom:1px solid #E2E2DC}
+header nav{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;padding:20px 0}
+.brand{display:flex;align-items:center;gap:8px;font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:26px;letter-spacing:-.8px}
+.links{display:flex;flex-wrap:wrap;align-items:center;gap:28px;font-size:15px;font-weight:500}
+.links .cta{background:#0E1116;color:#fff;padding:12px 20px;border-radius:10px}.links .cta:hover{color:#fff;opacity:.9}
+.links .current{color:#2B4DE0}
+.hero{padding:72px 0 40px;display:flex;flex-direction:column;gap:20px;max-width:820px}
+.eyebrow{font-size:14px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:#2B4DE0}
+.hero h1{font-size:56px;line-height:1.05;letter-spacing:-1.8px;font-weight:600}
+.hero p{font-size:19px;line-height:1.6;color:#4A4F57}
+.principle{margin-top:8px;background:#fff;border:1px solid #E2E2DC;border-left:0;border-radius:14px;padding:18px 22px;font-size:16px;line-height:1.6;color:#33373D}
+.principle strong{color:#0E1116}
+.tools{position:sticky;top:85px;z-index:40;background:#F6F6F3;padding:16px 0;border-bottom:1px solid #E2E2DC;display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.tools label{position:absolute;left:-9999px}
+#kb-search{flex:1 1 260px;min-width:0;box-sizing:border-box;padding:13px 16px;border:1px solid #C9C9C1;border-radius:10px;font:inherit;font-size:15px;background:#fff}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.kb-chip{font:inherit;font-size:14px;font-weight:500;padding:10px 14px;border-radius:999px;border:1px solid #C9C9C1;background:#fff;color:#0E1116;cursor:pointer;min-height:44px}
+.kb-chip.is-active{background:#0E1116;color:#fff;border-color:#0E1116}
+.layout{display:flex;flex-wrap:wrap;gap:48px;padding:40px 0 80px}
+.toc{flex:0 0 230px;align-self:flex-start;position:sticky;top:170px}
+.toc p{font-size:13px;font-weight:600;letter-spacing:1.2px;text-transform:uppercase;color:#5D626B;margin-bottom:12px}
+.toc ol{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:9px;font-size:14.5px;color:#4A4F57}
+.content{flex:999 1 560px;min-width:0;display:flex;flex-direction:column;gap:56px}
+.kb-group-head{display:flex;flex-direction:column;gap:6px;margin-bottom:20px}
+.kb-group-head h2{font-size:32px;letter-spacing:-.8px;font-weight:600}
+.kb-group-head p{color:#4A4F57;font-size:16px}
+.kb-grid{display:flex;flex-direction:column;gap:20px}
+.kb-card{scroll-margin-top:180px;background:#fff;border:1px solid #E2E2DC;border-radius:18px;padding:28px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 28px}
+.kb-card h3{grid-column:1/-1;font-size:24px;letter-spacing:-.4px;font-weight:600}
+.kb-problem,.kb-solution{grid-column:1/-1}
+.kb-card p,.kb-card li{font-size:15.5px;line-height:1.6;color:#33373D}
+.kb-card ul{margin:6px 0 0;padding-left:20px;display:flex;flex-direction:column;gap:6px}
+.kb-label{display:inline-block;font-size:12px;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:#5D626B;margin-bottom:6px}
+.kb-label-problem{color:#A4322B}.kb-label-solution{color:#1E7A46}.kb-label-watch{color:#8A5A00}
+.kb-problem p{font-size:17px;color:#0E1116;font-weight:500}
+.kb-solution{background:#F2F8F4;border-radius:12px;padding:16px 18px}
+.kb-watch{background:#FBF6EA;border-radius:12px;padding:16px 18px}
+.kb-signs{background:#F6F6F3;border-radius:12px;padding:16px 18px}
+.empty{display:none;padding:40px;text-align:center;color:#4A4F57;background:#fff;border:1px dashed #C9C9C1;border-radius:18px}
+.cta-band{background:#0E1116;color:#F6F6F3}
+.cta-band .wrap{padding:72px 32px;display:flex;flex-wrap:wrap;gap:24px;align-items:center;justify-content:space-between}
+.cta-band h2{font-size:36px;letter-spacing:-1px;font-weight:600;max-width:640px}
+.cta-band p{color:#B5BAC3;font-size:17px;margin-top:10px;max-width:640px;line-height:1.6}
+.cta-band a.btn{background:#2B4DE0;color:#fff;padding:16px 26px;border-radius:12px;font-weight:600}
+footer .wrap{padding:32px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;font-size:14px;color:#5D626B}
+footer a{color:#5D626B}
+.foot-links{display:flex;flex-wrap:wrap;gap:12px 24px}
+@media (max-width: 760px){
+  .wrap{padding:0 20px}
+  .links a:not(.cta){display:none}
+  .hero{padding:48px 0 28px}.hero h1{font-size:38px;letter-spacing:-1px}
+  .tools{position:static;flex-wrap:nowrap;flex-direction:column;align-items:stretch}
+  .chips{display:flex;flex-wrap:nowrap;gap:8px;overflow-x:auto;padding-bottom:4px;-webkit-overflow-scrolling:touch}
+  .kb-chip{flex:0 0 auto}
+  #kb-search{flex:0 0 auto}
+  .kb-card{scroll-margin-top:100px}
+  .toc{display:none}
+  .kb-card{grid-template-columns:minmax(0,1fr);padding:22px}
+  .cta-band .wrap{padding:56px 20px}
+}
+</style>
+</head>
+<body>
+<header><div class="wrap"><nav aria-label="Main">
+<a href="/" class="brand" aria-label="Cervia home"><svg width="38" height="38" viewBox="0 0 48 48" aria-hidden="true"><path d="M35.3 12.7 A16 16 0 1 0 35.3 35.3" stroke="#0E1116" stroke-width="5.5" fill="none" stroke-linecap="round"></path><path d="M39 17 L40.8 22.2 L46 24 L40.8 25.8 L39 31 L37.2 25.8 L32 24 L37.2 22.2 Z" fill="#2B4DE0"></path></svg>Cervia</a>
+<div class="links">
+<a href="/#services">Services</a><a href="/#ai">AI &amp; automation</a><a href="/#process">How we work</a><a href="/knowledge-base/" class="current" aria-current="page">Knowledge base</a>
+<a href="/#contact" class="cta">Contact us</a>
+</div></nav></div></header>
+
+<main>
+<div class="wrap">
+<div class="hero">
+<p class="eyebrow">Knowledge base</p>
+<h1>Common system problems, and how to fix them.</h1>
+<p>As software grows, the same problems show up again and again: slow pages, outages, double charges, data that doesn't match. Here's each one in plain English: what it looks like, the usual fix, and what that fix can break.</p>
+<p class="principle"><strong>Our rule of thumb:</strong> diagnose before you fix. Every solution here adds new moving parts, so we always start by finding out <em>why</em> something is slow or failing, and reach for the simplest fix that solves it.</p>
+</div>
+
+<div class="tools" role="search">
+<label for="kb-search">Search the knowledge base</label>
+<input id="kb-search" type="search" placeholder="Search problems, e.g. “double charge”, “slow pages”…" autocomplete="off">
+<div class="chips"><button type="button" class="kb-chip is-active" data-filter="all" aria-pressed="true">All topics</button><button type="button" class="kb-chip" data-filter="traffic" aria-pressed="false">Traffic</button><button type="button" class="kb-chip" data-filter="data" aria-pressed="false">Data</button><button type="button" class="kb-chip" data-filter="background" aria-pressed="false">Background work</button><button type="button" class="kb-chip" data-filter="failure" aria-pressed="false">Failures</button><button type="button" class="kb-chip" data-filter="agreement" aria-pressed="false">Consistency</button></div>
+</div>
+
+<div class="layout">
+<nav class="toc" aria-label="All topics"><p>All topics</p><ol><li><a href="#load-balancing">Load balancing</a></li><li><a href="#cdn">Content delivery networks (CDN)</a></li><li><a href="#rate-limiting">Rate limiting</a></li><li><a href="#caching">Caching</a></li><li><a href="#replication">Database replication</a></li><li><a href="#sharding">Sharding</a></li><li><a href="#message-queues">Message queues</a></li><li><a href="#delivery-semantics">Delivery guarantees</a></li><li><a href="#fault-tolerance">Fault tolerance</a></li><li><a href="#idempotency">Idempotency (preventing double actions)</a></li><li><a href="#cap-theorem">The CAP trade-off</a></li><li><a href="#consistency-models">Consistency models</a></li><li><a href="#leader-election">Leader election</a></li></ol></nav>
+<div class="content">
+<section class="kb-group" data-group="traffic" aria-labelledby="g-traffic"><div class="kb-group-head"><h2 id="g-traffic">Handling traffic</h2><p>When more people use your product than one server can handle.</p></div><div class="kb-grid">
+<article class="kb-card" id="load-balancing" data-group="traffic" data-search="load balancing your site slows to a crawl at busy times, and if the one server running it goes down, everything goes down with it. run several identical copies of your application and put a load balancer in front of them. it spreads incoming requests across the copies and uses health checks to stop sending traffic to any copy that fails, so you can also add capacity by simply adding servers. response times climb as traffic grows cpu on a single server sits near 100% any restart or deploy means downtime if login sessions or uploads are stored on one server, users get logged out when they land on another. keep servers stateless and store sessions in a shared store. the load balancer itself must not become the new single point of failure. use a managed, redundant one. more servers won&#x27;t help if the real bottleneck is the database behind them.">
+  <h3><a href="#load-balancing">Load balancing</a></h3>
+  <div class="kb-problem"><span class="kb-label kb-label-problem">The problem</span><p>Your site slows to a crawl at busy times, and if the one server running it goes down, everything goes down with it.</p></div>
+  <div class="kb-solution"><span class="kb-label kb-label-solution">The solution</span><p>Run several identical copies of your application and put a load balancer in front of them. It spreads incoming requests across the copies and uses health checks to stop sending traffic to any copy that fails, so you can also add capacity by simply adding servers.</p></div>
+  <div class="kb-signs"><span class="kb-label">Signs you have it</span><ul><li>Response times climb as traffic grows</li><li>CPU on a single server sits near 100%</li><li>Any restart or deploy means downtime</li></ul></div>
+  <div class="kb-watch"><span class="kb-label kb-label-watch">Watch out for</span><ul><li>If login sessions or uploads are stored on one server, users get logged out when they land on another. Keep servers stateless and store sessions in a shared store.</li><li>The load balancer itself must not become the new single point of failure. Use a managed, redundant one.</li><li>More servers won&#x27;t help if the real bottleneck is the database behind them.</li></ul></div>
+</article>
+<article class="kb-card" id="cdn" data-group="traffic" data-search="content delivery networks (cdn) pages, images and downloads load slowly for customers far from your servers, and your servers spend their time sending the same files over and over. serve static files (images, css, javascript, video) from a cdn, a network of servers around the world that keeps copies close to your users. your own servers only handle the requests that really need them. slow page loads in some countries but not others most traffic is images, scripts or video bandwidth bills keep rising visitors may see an old version after you deploy. give files versioned names (app.3f2a.js) so new releases are picked up immediately. never cache personalised pages (accounts, carts) for everyone, or one customer may see another&#x27;s data. a cdn speeds up delivery, not a slow application. fix slow pages at the source too.">
+  <h3><a href="#cdn">Content delivery networks (CDN)</a></h3>
+  <div class="kb-problem"><span class="kb-label kb-label-problem">The problem</span><p>Pages, images and downloads load slowly for customers far from your servers, and your servers spend their time sending the same files over and over.</p></div>
+  <div class="kb-solution"><span class="kb-label kb-label-solution">The solution</span><p>Serve static files (images, CSS, JavaScript, video) from a CDN, a network of servers around the world that keeps copies close to your users. Your own servers only handle the requests that really need them.</p></div>
+  <div class="kb-signs"><span class="kb-label">Signs you have it</span><ul><li>Slow page loads in some countries but not others</li><li>Most traffic is images, scripts or video</li><li>Bandwidth bills keep rising</li></ul></div>
+  <div class="kb-watch"><span class="kb-label kb-label-watch">Watch out for</span><ul><li>Visitors may see an old version after you deploy. Give files versioned names (app.3f2a.js) so new releases are picked up immediately.</li><li>Never cache personalised pages (accounts, carts) for everyone, or one customer may see another&#x27;s data.</li><li>A CDN speeds up delivery, not a slow application. Fix slow pages at the source too.</li></ul></div>
+</article>
+<article class="kb-card" id="rate-limiting" data-group="traffic" data-search="rate limiting one customer&#x27;s script, a scraper or an attacker floods your service with requests, and everyone else&#x27;s experience suffers. limit how many requests each user, api key or ip address can make in a given time, for example 100 per minute. requests over the limit get a clear “too many requests” answer with a time to retry, instead of slowing the whole system down. sudden traffic spikes from a few ips or api keys login pages hit by thousands of password attempts costs jump with no matching rise in real customers many people in one office can share an ip address. limit by account or api key where you can. with several servers, the counters must be shared (for example in redis), or each server enforces its own separate limit. set limits from real usage data, so normal busy customers are never blocked.">
+  <h3><a href="#rate-limiting">Rate limiting</a></h3>
+  <div class="kb-problem"><span class="kb-label kb-label-problem">The problem</span><p>One customer&#x27;s script, a scraper or an attacker floods your service with requests, and everyone else&#x27;s experience suffers.</p></div>
+  <div class="kb-solution"><span class="kb-label kb-label-solution">The solution</span><p>Limit how many requests each user, API key or IP address can make in a given time, for example 100 per minute. Requests over the limit get a clear “too many requests” answer with a time to retry, instead of slowing the whole system down.</p></div>
+  <div class="kb-signs"><span class="kb-label">Signs you have it</span><ul><li>Sudden traffic spikes from a few IPs or API keys</li><li>Login pages hit by thousands of password attempts</li><li>Costs jump with no matching rise in real customers</li></ul></div>
+  <div class="kb-watch"><span class="kb-label kb-label-watch">Watch out for</span><ul><li>Many people in one office can share an IP address. Limit by account or API key where you can.</li><li>With several servers, the counters must be shared (for example in Redis), or each server enforces its own separate limit.</li><li>Set limits from real usage data, so normal busy customers are never blocked.</li></ul></div>
+</article></div></section><section class="kb-group" data-group="data" aria-labelledby="g-data"><div class="kb-group-head"><h2 id="g-data">Storing and scaling data</h2><p>When the database becomes the bottleneck.</p></div><div class="kb-grid">
+<article class="kb-card" id="caching" data-group="data" data-search="caching the same slow database queries or api calls run again and again, making pages slow and the database overloaded. first find out why it&#x27;s slow: a missing index or an inefficient query is often the real fix. then keep frequently read results in fast memory (such as redis) for a set time, so most requests never reach the database. a handful of queries take most of the database time the same data is read far more often than it changes pages slow down sharply at peak times users can see out-of-date data. decide how stale is acceptable, and clear the cache whenever the data changes. when a popular cached item expires, thousands of requests can hit the database at once. refresh popular items ahead of time. a cache can hide a problem that comes back the moment the cache is empty, for example after a restart.">
+  <h3><a href="#caching">Caching</a></h3>
+  <div class="kb-problem"><span class="kb-label kb-label-problem">The problem</span><p>The same slow database queries or API calls run again and again, making pages slow and the database overloaded.</p></div>
+  <div class="kb-solution"><span class="kb-label kb-label-solution">The solution</span><p>First find out why it&#x27;s slow: a missing index or an inefficient query is often the real fix. Then keep frequently read results in fast memory (such as Redis) for a set time, so most requests never reach the database.</p></div>
+  <div class="kb-signs"><span class="kb-label">Signs you have it</span><ul><li>A handful of queries take most of the database time</li><li>The same data is read far more often than it changes</li><li>Pages slow down sharply at peak times</li></ul></div>
+  <div class="kb-watch"><span class="kb-label kb-label-watch">Watch out for</span><ul><li>Users can see out-of-date data. Decide how stale is acceptable, and clear the cache whenever the data changes.</li><li>When a popular cached item expires, thousands of requests can hit the database at once. Refresh popular items ahead of time.</li><li>A cache can hide a problem that comes back the moment the cache is empty, for example after a restart.</li></ul></div>
+</article>
+<article class="kb-card" id="replication" data-group="data" data-search="database replication your database is a single point of failure: if it goes down, the business stops. heavy reporting queries also slow down everyday use. keep one or more live copies (replicas) of the database that stay in sync with the main one. send reports and read-heavy pages to the replicas, and fail over to a replica automatically if the main database fails. no live copy of the database exists reports and dashboards slow the main app recovering from a failure would mean restoring a backup replicas run slightly behind. a user who saves something and immediately reloads may not see their change unless that read goes to the main database. replicas help with reads, not writes. if writes are the bottleneck, look at queries, indexes or sharding instead. test failover regularly. one that has never been tried usually fails when you need it.">
+  <h3><a href="#replication">Database replication</a></h3>
+  <div class="kb-problem"><span class="kb-label kb-label-problem">The problem</span><p>Your database is a single point of failure: if it goes down, the business stops. Heavy reporting queries also slow down everyday use.</p></div>
+  <div class="kb-solution"><span class="kb-label kb-label-solution">The solution</span><p>Keep one or more live copies (replicas) of the database that stay in sync with the main one. Send reports and read-heavy pages to the replicas, and fail over to a replica automatically if the main database fails.</p></div>
+  <div class="kb-signs"><span class="kb-label">Signs you have it</span><ul><li>No live copy of the database exists</li><li>Reports and dashboards slow the main app</li><li>Recovering from a failure would mean restoring a backup</li></ul></div>
+  <div class="kb-watch"><span class="kb-label kb-label-watch">Watch out for</span><ul><li>Replicas run slightly behind. A user who saves something and immediately reloads may not see their change unless that read goes to the main database.</li><li>Replicas help with reads, not writes. If writes are the bottleneck, look at queries, indexes or sharding instead.</li><li>Test failover regularly. One that has never been tried usually fails when you need it.</li></ul></div>
+</article>
+<article class="kb-card" id="sharding" data-group="data" data-search="sharding your data or write volume has grown beyond what even a large single database server can handle. split the data across several databases by a key, for example customer id, so each database holds only a part of it. each shard handles a fraction of the load, and you add shards as you grow. tables with billions of rows write load stays high after tuning and a bigger server backups and migrations take many hours queries that span many shards, such as reports across all customers, become slow and complicated. one very large customer can overload a single shard (a “hot shard”). changing the split later is hard work. try indexing, caching, replicas and a bigger server first: sharding is a last resort.">
+  <h3><a href="#sharding">Sharding</a></h3>
+  <div class="kb-problem"><span class="kb-label kb-label-problem">The problem</span><p>Your data or write volume has grown beyond what even a large single database server can handle.</p></div>
+  <div class="kb-solution"><span class="kb-label kb-label-solution">The solution</span><p>Split the data across several databases by a key, for example customer ID, so each database holds only a part of it. Each shard handles a fraction of the load, and you add shards as you grow.</p></div>
+  <div class="kb-signs"><span class="kb-label">Signs you have it</span><ul><li>Tables with billions of rows</li><li>Write load stays high after tuning and a bigger server</li><li>Backups and migrations take many hours</li></ul></div>
+  <div class="kb-watch"><span class="kb-label kb-label-watch">Watch out for</span><ul><li>Queries that span many shards, such as reports across all customers, become slow and complicated.</li><li>One very large customer can overload a single shard (a “hot shard”).</li><li>Changing the split later is hard work. Try indexing, caching, replicas and a bigger server first: sharding is a last resort.</li></ul></div>
+</article></div></section><section class="kb-group" data-group="background" aria-labelledby="g-background"><div class="kb-group-head"><h2 id="g-background">Moving slow work to the background</h2><p>When users wait for work that doesn&#x27;t need them.</p></div><div class="kb-grid">
+<article class="kb-card" id="message-queues" data-group="background" data-search="message queues users stare at a loading spinner while your system sends emails, generates reports or talks to slow outside services, and busy moments cause timeouts. put the slow work on a queue and answer the user straight away. background workers then pick up the jobs and process them at a steady pace, so spikes are absorbed by the queue instead of your users. requests time out during traffic spikes pages wait on emails, pdfs or third-party apis a slow partner service slows down your whole app the work isn&#x27;t finished when the user is told “done”. show a clear status (“processing”, “sent”) and notify them if a job fails. if workers can&#x27;t keep up, the queue just grows. monitor queue length and add workers when needed. jobs can fail halfway. make each job safe to run again (see idempotency).">
+  <h3><a href="#message-queues">Message queues</a></h3>
+  <div class="kb-problem"><span class="kb-label kb-label-problem">The problem</span><p>Users stare at a loading spinner while your system sends emails, generates reports or talks to slow outside services, and busy moments cause timeouts.</p></div>
+  <div class="kb-solution"><span class="kb-label kb-label-solution">The solution</span><p>Put the slow work on a queue and answer the user straight away. Background workers then pick up the jobs and process them at a steady pace, so spikes are absorbed by the queue instead of your users.</p></div>
+  <div class="kb-signs"><span class="kb-label">Signs you have it</span><ul><li>Requests time out during traffic spikes</li><li>Pages wait on emails, PDFs or third-party APIs</li><li>A slow partner service slows down your whole app</li></ul></div>
+  <div class="kb-watch"><span class="kb-label kb-label-watch">Watch out for</span><ul><li>The work isn&#x27;t finished when the user is told “done”. Show a clear status (“processing”, “sent”) and notify them if a job fails.</li><li>If workers can&#x27;t keep up, the queue just grows. Monitor queue length and add workers when needed.</li><li>Jobs can fail halfway. Make each job safe to run again (see idempotency).</li></ul></div>
+</article>
+<article class="kb-card" id="delivery-semantics" data-group="background" data-search="delivery guarantees messages between parts of your system occasionally go missing, or get processed twice, causing lost orders or duplicate emails. understand the guarantee your queue gives. “at most once” can lose messages; “at least once” never loses them but may deliver some twice. the reliable approach is at-least-once delivery combined with handlers that safely ignore duplicates, plus a “dead letter” queue for messages that keep failing. rare missing orders or notifications customers receive the same email twice numbers in two systems never quite match “exactly once” delivery is mostly a marketing promise. in practice it means at-least-once plus duplicate handling. only acknowledge a message after the work is really done, or a crash will lose it. review the dead-letter queue regularly. it&#x27;s where real problems quietly pile up.">
+  <h3><a href="#delivery-semantics">Delivery guarantees</a></h3>
+  <div class="kb-problem"><span class="kb-label kb-label-problem">The problem</span><p>Messages between parts of your system occasionally go missing, or get processed twice, causing lost orders or duplicate emails.</p></div>
+  <div class="kb-solution"><span class="kb-label kb-label-solution">The solution</span><p>Understand the guarantee your queue gives. “At most once” can lose messages; “at least once” never loses them but may deliver some twice. The reliable approach is at-least-once delivery combined with handlers that safely ignore duplicates, plus a “dead letter” queue for messages that keep failing.</p></div>
+  <div class="kb-signs"><span class="kb-label">Signs you have it</span><ul><li>Rare missing orders or notifications</li><li>Customers receive the same email twice</li><li>Numbers in two systems never quite match</li></ul></div>
+  <div class="kb-watch"><span class="kb-label kb-label-watch">Watch out for</span><ul><li>“Exactly once” delivery is mostly a marketing promise. In practice it means at-least-once plus duplicate handling.</li><li>Only acknowledge a message after the work is really done, or a crash will lose it.</li><li>Review the dead-letter queue regularly. It&#x27;s where real problems quietly pile up.</li></ul></div>
+</article></div></section><section class="kb-group" data-group="failure" aria-labelledby="g-failure"><div class="kb-group-head"><h2 id="g-failure">Surviving failure</h2><p>When something breaks, and something always does.</p></div><div class="kb-grid">
+<article class="kb-card" id="fault-tolerance" data-group="failure" data-search="fault tolerance when one part of your system or one outside service fails, the failure spreads and takes everything else down with it. design for failure: set timeouts on every outside call, retry briefly with increasing delays, use “circuit breakers” that stop calling a service that is clearly down, and degrade gracefully (for example, show the page without recommendations rather than an error). an outage at a payment or email provider breaks unrelated pages requests hang instead of failing quickly small incidents turn into full outages retries against an already overloaded service make the outage worse. limit them and add random delays. fallbacks that are never tested often don&#x27;t work. practise by deliberately switching services off in a test environment. good monitoring and alerts matter as much as the code: you can&#x27;t fix what you can&#x27;t see.">
+  <h3><a href="#fault-tolerance">Fault tolerance</a></h3>
+  <div class="kb-problem"><span class="kb-label kb-label-problem">The problem</span><p>When one part of your system or one outside service fails, the failure spreads and takes everything else down with it.</p></div>
+  <div class="kb-solution"><span class="kb-label kb-label-solution">The solution</span><p>Design for failure: set timeouts on every outside call, retry briefly with increasing delays, use “circuit breakers” that stop calling a service that is clearly down, and degrade gracefully (for example, show the page without recommendations rather than an error).</p></div>
+  <div class="kb-signs"><span class="kb-label">Signs you have it</span><ul><li>An outage at a payment or email provider breaks unrelated pages</li><li>Requests hang instead of failing quickly</li><li>Small incidents turn into full outages</li></ul></div>
+  <div class="kb-watch"><span class="kb-label kb-label-watch">Watch out for</span><ul><li>Retries against an already overloaded service make the outage worse. Limit them and add random delays.</li><li>Fallbacks that are never tested often don&#x27;t work. Practise by deliberately switching services off in a test environment.</li><li>Good monitoring and alerts matter as much as the code: you can&#x27;t fix what you can&#x27;t see.</li></ul></div>
+</article>
+<article class="kb-card" id="idempotency" data-group="failure" data-search="idempotency (preventing double actions) a customer is charged twice, or an order is created twice, because they double-clicked, refreshed, or the system retried after a timeout. make important actions safe to repeat. each request carries a unique key (an “idempotency key”); the server remembers which keys it has already handled and returns the original result instead of doing the work again. database unique constraints add a second safety net. duplicate payments or orders in your records refund requests for “double charges” retries after timeouts create extra records the key must be created once per action, on the client, not regenerated on each retry. decide how long to remember keys, and make sure they&#x27;re stored safely even if the server crashes mid-way. apply it everywhere money or stock changes, not just on the obvious payment button.">
+  <h3><a href="#idempotency">Idempotency (preventing double actions)</a></h3>
+  <div class="kb-problem"><span class="kb-label kb-label-problem">The problem</span><p>A customer is charged twice, or an order is created twice, because they double-clicked, refreshed, or the system retried after a timeout.</p></div>
+  <div class="kb-solution"><span class="kb-label kb-label-solution">The solution</span><p>Make important actions safe to repeat. Each request carries a unique key (an “idempotency key”); the server remembers which keys it has already handled and returns the original result instead of doing the work again. Database unique constraints add a second safety net.</p></div>
+  <div class="kb-signs"><span class="kb-label">Signs you have it</span><ul><li>Duplicate payments or orders in your records</li><li>Refund requests for “double charges”</li><li>Retries after timeouts create extra records</li></ul></div>
+  <div class="kb-watch"><span class="kb-label kb-label-watch">Watch out for</span><ul><li>The key must be created once per action, on the client, not regenerated on each retry.</li><li>Decide how long to remember keys, and make sure they&#x27;re stored safely even if the server crashes mid-way.</li><li>Apply it everywhere money or stock changes, not just on the obvious payment button.</li></ul></div>
+</article></div></section><section class="kb-group" data-group="agreement" aria-labelledby="g-agreement"><div class="kb-group-head"><h2 id="g-agreement">Keeping servers in agreement</h2><p>When several machines must agree on the same truth.</p></div><div class="kb-grid">
+<article class="kb-card" id="cap-theorem" data-group="agreement" data-search="the cap trade-off when servers lose contact with each other, your system must choose: keep answering (possibly with out-of-date data) or refuse until they agree. accept that network splits will happen, then decide per feature what matters more. payments and stock levels should usually stay correct even if that means briefly refusing requests; likes, views and recommendations can stay available and catch up later. systems spread across data centres or regions unclear behaviour when the network between servers fails debates about whether data can ever be “slightly wrong” it isn&#x27;t one choice for the whole system. different features can make different choices. most of the time there is no network split. the everyday trade-off is between speed and freshness. write the decision down, so everyone knows what the system does when things go wrong.">
+  <h3><a href="#cap-theorem">The CAP trade-off</a></h3>
+  <div class="kb-problem"><span class="kb-label kb-label-problem">The problem</span><p>When servers lose contact with each other, your system must choose: keep answering (possibly with out-of-date data) or refuse until they agree.</p></div>
+  <div class="kb-solution"><span class="kb-label kb-label-solution">The solution</span><p>Accept that network splits will happen, then decide per feature what matters more. Payments and stock levels should usually stay correct even if that means briefly refusing requests; likes, views and recommendations can stay available and catch up later.</p></div>
+  <div class="kb-signs"><span class="kb-label">Signs you have it</span><ul><li>Systems spread across data centres or regions</li><li>Unclear behaviour when the network between servers fails</li><li>Debates about whether data can ever be “slightly wrong”</li></ul></div>
+  <div class="kb-watch"><span class="kb-label kb-label-watch">Watch out for</span><ul><li>It isn&#x27;t one choice for the whole system. Different features can make different choices.</li><li>Most of the time there is no network split. The everyday trade-off is between speed and freshness.</li><li>Write the decision down, so everyone knows what the system does when things go wrong.</li></ul></div>
+</article>
+<article class="kb-card" id="consistency-models" data-group="agreement" data-search="consistency models users see old data, or different users see different data, which leads to confusion, support tickets and lost trust. choose the right level of consistency for each feature. strong consistency means everyone always sees the latest data (slower, but essential for balances). “read your own writes” means each user always sees their own changes. eventual consistency means everyone catches up within moments (fast, fine for feeds and counters). “i saved it but it&#x27;s not there” support tickets two screens show different numbers for the same thing data that “fixes itself” after a few seconds stronger consistency costs speed and availability. use it where it truly matters. most “my change disappeared” bugs are fixed by reading a user&#x27;s own data from the main database right after they change it. caches and replicas each add their own delay. count them all when deciding what users will see.">
+  <h3><a href="#consistency-models">Consistency models</a></h3>
+  <div class="kb-problem"><span class="kb-label kb-label-problem">The problem</span><p>Users see old data, or different users see different data, which leads to confusion, support tickets and lost trust.</p></div>
+  <div class="kb-solution"><span class="kb-label kb-label-solution">The solution</span><p>Choose the right level of consistency for each feature. Strong consistency means everyone always sees the latest data (slower, but essential for balances). “Read your own writes” means each user always sees their own changes. Eventual consistency means everyone catches up within moments (fast, fine for feeds and counters).</p></div>
+  <div class="kb-signs"><span class="kb-label">Signs you have it</span><ul><li>“I saved it but it&#x27;s not there” support tickets</li><li>Two screens show different numbers for the same thing</li><li>Data that “fixes itself” after a few seconds</li></ul></div>
+  <div class="kb-watch"><span class="kb-label kb-label-watch">Watch out for</span><ul><li>Stronger consistency costs speed and availability. Use it where it truly matters.</li><li>Most “my change disappeared” bugs are fixed by reading a user&#x27;s own data from the main database right after they change it.</li><li>Caches and replicas each add their own delay. Count them all when deciding what users will see.</li></ul></div>
+</article>
+<article class="kb-card" id="leader-election" data-group="agreement" data-search="leader election two servers both believe they&#x27;re in charge (“split brain”), so scheduled jobs run twice, or both accept conflicting changes. use a proven coordination service (such as etcd, zookeeper or consul, or a managed database lock) to choose exactly one leader. a leader only stays in charge while a majority of nodes agree, and every action carries a “term” number so commands from an old leader are rejected. scheduled jobs occasionally run twice conflicting writes after a network glitch failover that leaves two “primary” servers don&#x27;t build your own election logic. it&#x27;s one of the hardest problems in computing; use battle-tested tools. test with a network split, not just by stopping a server: a cut-off old leader that keeps running is the dangerous case. keep the leader&#x27;s job small, so a change of leader is quick and harmless.">
+  <h3><a href="#leader-election">Leader election</a></h3>
+  <div class="kb-problem"><span class="kb-label kb-label-problem">The problem</span><p>Two servers both believe they&#x27;re in charge (“split brain”), so scheduled jobs run twice, or both accept conflicting changes.</p></div>
+  <div class="kb-solution"><span class="kb-label kb-label-solution">The solution</span><p>Use a proven coordination service (such as etcd, ZooKeeper or Consul, or a managed database lock) to choose exactly one leader. A leader only stays in charge while a majority of nodes agree, and every action carries a “term” number so commands from an old leader are rejected.</p></div>
+  <div class="kb-signs"><span class="kb-label">Signs you have it</span><ul><li>Scheduled jobs occasionally run twice</li><li>Conflicting writes after a network glitch</li><li>Failover that leaves two “primary” servers</li></ul></div>
+  <div class="kb-watch"><span class="kb-label kb-label-watch">Watch out for</span><ul><li>Don&#x27;t build your own election logic. It&#x27;s one of the hardest problems in computing; use battle-tested tools.</li><li>Test with a network split, not just by stopping a server: a cut-off old leader that keeps running is the dangerous case.</li><li>Keep the leader&#x27;s job small, so a change of leader is quick and harmless.</li></ul></div>
+</article></div></section>
+<p class="empty" id="kb-empty" role="status">No topics match your search. Try another word, or <a href="/#contact" style="color:#2B4DE0;font-weight:600">ask us directly</a>.</p>
+</div>
+</div>
+</div>
+
+<section class="cta-band"><div class="wrap">
+<div><h2>Facing one of these problems right now?</h2><p>We help teams find the real cause and fix it properly, without adding new problems along the way. Tell us what's happening and we'll reply within one business day.</p></div>
+<a class="btn" href="/#contact">Contact us</a>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+<p>© 2026 Cervia. All rights reserved.</p>
+<div class="foot-links"><a href="/#services">Services</a><a href="/#process">Process</a><a href="/knowledge-base/">Knowledge base</a><a href="/#contact">Contact us</a><a href="mailto:support@cervia.ai?subject=Enquiry%20from%20cervia.ai">support@cervia.ai</a></div>
+</div></footer>
+
+<script>
+(function () {
+  var input = document.getElementById('kb-search');
+  var chips = Array.prototype.slice.call(document.querySelectorAll('.kb-chip'));
+  var cards = Array.prototype.slice.call(document.querySelectorAll('.kb-card'));
+  var groups = Array.prototype.slice.call(document.querySelectorAll('.kb-group'));
+  var empty = document.getElementById('kb-empty');
+  var filter = 'all';
+  function apply() {
+    var q = input.value.trim().toLowerCase();
+    var words = q ? q.split(/\s+/) : [];
+    var shown = 0;
+    cards.forEach(function (c) {
+      var okGroup = filter === 'all' || c.dataset.group === filter;
+      var hay = c.dataset.search;
+      var okText = words.every(function (w) { return hay.indexOf(w) !== -1; });
+      var on = okGroup && okText;
+      c.style.display = on ? '' : 'none';
+      if (on) shown++;
+    });
+    groups.forEach(function (g) {
+      var any = g.querySelector('.kb-card:not([style*="none"])');
+      g.style.display = any ? '' : 'none';
+    });
+    empty.style.display = shown ? 'none' : 'block';
+  }
+  input.addEventListener('input', apply);
+  chips.forEach(function (ch) {
+    ch.addEventListener('click', function () {
+      filter = ch.dataset.filter;
+      chips.forEach(function (o) { var on = o === ch; o.classList.toggle('is-active', on); o.setAttribute('aria-pressed', on ? 'true' : 'false'); });
+      apply();
+    });
+  });
+})();
+</script>
+</body>
+</html>
