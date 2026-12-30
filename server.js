@@ -1,6 +1,7 @@
 const express = require('express');
 const path = require('path');
 const { sendEmail } = require('./src/server/email');
+const { sendViaResend } = require('./src/server/resend');
 
 const app = express();
 const port = process.env.PORT || 3000;
@@ -51,16 +52,28 @@ app.post('/api/contact', async (req, res) => {
     return res.status(400).json({ error: 'Please enter a valid email address.' });
   }
 
+  const mail = {
+    to: recipient,
+    replyTo: email, // reply goes straight to the visitor
+    subject: `Website enquiry: ${name}${company ? ` (${company})` : ''}`.replace(/[\r\n]+/g, ' '),
+    text: `New message from the cervia.ai contact form\n\nName: ${name}\nEmail: ${email}\nCompany: ${company || '-'}\n\n${message}`,
+    // No html field: user input is never interpolated into HTML.
+  };
+
   try {
-    const { messageId } = await sendEmail({
-      to: recipient,
-      replyTo: email, // reply goes straight to the visitor
-      subject: `Website enquiry: ${name}${company ? ` (${company})` : ''}`.replace(/[\r\n]+/g, ' '),
-      text: `New message from the cervia.ai contact form\n\nName: ${name}\nEmail: ${email}\nCompany: ${company || '-'}\n\n${message}`,
-      // No html field: user input is never interpolated into HTML.
-    });
-    // Logged for tracing in the Node.js Hosting logs (and for GoDaddy support).
-    console.log('email.contact_form.sent', { messageId, recipientDomain: recipient.split('@')[1] });
+    // Resend when its key is configured (DKIM-signed, delivery visible in its dashboard);
+    // otherwise the built-in Node.js Hosting email gateway.
+    const apiKey = process.env.RESEND_API_KEY;
+    const provider = apiKey ? 'resend' : 'gateway';
+    const { messageId } = apiKey
+      ? await sendViaResend({
+          apiKey,
+          from: process.env.CONTACT_FORM_FROM_EMAIL || 'Cervia website <website@cervia.ai>',
+          ...mail,
+        })
+      : await sendEmail(mail);
+    // Logged for tracing in the hosting logs (search the provider's dashboard for this id).
+    console.log('email.contact_form.sent', { provider, messageId, recipientDomain: recipient.split('@')[1] });
     res.json({ success: true });
   } catch (error) {
     console.error('email.send.failed', error);

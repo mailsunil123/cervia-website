@@ -47,3 +47,15 @@ Articles are defined in `tools/build_kb.py` (problem, signs, solution, watch-out
 ```bash
 python3 tools/build_kb.py public
 ```
+
+## Contact form email delivery
+
+The contact form sends through **Resend** when the `RESEND_API_KEY` secret is set, and otherwise through the built-in Node.js Hosting email gateway.
+
+To switch to Resend (recommended: messages are DKIM-signed for cervia.ai and each one's delivery status shows in the Resend dashboard):
+
+1. Create a Resend account and add the domain `cervia.ai` under **Domains**.
+2. In GoDaddy DNS, add exactly the records Resend shows (a DKIM record `resend._domainkey` and records on the `send` subdomain). They don't touch the root MX/SPF records used by Microsoft 365. Then click **Verify** in Resend.
+3. In Resend, create an API key with **Sending access** only.
+4. In the Airo app's settings, add the secret `RESEND_API_KEY` with that key (optionally `CONTACT_FORM_FROM_EMAIL`, default `Cervia website <website@cervia.ai>`), and redeploy.
+5. Send a test from the site. The app log line `email.contact_form.sent` shows `provider: 'resend'` and an id you can look up in Resend's **Emails** page.
