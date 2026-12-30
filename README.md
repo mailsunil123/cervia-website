@@ -27,7 +27,11 @@ The site is plain HTML — no build step needed to host it.
 
 ## Contact form
 
-The form posts to `/api/contact` in `server.js`, which sends the message through GoDaddy Node.js Hosting's built-in email gateway (`src/server/email.js`). Replies go straight to the visitor (Reply-To).
+The form (`public/contact.js`) posts to `/api/contact` (`src/server/contact.js`), which validates the message and sends it through GoDaddy Node.js Hosting's built-in email gateway (`src/server/email.js`, GoDaddy's helper). The gateway picks the sender; replies go straight to the visitor (Reply-To). The form also works without JavaScript.
+
+- Set the secret `CONTACT_FORM_RECIPIENT_EMAIL` in the Airo app (e.g. `support@cervia.ai`).
+- `https://cervia.ai/api/contact/status` shows `{"recipientConfigured": true}` when that secret is set (it never shows the address).
+- Each sent message logs `contact.sent` with the gateway's `messageId`; failures log `contact.send_failed` with the reason. Give a messageId to GoDaddy support to trace a message that didn't arrive.
 
 **Required setting:** in the Node.js Hosting app, add the environment variable
 `CONTACT_FORM_RECIPIENT_EMAIL` = `support@cervia.ai`. Without it the form shows an error and asks visitors to email support@cervia.ai directly.
@@ -48,14 +52,3 @@ Articles are defined in `tools/build_kb.py` (problem, signs, solution, watch-out
 python3 tools/build_kb.py public
 ```
 
-## Contact form email delivery
-
-The contact form sends through **Resend** when the `RESEND_API_KEY` secret is set, and otherwise through the built-in Node.js Hosting email gateway.
-
-To switch to Resend (recommended: messages are DKIM-signed for cervia.ai and each one's delivery status shows in the Resend dashboard):
-
-1. Create a Resend account and add the domain `cervia.ai` under **Domains**.
-2. In GoDaddy DNS, add exactly the records Resend shows (a DKIM record `resend._domainkey` and records on the `send` subdomain). They don't touch the root MX/SPF records used by Microsoft 365. Then click **Verify** in Resend.
-3. In Resend, create an API key with **Sending access** only.
-4. In the Airo app's settings, add the secret `RESEND_API_KEY` with that key (optionally `CONTACT_FORM_FROM_EMAIL`, default `Cervia website <website@cervia.ai>`), and redeploy.
-5. Send a test from the site. The app log line `email.contact_form.sent` shows `provider: 'resend'` and an id you can look up in Resend's **Emails** page.

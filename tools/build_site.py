@@ -49,83 +49,24 @@ body = re.sub(r'<sc-for list="\{\{(\w+)\}\}" as="(\w+)"[^>]*>(.*?)</sc-for>', ex
 body = body.replace("{{accent}}", ACCENT)
 assert "{{" not in body and "sc-for" not in body, "unconverted template left"
 
-# Working contact form: opens the visitor's email app, addressed to support@cervia.ai
-body = body.replace("<form style=", '<form id="contact-form" style=', 1)
-body = body.replace('<input type="text" placeholder="Jane Smith"', '<input type="text" name="name" required placeholder="Jane Smith"', 1)
-body = body.replace('<input type="email" placeholder="jane@company.com"', '<input type="email" name="email" required placeholder="jane@company.com"', 1)
-body = body.replace('<input type="text" placeholder="Company name (optional)"', '<input type="text" name="company" placeholder="Company name (optional)"', 1)
-body = body.replace('<textarea rows="5"', '<textarea name="message" required rows="5"', 1)
-body = body.replace('<button type="button"', '<button type="submit" id="contact-submit"', 1)
-# Hidden honeypot field (bots fill it, people never see it) and a status line under the button.
-body = body.replace('<form id="contact-form" style="', '<form id="contact-form" novalidate style="', 1)
-body = body.replace('<button type="submit" id="contact-submit"',
-    '<div aria-hidden="true" style="position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden"><label>Website<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>\n'
-    '<button type="submit" id="contact-submit"', 1)
-body = re.sub(r'(<button type="submit" id="contact-submit".*?</button>)',
-    r'\1\n<p id="contact-status" role="status" aria-live="polite" style="display:none;margin:0;font-size:15px;line-height:1.5;padding:12px 14px;border-radius:10px"></p>',
-    body, count=1, flags=re.S)
+# Contact form: rebuilt markup (replaces the design's static form). Script lives in /contact.js.
+INPUT = "padding: 14px; border: 1px solid #C9C9C1; border-radius: 10px; font-size: 15px; background: #FBFBF9; font-family: inherit"
+LABEL = "display: flex; flex-direction: column; gap: 8px; font-size: 14px; font-weight: 600"
+FORM = f'''<form id="contact-form" action="/api/contact" method="post" novalidate style="flex: 1 1 520px; min-width: 0; background: #FFFFFF; border: 1px solid #E2E2DC; border-radius: 20px; padding: 32px; display: flex; flex-direction: column; gap: 18px">
+<div style="display: flex; flex-wrap: wrap; gap: 18px">
+<label style="flex: 1 1 200px; {LABEL}">Name<input type="text" name="name" required maxlength="100" autocomplete="name" placeholder="Jane Smith" style="{INPUT}"></label>
+<label style="flex: 1 1 200px; {LABEL}">Email<input type="email" name="email" required maxlength="254" autocomplete="email" placeholder="jane@company.com" style="{INPUT}"></label>
+</div>
+<label style="{LABEL}">Company<input type="text" name="company" maxlength="120" autocomplete="organization" placeholder="Company name (optional)" style="{INPUT}"></label>
+<label style="{LABEL}">How can we help?<textarea name="message" required maxlength="5000" rows="5" placeholder="A few lines about your project, timeline and budget" style="{INPUT}; resize: vertical"></textarea></label>
+<div aria-hidden="true" style="position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden"><label>Leave this empty<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+<button type="submit" id="contact-submit" style="align-self: flex-start; background: {ACCENT}; color: #FFFFFF; border: none; padding: 16px 28px; border-radius: 12px; font-weight: 600; font-size: 16px; cursor: pointer; font-family: Inter, sans-serif">Send message</button>
+<p id="contact-status" role="status" aria-live="polite" hidden style="margin: 0; font-size: 15px; line-height: 1.5; padding: 12px 14px; border-radius: 10px"></p>
+</form>'''
+body, n = re.subn(r"<form\b.*?</form>", lambda m: FORM, body, count=1, flags=re.S)
+assert n == 1, "contact form not found in design"
 
 script = """<script>
-(function () {
-  var form = document.getElementById('contact-form');
-  var btn = document.getElementById('contact-submit');
-  var status = document.getElementById('contact-status');
-  var MAILTO = 'mailto:support@cervia.ai?subject=Enquiry%20from%20cervia.ai';
-  function show(ok, msg) {
-    status.style.display = 'block';
-    status.style.background = ok ? '#E8F6EE' : '#FDECEC';
-    status.style.color = ok ? '#14532D' : '#7F1D1D';
-    status.textContent = '';
-    // Turn any mention of the support address into a clickable email link.
-    var parts = msg.split('support@cervia.ai');
-    parts.forEach(function (part, i) {
-      status.appendChild(document.createTextNode(part));
-      if (i < parts.length - 1) {
-        var a = document.createElement('a');
-        a.href = MAILTO; a.textContent = 'support@cervia.ai';
-        a.style.color = 'inherit'; a.style.fontWeight = '600'; a.style.textDecoration = 'underline';
-        status.appendChild(a);
-      }
-    });
-  }
-  form.addEventListener('submit', async function (e) {
-    e.preventDefault();
-    var f = form.elements;
-    if (!f.name.value.trim() || !f.email.value.trim() || !f.message.value.trim()) {
-      show(false, 'Please fill in your name, email and message.');
-      return;
-    }
-    if (!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(f.email.value.trim())) {
-      show(false, 'Please enter a valid email address.');
-      return;
-    }
-    btn.disabled = true; btn.style.opacity = '0.6'; btn.textContent = 'Sending…';
-    try {
-      var res = await fetch('/api/contact', {
-        method: 'POST',
-        headers: { 'content-type': 'application/json' },
-        body: JSON.stringify({
-          name: f.name.value, email: f.email.value, company: f.company.value,
-          message: f.message.value, website: f.website.value
-        })
-      });
-      var data = {};
-      try { data = await res.json(); } catch (_) {}
-      if (res.ok && data.success) {
-        form.reset();
-        show(true, 'Thanks! Your message has been sent. We will reply within one business day.');
-      } else if (res.status === 400 || res.status === 429) {
-        show(false, data.error || 'Please check the form and try again.');
-      } else {
-        show(false, 'Sorry, we could not send your message. Please email us at support@cervia.ai.');
-      }
-    } catch (err) {
-      show(false, 'Sorry, we could not send your message. Please email us at support@cervia.ai.');
-    } finally {
-      btn.disabled = false; btn.style.opacity = ''; btn.textContent = 'Send message';
-    }
-  });
-})();
 // Email links: open the visitor's email app AND copy the address, for people who use webmail.
 (function () {
   var toast = document.createElement('div');
@@ -169,6 +110,7 @@ input,textarea{{box-sizing:border-box;width:100%}}</style>
 </head>
 <body>
 {body.strip()}
+<script src="/contact.js" defer></script>
 {script}
 </body>
 </html>

@@ -1,6 +1,7 @@
-// Mirror of the Airo email skill's sendEmail helper — keep behaviourally
-// identical when updating on either side. JavaScript variant of the helper
-// from GoDaddy's nodejs-hosting-agent-skill (skills/godaddy-nodejs-hosting/email.md).
+// GoDaddy Node.js Hosting email gateway helper.
+// JavaScript variant of the sendEmail() helper in GoDaddy's
+// nodejs-hosting-agent-skill (skills/godaddy-nodejs-hosting/email.md),
+// with the TypeScript annotations removed. Keep behaviourally identical.
 
 /**
  * Send transactional email through the Node.js Hosting email gateway.
@@ -9,22 +10,16 @@
  * runtime. The gateway authors the outbound RFC-5322 message, applies
  * the platform sender-identity policy, and forwards to the configured
  * SMTP destination. Customer code never touches SMTP directly.
- *
- * The gateway listens on 127.0.0.1:2525 inside the Node.js Hosting
- * container; this module assumes that contract and does not accept an
- * override.
  */
 
-// Loopback only — the email gateway runs on 127.0.0.1 inside the same
-// container as customer code.
+// Loopback only — the gateway runs on 127.0.0.1 inside the same container.
 const EMAIL_GATEWAY_URL = "http://127.0.0.1:2525/api/email/send";
 const REQUEST_TIMEOUT_MS = 30_000;
 
 async function sendEmail(input) {
 	const payload = buildPayload(input);
 
-	// AbortSignal.timeout() binds to the response so the same deadline
-	// covers connect, headers, AND body reads.
+	// AbortSignal.timeout() covers connect, headers AND body reads.
 	let response;
 	let body;
 	try {
@@ -89,9 +84,7 @@ async function parseBody(response) {
 	try {
 		return await response.json();
 	} catch (err) {
-		// Don't swallow aborts — re-raise so the outer catch reports the
-		// timeout. JSON parse errors fall through to a sanitized "non-JSON
-		// response" payload that lets sendEmail produce a useful error.
+		// Re-raise aborts so the outer catch reports the timeout.
 		if (isAbortLike(err)) throw err;
 		return { success: false, error: `non-JSON response (HTTP ${response.status})` };
 	}
