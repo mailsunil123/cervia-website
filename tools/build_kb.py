@@ -88,6 +88,10 @@ def render(a):
     md = markdown.Markdown(extensions=["extra", "sane_lists", "toc"],
                            extension_configs={"toc": {"toc_depth": "2-2"}})
     a["body_html"] = md.convert(a["body_md"])
+    # wide tables scroll sideways on phones instead of squashing
+    a["body_html"] = a["body_html"].replace("<table>", '<div class="table-wrap"><table>').replace("</table>", "</table></div>")
+    # key/value tables written with an empty header row (| | |) get no header
+    a["body_html"] = re.sub(r"<thead>\s*<tr>(?:\s*<th[^>]*>\s*</th>)+\s*</tr>\s*</thead>", "", a["body_html"])
     a["toc"] = [(tok["id"], tok["name"]) for tok in md.toc_tokens]
     text = re.sub(r"<[^>]+>", " ", a["body_html"])
     text = html.unescape(re.sub(r"\s+", " ", text)).strip()
@@ -325,6 +329,13 @@ def build():
         path = os.path.join(OUT, rel)
         os.makedirs(os.path.dirname(path), exist_ok=True)
         open(path, "w", encoding="utf-8").write(content)
+
+    # Images (e.g. architecture diagrams) live in content/knowledge-base/<topic>/images/
+    # and are served at /knowledge-base/<topic>/images/<file>.
+    for t in topics:
+        src = os.path.join(CONTENT, t["id"], "images")
+        if os.path.isdir(src):
+            shutil.copytree(src, os.path.join(OUT, t["id"], "images"))
 
     write("index.html", home(topics))
     urls = ["/", BASE]

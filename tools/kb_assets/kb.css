@@ -137,6 +137,12 @@ header.site nav{display:flex;flex-wrap:wrap;align-items:center;justify-content:s
 .prose th,.prose td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line)}
 .prose th{color:var(--ink);background:#ECECE7}
 .prose img{max-width:100%;border-radius:12px}
+.prose figure{margin:8px 0 24px}
+.prose figure img{display:block;width:100%;height:auto;background:#fff;border:1px solid var(--line);border-radius:14px}
+.prose figcaption{font-size:14px;color:var(--muted);margin-top:8px}
+.prose .table-wrap{overflow-x:auto;margin:0 0 20px}
+.prose .table-wrap table{margin:0;min-width:520px}
+.prose td.num,.prose th.num{text-align:right;white-space:nowrap}
 .prev-next{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:48px;max-width:740px}
 .pn{display:flex;flex-direction:column;gap:4px;padding:16px 18px;border:1px solid var(--line);background:#fff;border-radius:12px;font-weight:600}
 .pn span{font-size:12px;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:var(--muted)}

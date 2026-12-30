@@ -3,6 +3,17 @@
 # Each article lives in content/knowledge-base/<topic id>/<article id>.md
 # and names one of its topic's sections (see README.md in this folder).
 
+- id: ai-for-business
+  title: AI for business
+  summary: Where AI pays off for small and medium businesses, how each solution is built, and how to work out the return before you spend.
+  sections:
+    - id: start
+      title: Start here
+      summary: The five use cases side by side, and how to estimate ROI.
+    - id: use-cases
+      title: Use cases
+      summary: What each solution does, its architecture, and a worked ROI example.
+
 - id: system-design
   title: System design
   summary: Keeping software fast and reliable as it grows, from traffic spikes to data that won't stay in sync.
