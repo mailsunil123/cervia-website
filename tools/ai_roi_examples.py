@@ -1,0 +1,36 @@
+# Worked ROI examples for content/knowledge-base/ai-for-business. Every figure in those articles comes from here.
+# Run: python3 tools/ai_roi_examples.py
+def tok(inp, out, pin=2.0, pout=10.0):  # $ per call at $/MTok
+    return inp/1e6*pin + out/1e6*pout
+
+def summary(name, benefit, running, build):
+    net = benefit - running
+    payback = build / net if net > 0 else float('inf')
+    y1 = (12*net - build) / build
+    y2 = (24*net - build) / build
+    print(f"{name:12} benefit ${benefit:,.0f}  running ${running:,.0f}  net ${net:,.0f}/mo  build ${build:,.0f}  payback {payback:.1f} mo  yr1 ROI {y1:+.0%}  2yr ROI {y2:+.0%}")
+    return dict(benefit=benefit, running=running, net=net, build=build, payback=payback, y1=y1, y2=y2)
+
+print("token cost, support conversation (4 turns x 6k in / 500 out, mid model):", round(4*tok(6000,500),3))
+print("token cost, invoice (4k in / 600 out, mid model):", round(tok(4000,600),4))
+print("token cost, knowledge question (8k in / 600 out, mid model):", round(tok(8000,600),4))
+print("token cost, lead triage (3k in / 800 out, mid model):", round(tok(3000,800),4))
+print("embedding 2,000 docs x 2,000 tokens at $0.02/MTok:", round(2000*2000/1e6*0.02,2))
+R = {}
+# 1 support: 1,500 conversations/mo, $6 human cost each, AI resolves 40%, AI $0.10/conversation, $350 platform+upkeep, $20k build
+R['support'] = summary("support", 1500*0.40*6, 1500*0.10 + 350, 20000)
+# 2 invoices: 600/mo, $10 manual -> $3 with review of exceptions, AI $0.05/invoice, $250 upkeep, $15k build
+R['invoices'] = summary("invoices", 600*(10-3), 600*0.05 + 250, 15000)
+# 3 leads: 150 enquiries/mo, 12 min staff time saved each at $40/h; scenario: +1 pt win rate x $3,000 gross profit
+time_only = 150*12/60*40
+running = 10 + 150  # about $10 of AI usage (150 x ~$0.014 tokens, rounded up) + $150 tools
+R['leads_time'] = summary("leads(time)", time_only, running, 10000)
+R['leads_rev'] = summary("leads(+rev)", time_only + 150*0.01*3000, running, 10000)
+# 4 knowledge: 25 staff, 1 h/week saved, 4.33 weeks/mo, $40/h, count 50%; 4,200 questions x $0.03, $150 hosting, $300 upkeep, $15k build
+hours = 25*1*52/12
+print("knowledge hours/mo:", round(hours,1), "full value $", round(hours*40))
+R['knowledge'] = summary("knowledge", hours*40*0.5, 25*8*21*0.03 + 150 + 300, 15000)
+# 5 content: 6 blogs x5h + 30 social x0.5h + 4 newsletters x3h = 57h, 30% saved at $50/h; $60 tools + $100 upkeep; $5k setup
+h = 6*5 + 30*0.5 + 4*3
+print("content hours/mo:", h, "saved:", h*0.3)
+R['content'] = summary("content", h*0.3*50, 60+100, 5000)
