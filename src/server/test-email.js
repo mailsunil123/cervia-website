@@ -1,9 +1,9 @@
 // Test email: POST /api/test-email
 //
 // Sends GoDaddy's quickstart example email (text + HTML) through the Node.js
-// Hosting email gateway, to CONTACT_FORM_RECIPIENT_EMAIL (or TEST_EMAIL_TO if
-// set). The recipient is never taken from the request, and the endpoint allows
-// at most 3 sends per hour, so it can't be used to send mail to anyone else.
+// Hosting email gateway, always to support@cervia.ai (hardcoded). The
+// recipient is never taken from the request, and the endpoint allows at most
+// 3 sends per hour, so it can't be used to send mail to anyone else.
 // Returns the gateway's messageId so a missing email can be traced.
 
 const express = require('express');
@@ -11,13 +11,12 @@ const { sendEmail } = require('./email');
 
 const router = express.Router();
 
+const TO = 'support@cervia.ai';
 const MAX_PER_HOUR = 3;
 let sends = [];
 
 router.post('/', async (req, res) => {
-  const to = process.env.TEST_EMAIL_TO || process.env.CONTACT_FORM_RECIPIENT_EMAIL;
-  if (!to) return res.status(500).json({ success: false, error: 'Recipient not configured' });
-
+  const to = TO;
   const now = Date.now();
   sends = sends.filter((t) => now - t < 60 * 60 * 1000);
   if (sends.length >= MAX_PER_HOUR) {
