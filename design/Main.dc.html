@@ -84,7 +84,7 @@ Featured service</p>
 </div>
 </div>
 <div style="display: flex; flex-wrap: wrap; gap: 20px">
-<sc-for list="{{services}}" as="s" hint-placeholder-count="5">
+<sc-for list="{{services}}" as="s" hint-placeholder-count="6">
 <div style="flex: 1 1 300px; border: 1px solid #E2E2DC; border-radius: 16px; padding: 28px; display: flex; flex-direction: column; gap: 14px; background: #FBFBF9">
 <div style="width: 44px; height: 44px; border-radius: 12px; background: #EEF1FF; color: #2B4DE0; display: flex; align-items: center; justify-content: center; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 15px">{{s.num}}</div>
 <h3 style="font-size: 21px; font-weight: 600; letter-spacing: -0.3px">{{s.title}}</h3>
@@ -168,7 +168,8 @@ class Component extends DCLogic {
         { num: '02', title: 'Web & mobile apps', body: 'Fast, polished applications for browsers, iOS and Android, from MVP to full product launch.' },
         { num: '03', title: 'Cloud & DevOps', body: 'Scalable cloud architecture, CI/CD pipelines and infrastructure that keeps your systems secure and running.' },
         { num: '04', title: 'Data engineering', body: 'Pipelines, integrations and dashboards that turn scattered data into decisions you can trust.' },
-        { num: '05', title: 'Technical consulting', body: 'Architecture reviews, technology strategy and fractional CTO support for teams that need senior guidance.' }
+        { num: '05', title: 'Technical consulting', body: 'Architecture reviews, technology strategy and fractional CTO support for teams that need senior guidance.' },
+        { num: '06', title: 'Digital marketing', body: 'SEO, content, paid campaigns and analytics that bring in the right customers, with AI-assisted content and clear reporting on what works.' }
       ],
       aiItems: [
         { title: 'AI-powered features', body: 'Chat, search, summarization and smart assistants built into your products.' },

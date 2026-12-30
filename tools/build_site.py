@@ -12,6 +12,7 @@ data = {
         {"num": "03", "title": "Cloud & DevOps", "body": "Scalable cloud architecture, CI/CD pipelines and infrastructure that keeps your systems secure and running."},
         {"num": "04", "title": "Data engineering", "body": "Pipelines, integrations and dashboards that turn scattered data into decisions you can trust."},
         {"num": "05", "title": "Technical consulting", "body": "Architecture reviews, technology strategy and fractional CTO support for teams that need senior guidance."},
+        {"num": "06", "title": "Digital marketing", "body": "SEO, content, paid campaigns and analytics that bring in the right customers, with AI-assisted content and clear reporting on what works."},
     ],
     "aiItems": [
         {"title": "AI-powered features", "body": "Chat, search, summarization and smart assistants built into your products."},
