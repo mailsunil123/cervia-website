@@ -7,6 +7,7 @@ const port = process.env.PORT || 3000;
 
 app.set('trust proxy', true);
 app.use('/api/contact', contact);
+app.use('/api/test-email', require('./src/server/test-email'));
 
 app.use(express.static(path.join(__dirname, 'public')));
 app.get('*', (req, res) => {
