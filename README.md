@@ -27,9 +27,12 @@ The site is plain HTML — no build step needed to host it.
 
 ## Contact form
 
-The form (`public/contact.js`) posts to `/api/contact` (`src/server/contact.js`), which validates the message and sends it through GoDaddy Node.js Hosting's built-in email gateway (`src/server/email.js`, GoDaddy's helper). The gateway picks the sender; replies go straight to the visitor (Reply-To). The form also works without JavaScript.
+The form (`public/contact.js`) posts to `/api/contact` (`src/server/contact.js`), which validates the message and sends it through GoDaddy Node.js Hosting's built-in email gateway (`src/server/email.js`, GoDaddy's helper). Emails are sent from `umu71zvgjf@airoapp.ai` (the app's platform address); replies go straight to the visitor (Reply-To).
+
+**Why not a cervia.ai sender:** the Microsoft 365 mailbox has *Reject Direct Send* enabled, so it refuses mail with a cervia.ai sender coming from GoDaddy's servers (`550 5.7.68 TenantInboundAttribution`). The gateway's default sender is on cervia.ai once the domain is attached, which is why messages were accepted by the gateway but never arrived. The form also works without JavaScript.
 
 - Set the secret `CONTACT_FORM_RECIPIENT_EMAIL` in the Airo app (e.g. `support@cervia.ai`).
+- `POST https://www.cervia.ai/api/test-email` sends a test to support@cervia.ai (3 per hour) and returns its messageId.
 - `https://cervia.ai/api/contact/status` shows `{"recipientConfigured": true}` when that secret is set (it never shows the address).
 - Each sent message logs `contact.sent` with the gateway's `messageId`; failures log `contact.send_failed` with the reason. Give a messageId to GoDaddy support to trace a message that didn't arrive.
 

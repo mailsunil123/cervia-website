@@ -2,8 +2,7 @@
 //
 // Accepts JSON (from the page script) or a normal form post (if JavaScript is
 // off), validates it, and emails it to CONTACT_FORM_RECIPIENT_EMAIL through the
-// GoDaddy Node.js Hosting email gateway. The sender ("from") is left to the
-// gateway, as GoDaddy recommends; replies go to the visitor via Reply-To.
+// GoDaddy Node.js Hosting email gateway. Replies go to the visitor via Reply-To.
 //
 // GET /api/contact/status reports whether the recipient is configured
 // (true/false only, never the address) to help diagnose deployments.
@@ -14,6 +13,14 @@ const { sendEmail } = require('./email');
 const router = express.Router();
 router.use(express.json({ limit: '20kb' }));
 router.use(express.urlencoded({ extended: false, limit: '20kb' }));
+
+// Sender: the app's own address on GoDaddy's platform domain.
+// Why not @cervia.ai: our Microsoft 365 mailbox has "Reject Direct Send" on, so
+// it refuses mail with a cervia.ai sender that arrives from GoDaddy's servers
+// (550 5.7.68 TenantInboundAttribution). The gateway permits this address (it is
+// the app's platform-domain sender) and Microsoft accepts it. Hardcoded on
+// purpose: GoDaddy requires an explicit sender to be a literal, never user input.
+const FROM = 'umu71zvgjf@airoapp.ai';
 
 const LIMITS = { name: 100, email: 254, company: 120, message: 5000 };
 const EMAIL_RE = /^[^\s@<>"]+@[^\s@<>"]+\.[^\s@<>"]{2,}$/;
@@ -95,9 +102,8 @@ router.post('/', async (req, res) => {
   ].join('\n');
 
   try {
-    // No "from": the gateway chooses the sender for this app (GoDaddy's advice).
     // No HTML body: visitor input is never placed into HTML.
-    const { messageId } = await sendEmail({ to: recipient, replyTo: email, subject, text });
+    const { messageId } = await sendEmail({ from: FROM, to: recipient, replyTo: email, subject, text });
     console.log('contact.sent', { messageId, at: new Date().toISOString(), toDomain: recipient.split('@')[1] });
     return reply(req, res, 200, { success: true });
   } catch (err) {
