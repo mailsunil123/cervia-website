@@ -113,4 +113,45 @@ router.get('/gateway', async (req, res) => {
   res.set('cache-control', 'no-store').json({ checkedAt: at, getProbes, unverifiedSender, cerviaSender });
 });
 
+// GET /api/debug/senders — which "from" addresses does the gateway allow?
+// Microsoft 365 rejects mail whose sender is on cervia.ai unless it comes through
+// a trusted connector ("Reject Direct Send", 550 5.7.68). So we look for a sender
+// the gateway permits that is NOT on cervia.ai itself. Each permitted candidate
+// sends one real test email to support@cervia.ai; refused ones send nothing.
+// Limited to one run every 5 minutes.
+let lastSenderCheck = 0;
+
+router.get('/senders', async (req, res) => {
+  if (Date.now() - lastSenderCheck < 5 * 60 * 1000) {
+    return res.status(429).json({ error: 'Please wait 5 minutes between sender checks.' });
+  }
+  lastSenderCheck = Date.now();
+
+  const appId = process.env.NOMAD_META_APPID || process.env.NOMAD_META_appId || '';
+  const frontend = (process.env.FRONTEND_DOMAIN || '').replace(/^https?:\/\//, '').replace(/\/.*$/, '');
+  const candidates = [
+    'website@notify.cervia.ai',
+    appId && frontend ? `${appId}@${frontend}` : null,
+    appId ? `${appId}@airoapp.ai` : null,
+    'website@airoapp.ai',
+  ].filter(Boolean);
+
+  const at = new Date().toISOString();
+  const results = {};
+  for (const from of [...new Set(candidates)]) {
+    results[from] = await call('POST', '/api/email/send', {
+      to: ['support@cervia.ai'],
+      from,
+      subject: `Sender test from ${from} ${at}`,
+      text: `Test from the cervia.ai website, sent with sender ${from}. If this arrived, this sender works.`,
+    });
+  }
+  console.log('debug.sender_check', { at });
+  res.set('cache-control', 'no-store').json({
+    checkedAt: at,
+    platformValues: { NOMAD_META_APPID: appId || null, FRONTEND_DOMAIN: process.env.FRONTEND_DOMAIN || null, SITE_ID: process.env.SITE_ID || null },
+    results,
+  });
+});
+
 module.exports = router;
