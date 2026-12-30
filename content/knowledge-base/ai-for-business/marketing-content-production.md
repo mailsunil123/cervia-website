@@ -48,7 +48,7 @@ One brief can produce several formats: a blog post, then a newsletter section, t
 | **Editor** | Adds expertise and approves | A named person for each piece |
 | **Publishing** | Gets it out | Your CMS, newsletter tool and social scheduler |
 
-This is the lightest of the five to set up. Much of the value comes from the brand kit and templates, which can live in an AI workspace your team already pays for. A custom tool is worth it when you produce at volume or want drafts to pull in product data automatically.
+This is the lightest of the six to set up. Much of the value comes from the brand kit and templates, which can live in an AI workspace your team already pays for. A custom tool is worth it when you produce at volume or want drafts to pull in product data automatically.
 
 ## What it costs and what it saves
 

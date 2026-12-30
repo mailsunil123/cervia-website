@@ -9,7 +9,7 @@
   sections:
     - id: start
       title: Start here
-      summary: The five use cases side by side, and how to estimate ROI.
+      summary: The six use cases side by side, and how to estimate ROI.
     - id: use-cases
       title: Use cases
       summary: What each solution does, its architecture, and a worked ROI example.

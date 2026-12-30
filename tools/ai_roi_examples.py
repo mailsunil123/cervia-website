@@ -34,3 +34,12 @@ R['knowledge'] = summary("knowledge", hours*40*0.5, 25*8*21*0.03 + 150 + 300, 15
 h = 6*5 + 30*0.5 + 4*3
 print("content hours/mo:", h, "saved:", h*0.3)
 R['content'] = summary("content", h*0.3*50, 60+100, 5000)
+# 6 customer onboarding: 20 new clients/mo, 4 h staff time each today, AI halves it, $40/h;
+#   running: AI ~$1/client + $100 portal/e-signature + $200 hosting/upkeep; $12k build.
+#   scenario: one more client kept every two months (fewer drop-offs), worth $3,000 first-year gross profit
+print("onboarding AI usage per client (25 docs x 3k in/400 out + 10 messages x 2k in/300 out):",
+      round(25*tok(3000,400) + 10*tok(2000,300), 2))
+ob_time = 20*(4*0.5)*40
+ob_run = 20*1 + 100 + 200
+R['onboard_time'] = summary("onboard(time)", ob_time, ob_run, 12000)
+R['onboard_keep'] = summary("onboard(+keep)", ob_time + 3000/2, ob_run, 12000)

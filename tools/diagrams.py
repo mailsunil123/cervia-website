@@ -200,3 +200,19 @@ diagram("marketing-content", "Marketing content production", [
     E("check", "edit"), E("edit", "pub", "approved"), E("pub", "perf", "", True),
     E("perf", "know", "", True),
 ], "A person approves everything. Results feed future drafts.")
+
+# 6. Customer onboarding
+diagram("customer-onboarding", "Customer onboarding", [
+    N("cust", "New customer", "actor", 0, 0, "Accepts proposal or signs up"),
+    N("portal", "Onboarding portal", "system", 1, 0, "Form, uploads, e-signature"),
+    N("ai", "AI document check", "ai", 2, 0, "Reads, extracts, finds gaps"),
+    N("chase", "Follow-up assistant", "ai", 1, 1, "Reminds about what's missing"),
+    N("verify", "Verification checks", "rule", 2, 1, "ID, sanctions, credit if needed"),
+    N("approve", "Staff approval", "human", 2, 2, "Reviews the summary"),
+    N("setup", "Set up accounts", "system", 1, 3, "CRM, billing, project tools"),
+    N("welcome", "Welcome + kick-off", "actor", 2, 3, "First steps and a booked call"),
+], [
+    E("cust", "portal"), E("portal", "ai"), E("ai", "chase", "something missing"),
+    E("ai", "verify", "all there"), E("verify", "approve", "results"),
+    E("approve", "setup", "approved"), E("approve", "welcome"),
+], "Reminders continue until everything is in; a person approves every new customer.")
