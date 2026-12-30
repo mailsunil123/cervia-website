@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The CAP trade-off | System design | Cervia knowledge base</title>
+<meta name="description" content="When servers lose contact with each other, your system must choose: keep answering (possibly with out-of-date data) or refuse until they agree.">
+<link rel="canonical" href="https://cervia.ai/knowledge-base/system-design/cap-theorem/">
+<meta property="og:title" content="The CAP trade-off | System design | Cervia knowledge base">
+<meta property="og:description" content="When servers lose contact with each other, your system must choose: keep answering (possibly with out-of-date data) or refuse until they agree.">
+<meta property="og:url" content="https://cervia.ai/knowledge-base/system-design/cap-theorem/">
+<meta property="og:image" content="https://cervia.ai/icon-512.png">
+<meta name="theme-color" content="#0E1116">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/knowledge-base/kb.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "The CAP trade-off", "description": "When servers lose contact with each other, your system must choose: keep answering (possibly with out-of-date data) or refuse until they agree.", "dateModified": "2026-12-28", "author": {"@type": "Organization", "name": "Cervia"}, "publisher": {"@type": "Organization", "name": "Cervia", "url": "https://cervia.ai"}, "url": "https://cervia.ai/knowledge-base/system-design/cap-theorem/"}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="wrap"><nav aria-label="Main">
+<a href="/" class="brand" aria-label="Cervia home"><svg width="34" height="34" viewBox="0 0 48 48" aria-hidden="true"><path d="M35.3 12.7 A16 16 0 1 0 35.3 35.3" stroke="#0E1116" stroke-width="5.5" fill="none" stroke-linecap="round"></path><path d="M39 17 L40.8 22.2 L46 24 L40.8 25.8 L39 31 L37.2 25.8 L32 24 L37.2 22.2 Z" fill="#2B4DE0"></path></svg>Cervia</a>
+<div class="links">
+<a href="/#services">Services</a><a href="/#ai">AI &amp; automation</a><a href="/#process">How we work</a><a href="/knowledge-base/" class="current">Knowledge base</a>
+<a href="/#contact" class="cta">Contact us</a>
+</div></nav></div></header>
+
+<div class="kb-bar"><div class="wrap kb-bar-inner">
+<a href="/knowledge-base/" class="kb-bar-home">Knowledge base</a>
+<div class="kb-search" role="search">
+<label for="kb-q-bar" class="sr">Search the knowledge base</label>
+<svg class="kb-search-icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-3.5-3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+<input id="kb-q-bar" type="search" data-kb-search placeholder="Search the knowledge base" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="kb-r-bar" aria-autocomplete="list">
+<kbd class="kb-key" aria-hidden="true">/</kbd>
+<div class="kb-results" id="kb-r-bar" role="listbox" hidden></div>
+</div>
+</div></div>
+<main id="main">
+
+<div class="wrap">
+<nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/knowledge-base/">Knowledge base</a></li><li><a href="/knowledge-base/system-design/">System design</a></li><li><a href="/knowledge-base/system-design/#agreement">Keeping servers in agreement</a></li><li><span aria-current="page">The CAP trade-off</span></li></ol></nav>
+<div class="layout has-toc">
+<aside class="side">
+<details class="side-details" open><summary>Browse System design</summary>
+<nav aria-label="Knowledge base topics"><p class="side-title">Topics</p><ul class="nav"><li class="open"><a href="/knowledge-base/system-design/" class="nav-topic">System design<span class="count">13</span></a><ul class="nav-sections"><li class="nav-section"><span>Handling traffic</span><ul><li><a href="/knowledge-base/system-design/load-balancing/">Load balancing</a></li><li><a href="/knowledge-base/system-design/cdn/">Content delivery networks (CDN)</a></li><li><a href="/knowledge-base/system-design/rate-limiting/">Rate limiting</a></li></ul></li><li class="nav-section"><span>Storing and scaling data</span><ul><li><a href="/knowledge-base/system-design/caching/">Caching</a></li><li><a href="/knowledge-base/system-design/replication/">Database replication</a></li><li><a href="/knowledge-base/system-design/sharding/">Sharding</a></li></ul></li><li class="nav-section"><span>Moving slow work to the background</span><ul><li><a href="/knowledge-base/system-design/message-queues/">Message queues</a></li><li><a href="/knowledge-base/system-design/delivery-semantics/">Delivery guarantees</a></li></ul></li><li class="nav-section"><span>Surviving failure</span><ul><li><a href="/knowledge-base/system-design/fault-tolerance/">Fault tolerance</a></li><li><a href="/knowledge-base/system-design/idempotency/">Idempotency (preventing double actions)</a></li></ul></li><li class="nav-section"><span>Keeping servers in agreement</span><ul><li><a href="/knowledge-base/system-design/cap-theorem/" class="is-current" aria-current="page">The CAP trade-off</a></li><li><a href="/knowledge-base/system-design/consistency-models/">Consistency models</a></li><li><a href="/knowledge-base/system-design/leader-election/">Leader election</a></li></ul></li></ul></li></ul></nav>
+</details>
+</aside>
+<article class="main-col article">
+<header class="page-head"><p class="eyebrow">Keeping servers in agreement</p><h1>The CAP trade-off</h1>
+<p class="lead">When servers lose contact with each other, your system must choose: keep answering (possibly with out-of-date data) or refuse until they agree.</p>
+<p class="meta">Updated <time datetime="2026-12-28">28 Dec 2026</time> · 1 min read</p></header>
+<div class="prose"><h2 id="signs-you-have-it">Signs you have it</h2>
+<ul>
+<li>Systems spread across data centres or regions</li>
+<li>Unclear behaviour when the network between servers fails</li>
+<li>Debates about whether data can ever be “slightly wrong”</li>
+</ul>
+<h2 id="the-fix">The fix</h2>
+<p>Accept that network splits will happen, then decide per feature what matters more. Payments and stock levels should usually stay correct even if that means briefly refusing requests; likes, views and recommendations can stay available and catch up later.</p>
+<h2 id="what-to-watch-out-for">What to watch out for</h2>
+<ul>
+<li>It isn't one choice for the whole system. Different features can make different choices.</li>
+<li>Most of the time there is no network split. The everyday trade-off is between speed and freshness.</li>
+<li>Write the decision down, so everyone knows what the system does when things go wrong.</li>
+</ul></div>
+<nav class="prev-next" aria-label="More in this topic"><a class="pn prev" href="/knowledge-base/system-design/idempotency/"><span>Previous</span>Idempotency (preventing double actions)</a><a class="pn next" href="/knowledge-base/system-design/consistency-models/"><span>Next</span>Consistency models</a></nav>
+</article>
+<aside class="toc"><p class="side-title">On this page</p><ul><li><a href="#signs-you-have-it">Signs you have it</a></li><li><a href="#the-fix">The fix</a></li><li><a href="#what-to-watch-out-for">What to watch out for</a></li></ul></aside>
+</div>
+</div>
+</main>
+<section class="cta-band"><div class="wrap">
+<div><h2>Working through one of these right now?</h2><p>We help teams find the real cause and fix it properly. Tell us what's happening and we'll reply within one business day.</p></div>
+<a class="btn" href="/#contact">Contact us</a>
+</div></section>
+<footer><div class="wrap">
+<p>© 2026 Cervia. All rights reserved.</p>
+<div class="foot-links"><a href="/#services">Services</a><a href="/#process">Process</a><a href="/knowledge-base/">Knowledge base</a><a href="/#contact">Contact us</a><a href="mailto:support@cervia.ai?subject=Enquiry%20from%20cervia.ai">support@cervia.ai</a></div>
+</div></footer>
+<script src="/knowledge-base/kb.js" defer></script>
+</body>
+</html>

@@ -13,8 +13,9 @@ Live at [cervia.ai](https://cervia.ai).
 | `design/` | Source design files (home page and logo explorations) |
 | `server.js`, `package.json` | Express server for GoDaddy Node.js Hosting (serves `public/`, handles the contact form) |
 | `src/server/email.js` | GoDaddy email gateway helper |
-| `public/knowledge-base/index.html` | Knowledge base: common system problems in problem → solution format |
-| `tools/build_kb.py` | Builds the knowledge base page; articles live at the top of this file |
+| `content/knowledge-base/` | Knowledge base articles (one Markdown file each) and `topics.yaml` |
+| `public/knowledge-base/` | Generated knowledge base pages (don't edit by hand) |
+| `tools/build_kb.py`, `tools/kb_assets/` | Knowledge base builder, styles and search script |
 | `tools/build_site.py` | Rebuilds `index.html` from `design/Main.dc.html` |
 
 ## Deploying
@@ -49,9 +50,11 @@ python3 tools/build_site.py design/Main.dc.html public
 
 ## Knowledge base
 
-Articles are defined in `tools/build_kb.py` (problem, signs, solution, watch-outs). To add or edit one, change the list and run:
+Topics are listed in `content/knowledge-base/topics.yaml`; each article is a Markdown file in its topic's folder. The builder makes a home page (topics + search), a page per topic and a page per article, plus `search-index.json` and `public/sitemap.xml`:
 
 ```bash
-python3 tools/build_kb.py public
+pip install markdown pyyaml
+python3 tools/build_kb.py
 ```
 
+See [content/knowledge-base/README.md](content/knowledge-base/README.md) for how to add articles and topics.

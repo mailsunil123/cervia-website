@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>System design | Cervia knowledge base</title>
+<meta name="description" content="Keeping software fast and reliable as it grows, from traffic spikes to data that won&#x27;t stay in sync.">
+<link rel="canonical" href="https://cervia.ai/knowledge-base/system-design/">
+<meta property="og:title" content="System design | Cervia knowledge base">
+<meta property="og:description" content="Keeping software fast and reliable as it grows, from traffic spikes to data that won&#x27;t stay in sync.">
+<meta property="og:url" content="https://cervia.ai/knowledge-base/system-design/">
+<meta property="og:image" content="https://cervia.ai/icon-512.png">
+<meta name="theme-color" content="#0E1116">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/knowledge-base/kb.css">
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="wrap"><nav aria-label="Main">
+<a href="/" class="brand" aria-label="Cervia home"><svg width="34" height="34" viewBox="0 0 48 48" aria-hidden="true"><path d="M35.3 12.7 A16 16 0 1 0 35.3 35.3" stroke="#0E1116" stroke-width="5.5" fill="none" stroke-linecap="round"></path><path d="M39 17 L40.8 22.2 L46 24 L40.8 25.8 L39 31 L37.2 25.8 L32 24 L37.2 22.2 Z" fill="#2B4DE0"></path></svg>Cervia</a>
+<div class="links">
+<a href="/#services">Services</a><a href="/#ai">AI &amp; automation</a><a href="/#process">How we work</a><a href="/knowledge-base/" class="current">Knowledge base</a>
+<a href="/#contact" class="cta">Contact us</a>
+</div></nav></div></header>
+
+<div class="kb-bar"><div class="wrap kb-bar-inner">
+<a href="/knowledge-base/" class="kb-bar-home">Knowledge base</a>
+<div class="kb-search" role="search">
+<label for="kb-q-bar" class="sr">Search the knowledge base</label>
+<svg class="kb-search-icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-3.5-3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+<input id="kb-q-bar" type="search" data-kb-search placeholder="Search the knowledge base" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="kb-r-bar" aria-autocomplete="list">
+<kbd class="kb-key" aria-hidden="true">/</kbd>
+<div class="kb-results" id="kb-r-bar" role="listbox" hidden></div>
+</div>
+</div></div>
+<main id="main">
+
+<div class="wrap">
+<nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/knowledge-base/">Knowledge base</a></li><li><span aria-current="page">System design</span></li></ol></nav>
+<div class="layout">
+<aside class="side">
+<details class="side-details" open><summary>Browse System design</summary>
+<nav aria-label="Knowledge base topics"><p class="side-title">Topics</p><ul class="nav"><li class="open"><a href="/knowledge-base/system-design/" class="nav-topic is-current" aria-current="page">System design<span class="count">13</span></a><ul class="nav-sections"><li class="nav-section"><span>Handling traffic</span><ul><li><a href="/knowledge-base/system-design/load-balancing/">Load balancing</a></li><li><a href="/knowledge-base/system-design/cdn/">Content delivery networks (CDN)</a></li><li><a href="/knowledge-base/system-design/rate-limiting/">Rate limiting</a></li></ul></li><li class="nav-section"><span>Storing and scaling data</span><ul><li><a href="/knowledge-base/system-design/caching/">Caching</a></li><li><a href="/knowledge-base/system-design/replication/">Database replication</a></li><li><a href="/knowledge-base/system-design/sharding/">Sharding</a></li></ul></li><li class="nav-section"><span>Moving slow work to the background</span><ul><li><a href="/knowledge-base/system-design/message-queues/">Message queues</a></li><li><a href="/knowledge-base/system-design/delivery-semantics/">Delivery guarantees</a></li></ul></li><li class="nav-section"><span>Surviving failure</span><ul><li><a href="/knowledge-base/system-design/fault-tolerance/">Fault tolerance</a></li><li><a href="/knowledge-base/system-design/idempotency/">Idempotency (preventing double actions)</a></li></ul></li><li class="nav-section"><span>Keeping servers in agreement</span><ul><li><a href="/knowledge-base/system-design/cap-theorem/">The CAP trade-off</a></li><li><a href="/knowledge-base/system-design/consistency-models/">Consistency models</a></li><li><a href="/knowledge-base/system-design/leader-election/">Leader election</a></li></ul></li></ul></li></ul></nav>
+</details>
+</aside>
+<div class="main-col">
+<header class="page-head"><p class="eyebrow">Topic</p><h1>System design</h1><p class="lead">Keeping software fast and reliable as it grows, from traffic spikes to data that won&#x27;t stay in sync.</p>
+<div class="jump" aria-label="Sections"><a href="#traffic">Handling traffic</a><a href="#data">Storing and scaling data</a><a href="#background">Moving slow work to the background</a><a href="#failure">Surviving failure</a><a href="#agreement">Keeping servers in agreement</a></div></header>
+<section class="topic-section" id="traffic" aria-labelledby="s-traffic">
+<div class="section-head"><h2 id="s-traffic">Handling traffic</h2><p>When more people use your product than one server can handle.</p></div>
+<ul class="article-list"><li><a class="article-row" href="/knowledge-base/system-design/load-balancing/">
+<span class="row-text"><span class="row-title">Load balancing</span><span class="row-summary">Your site slows to a crawl at busy times, and if the one server running it goes down, everything goes down with it.</span></span><svg class="arrow" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li><li><a class="article-row" href="/knowledge-base/system-design/cdn/">
+<span class="row-text"><span class="row-title">Content delivery networks (CDN)</span><span class="row-summary">Pages, images and downloads load slowly for customers far from your servers, and your servers spend their time sending the same files over and over.</span></span><svg class="arrow" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li><li><a class="article-row" href="/knowledge-base/system-design/rate-limiting/">
+<span class="row-text"><span class="row-title">Rate limiting</span><span class="row-summary">One customer&#x27;s script, a scraper or an attacker floods your service with requests, and everyone else&#x27;s experience suffers.</span></span><svg class="arrow" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li></ul></section><section class="topic-section" id="data" aria-labelledby="s-data">
+<div class="section-head"><h2 id="s-data">Storing and scaling data</h2><p>When the database becomes the bottleneck.</p></div>
+<ul class="article-list"><li><a class="article-row" href="/knowledge-base/system-design/caching/">
+<span class="row-text"><span class="row-title">Caching</span><span class="row-summary">The same slow database queries or API calls run again and again, making pages slow and the database overloaded.</span></span><svg class="arrow" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li><li><a class="article-row" href="/knowledge-base/system-design/replication/">
+<span class="row-text"><span class="row-title">Database replication</span><span class="row-summary">Your database is a single point of failure: if it goes down, the business stops. Heavy reporting queries also slow down everyday use.</span></span><svg class="arrow" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li><li><a class="article-row" href="/knowledge-base/system-design/sharding/">
+<span class="row-text"><span class="row-title">Sharding</span><span class="row-summary">Your data or write volume has grown beyond what even a large single database server can handle.</span></span><svg class="arrow" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li></ul></section><section class="topic-section" id="background" aria-labelledby="s-background">
+<div class="section-head"><h2 id="s-background">Moving slow work to the background</h2><p>When users wait for work that doesn&#x27;t need them.</p></div>
+<ul class="article-list"><li><a class="article-row" href="/knowledge-base/system-design/message-queues/">
+<span class="row-text"><span class="row-title">Message queues</span><span class="row-summary">Users stare at a loading spinner while your system sends emails, generates reports or talks to slow outside services, and busy moments cause timeouts.</span></span><svg class="arrow" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li><li><a class="article-row" href="/knowledge-base/system-design/delivery-semantics/">
+<span class="row-text"><span class="row-title">Delivery guarantees</span><span class="row-summary">Messages between parts of your system occasionally go missing, or get processed twice, causing lost orders or duplicate emails.</span></span><svg class="arrow" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li></ul></section><section class="topic-section" id="failure" aria-labelledby="s-failure">
+<div class="section-head"><h2 id="s-failure">Surviving failure</h2><p>When something breaks, and something always does.</p></div>
+<ul class="article-list"><li><a class="article-row" href="/knowledge-base/system-design/fault-tolerance/">
+<span class="row-text"><span class="row-title">Fault tolerance</span><span class="row-summary">When one part of your system or one outside service fails, the failure spreads and takes everything else down with it.</span></span><svg class="arrow" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li><li><a class="article-row" href="/knowledge-base/system-design/idempotency/">
+<span class="row-text"><span class="row-title">Idempotency (preventing double actions)</span><span class="row-summary">A customer is charged twice, or an order is created twice, because they double-clicked, refreshed, or the system retried after a timeout.</span></span><svg class="arrow" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li></ul></section><section class="topic-section" id="agreement" aria-labelledby="s-agreement">
+<div class="section-head"><h2 id="s-agreement">Keeping servers in agreement</h2><p>When several machines must agree on the same truth.</p></div>
+<ul class="article-list"><li><a class="article-row" href="/knowledge-base/system-design/cap-theorem/">
+<span class="row-text"><span class="row-title">The CAP trade-off</span><span class="row-summary">When servers lose contact with each other, your system must choose: keep answering (possibly with out-of-date data) or refuse until they agree.</span></span><svg class="arrow" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li><li><a class="article-row" href="/knowledge-base/system-design/consistency-models/">
+<span class="row-text"><span class="row-title">Consistency models</span><span class="row-summary">Users see old data, or different users see different data, which leads to confusion, support tickets and lost trust.</span></span><svg class="arrow" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li><li><a class="article-row" href="/knowledge-base/system-design/leader-election/">
+<span class="row-text"><span class="row-title">Leader election</span><span class="row-summary">Two servers both believe they&#x27;re in charge (“split brain”), so scheduled jobs run twice, or both accept conflicting changes.</span></span><svg class="arrow" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li></ul></section>
+</div>
+</div>
+</div>
+</main>
+<section class="cta-band"><div class="wrap">
+<div><h2>Working through one of these right now?</h2><p>We help teams find the real cause and fix it properly. Tell us what's happening and we'll reply within one business day.</p></div>
+<a class="btn" href="/#contact">Contact us</a>
+</div></section>
+<footer><div class="wrap">
+<p>© 2026 Cervia. All rights reserved.</p>
+<div class="foot-links"><a href="/#services">Services</a><a href="/#process">Process</a><a href="/knowledge-base/">Knowledge base</a><a href="/#contact">Contact us</a><a href="mailto:support@cervia.ai?subject=Enquiry%20from%20cervia.ai">support@cervia.ai</a></div>
+</div></footer>
+<script src="/knowledge-base/kb.js" defer></script>
+</body>
+</html>

@@ -1,162 +1,125 @@
-"""Build public/knowledge-base/index.html from the articles below.
+"""Build the Cervia knowledge base from Markdown files.
 
-Each article is written in problem -> solution mode:
-  problem  : what the business / user actually experiences
-  signs    : how you can tell it's happening
-  solution : the standard fix
-  watch    : what the fix can break (every fix has a cost)
+Content:  content/knowledge-base/topics.yaml           topics and their sections
+          content/knowledge-base/<topic>/<article>.md  one file per article
+Assets:   tools/kb_assets/kb.css, kb.js                copied into the output
+Output:   public/knowledge-base/index.html                     home (topics + search)
+          public/knowledge-base/<topic>/index.html             topic page
+          public/knowledge-base/<topic>/<article>/index.html   article page
+          public/knowledge-base/search-index.json              search data
+          public/sitemap.xml                                   all public pages
 
-Run:  python3 tools/build_kb.py public
+Run:  python3 tools/build_kb.py            (needs: pip install markdown pyyaml)
 """
-import html, os, sys
+import datetime as dt
+import html
+import json
+import math
+import os
+import re
+import shutil
+import sys
 
-GROUPS = [
-    ("traffic", "Handling traffic", "When more people use your product than one server can handle.", "Traffic"),
-    ("data", "Storing and scaling data", "When the database becomes the bottleneck.", "Data"),
-    ("background", "Moving slow work to the background", "When users wait for work that doesn't need them.", "Background work"),
-    ("failure", "Surviving failure", "When something breaks, and something always does.", "Failures"),
-    ("agreement", "Keeping servers in agreement", "When several machines must agree on the same truth.", "Consistency"),
-]
+import markdown
+import yaml
 
-ARTICLES = [
-    # ---------------- Handling traffic ----------------
-    dict(id="load-balancing", group="traffic", title="Load balancing",
-         problem="Your site slows to a crawl at busy times, and if the one server running it goes down, everything goes down with it.",
-         signs=["Response times climb as traffic grows", "CPU on a single server sits near 100%", "Any restart or deploy means downtime"],
-         solution="Run several identical copies of your application and put a load balancer in front of them. It spreads incoming requests across the copies and uses health checks to stop sending traffic to any copy that fails, so you can also add capacity by simply adding servers.",
-         watch=["If login sessions or uploads are stored on one server, users get logged out when they land on another. Keep servers stateless and store sessions in a shared store.",
-                "The load balancer itself must not become the new single point of failure. Use a managed, redundant one.",
-                "More servers won't help if the real bottleneck is the database behind them."]),
-    dict(id="cdn", group="traffic", title="Content delivery networks (CDN)",
-         problem="Pages, images and downloads load slowly for customers far from your servers, and your servers spend their time sending the same files over and over.",
-         signs=["Slow page loads in some countries but not others", "Most traffic is images, scripts or video", "Bandwidth bills keep rising"],
-         solution="Serve static files (images, CSS, JavaScript, video) from a CDN, a network of servers around the world that keeps copies close to your users. Your own servers only handle the requests that really need them.",
-         watch=["Visitors may see an old version after you deploy. Give files versioned names (app.3f2a.js) so new releases are picked up immediately.",
-                "Never cache personalised pages (accounts, carts) for everyone, or one customer may see another's data.",
-                "A CDN speeds up delivery, not a slow application. Fix slow pages at the source too."]),
-    dict(id="rate-limiting", group="traffic", title="Rate limiting",
-         problem="One customer's script, a scraper or an attacker floods your service with requests, and everyone else's experience suffers.",
-         signs=["Sudden traffic spikes from a few IPs or API keys", "Login pages hit by thousands of password attempts", "Costs jump with no matching rise in real customers"],
-         solution="Limit how many requests each user, API key or IP address can make in a given time, for example 100 per minute. Requests over the limit get a clear \u201ctoo many requests\u201d answer with a time to retry, instead of slowing the whole system down.",
-         watch=["Many people in one office can share an IP address. Limit by account or API key where you can.",
-                "With several servers, the counters must be shared (for example in Redis), or each server enforces its own separate limit.",
-                "Set limits from real usage data, so normal busy customers are never blocked."]),
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+CONTENT = os.path.join(ROOT, "content", "knowledge-base")
+ASSETS = os.path.join(ROOT, "tools", "kb_assets")
+PUBLIC = os.path.join(ROOT, "public")
+OUT = os.path.join(PUBLIC, "knowledge-base")
+SITE = "https://cervia.ai"
+BASE = "/knowledge-base/"
 
-    # ---------------- Storing and scaling data ----------------
-    dict(id="caching", group="data", title="Caching",
-         problem="The same slow database queries or API calls run again and again, making pages slow and the database overloaded.",
-         signs=["A handful of queries take most of the database time", "The same data is read far more often than it changes", "Pages slow down sharply at peak times"],
-         solution="First find out why it's slow: a missing index or an inefficient query is often the real fix. Then keep frequently read results in fast memory (such as Redis) for a set time, so most requests never reach the database.",
-         watch=["Users can see out-of-date data. Decide how stale is acceptable, and clear the cache whenever the data changes.",
-                "When a popular cached item expires, thousands of requests can hit the database at once. Refresh popular items ahead of time.",
-                "A cache can hide a problem that comes back the moment the cache is empty, for example after a restart."]),
-    dict(id="replication", group="data", title="Database replication",
-         problem="Your database is a single point of failure: if it goes down, the business stops. Heavy reporting queries also slow down everyday use.",
-         signs=["No live copy of the database exists", "Reports and dashboards slow the main app", "Recovering from a failure would mean restoring a backup"],
-         solution="Keep one or more live copies (replicas) of the database that stay in sync with the main one. Send reports and read-heavy pages to the replicas, and fail over to a replica automatically if the main database fails.",
-         watch=["Replicas run slightly behind. A user who saves something and immediately reloads may not see their change unless that read goes to the main database.",
-                "Replicas help with reads, not writes. If writes are the bottleneck, look at queries, indexes or sharding instead.",
-                "Test failover regularly. One that has never been tried usually fails when you need it."]),
-    dict(id="sharding", group="data", title="Sharding",
-         problem="Your data or write volume has grown beyond what even a large single database server can handle.",
-         signs=["Tables with billions of rows", "Write load stays high after tuning and a bigger server", "Backups and migrations take many hours"],
-         solution="Split the data across several databases by a key, for example customer ID, so each database holds only a part of it. Each shard handles a fraction of the load, and you add shards as you grow.",
-         watch=["Queries that span many shards, such as reports across all customers, become slow and complicated.",
-                "One very large customer can overload a single shard (a \u201chot shard\u201d).",
-                "Changing the split later is hard work. Try indexing, caching, replicas and a bigger server first: sharding is a last resort."]),
+e = lambda s: html.escape(str(s), quote=True)
 
-    # ---------------- Background work ----------------
-    dict(id="message-queues", group="background", title="Message queues",
-         problem="Users stare at a loading spinner while your system sends emails, generates reports or talks to slow outside services, and busy moments cause timeouts.",
-         signs=["Requests time out during traffic spikes", "Pages wait on emails, PDFs or third-party APIs", "A slow partner service slows down your whole app"],
-         solution="Put the slow work on a queue and answer the user straight away. Background workers then pick up the jobs and process them at a steady pace, so spikes are absorbed by the queue instead of your users.",
-         watch=["The work isn't finished when the user is told \u201cdone\u201d. Show a clear status (\u201cprocessing\u201d, \u201csent\u201d) and notify them if a job fails.",
-                "If workers can't keep up, the queue just grows. Monitor queue length and add workers when needed.",
-                "Jobs can fail halfway. Make each job safe to run again (see idempotency)."]),
-    dict(id="delivery-semantics", group="background", title="Delivery guarantees",
-         problem="Messages between parts of your system occasionally go missing, or get processed twice, causing lost orders or duplicate emails.",
-         signs=["Rare missing orders or notifications", "Customers receive the same email twice", "Numbers in two systems never quite match"],
-         solution="Understand the guarantee your queue gives. \u201cAt most once\u201d can lose messages; \u201cat least once\u201d never loses them but may deliver some twice. The reliable approach is at-least-once delivery combined with handlers that safely ignore duplicates, plus a \u201cdead letter\u201d queue for messages that keep failing.",
-         watch=["\u201cExactly once\u201d delivery is mostly a marketing promise. In practice it means at-least-once plus duplicate handling.",
-                "Only acknowledge a message after the work is really done, or a crash will lose it.",
-                "Review the dead-letter queue regularly. It's where real problems quietly pile up."]),
 
-    # ---------------- Surviving failure ----------------
-    dict(id="fault-tolerance", group="failure", title="Fault tolerance",
-         problem="When one part of your system or one outside service fails, the failure spreads and takes everything else down with it.",
-         signs=["An outage at a payment or email provider breaks unrelated pages", "Requests hang instead of failing quickly", "Small incidents turn into full outages"],
-         solution="Design for failure: set timeouts on every outside call, retry briefly with increasing delays, use \u201ccircuit breakers\u201d that stop calling a service that is clearly down, and degrade gracefully (for example, show the page without recommendations rather than an error).",
-         watch=["Retries against an already overloaded service make the outage worse. Limit them and add random delays.",
-                "Fallbacks that are never tested often don't work. Practise by deliberately switching services off in a test environment.",
-                "Good monitoring and alerts matter as much as the code: you can't fix what you can't see."]),
-    dict(id="idempotency", group="failure", title="Idempotency (preventing double actions)",
-         problem="A customer is charged twice, or an order is created twice, because they double-clicked, refreshed, or the system retried after a timeout.",
-         signs=["Duplicate payments or orders in your records", "Refund requests for \u201cdouble charges\u201d", "Retries after timeouts create extra records"],
-         solution="Make important actions safe to repeat. Each request carries a unique key (an \u201cidempotency key\u201d); the server remembers which keys it has already handled and returns the original result instead of doing the work again. Database unique constraints add a second safety net.",
-         watch=["The key must be created once per action, on the client, not regenerated on each retry.",
-                "Decide how long to remember keys, and make sure they're stored safely even if the server crashes mid-way.",
-                "Apply it everywhere money or stock changes, not just on the obvious payment button."]),
+# ---------------------------------------------------------------- content
+def load():
+    topics = yaml.safe_load(open(os.path.join(CONTENT, "topics.yaml"), encoding="utf-8"))
+    problems = []
+    for t in topics:
+        t["articles"] = []
+        t["section_ids"] = [s["id"] for s in t.get("sections", [])]
+        folder = os.path.join(CONTENT, t["id"])
+        if not os.path.isdir(folder):
+            continue
+        for name in sorted(os.listdir(folder)):
+            if not name.endswith(".md") or name.startswith("_"):
+                continue
+            path = os.path.join(folder, name)
+            raw = open(path, encoding="utf-8").read()
+            m = re.match(r"^---\n(.*?)\n---\n(.*)$", raw, re.S)
+            if not m:
+                problems.append(f"{path}: missing front matter (--- ... ---)")
+                continue
+            meta = yaml.safe_load(m.group(1)) or {}
+            a = {"id": name[:-3], "topic": t["id"], "body_md": m.group(2).strip(), **meta}
+            for key in ("title", "section", "summary"):
+                if not a.get(key):
+                    problems.append(f"{path}: front matter needs `{key}`")
+            if a.get("section") not in t["section_ids"]:
+                problems.append(f"{path}: section `{a.get('section')}` is not one of {t['section_ids']} (topics.yaml)")
+            if not re.fullmatch(r"[a-z0-9]+(-[a-z0-9]+)*", a["id"]):
+                problems.append(f"{path}: file name must be lowercase-words-with-dashes")
+            a["order"] = a.get("order", 999)
+            upd = a.get("updated")
+            a["updated"] = upd if isinstance(upd, dt.date) else (dt.date.fromisoformat(str(upd)) if upd else dt.date.today())
+            t["articles"].append(a)
+    if problems:
+        sys.exit("Knowledge base problems:\n  - " + "\n  - ".join(problems))
 
-    # ---------------- Keeping servers in agreement ----------------
-    dict(id="cap-theorem", group="agreement", title="The CAP trade-off",
-         problem="When servers lose contact with each other, your system must choose: keep answering (possibly with out-of-date data) or refuse until they agree.",
-         signs=["Systems spread across data centres or regions", "Unclear behaviour when the network between servers fails", "Debates about whether data can ever be \u201cslightly wrong\u201d"],
-         solution="Accept that network splits will happen, then decide per feature what matters more. Payments and stock levels should usually stay correct even if that means briefly refusing requests; likes, views and recommendations can stay available and catch up later.",
-         watch=["It isn't one choice for the whole system. Different features can make different choices.",
-                "Most of the time there is no network split. The everyday trade-off is between speed and freshness.",
-                "Write the decision down, so everyone knows what the system does when things go wrong."]),
-    dict(id="consistency-models", group="agreement", title="Consistency models",
-         problem="Users see old data, or different users see different data, which leads to confusion, support tickets and lost trust.",
-         signs=["\u201cI saved it but it's not there\u201d support tickets", "Two screens show different numbers for the same thing", "Data that \u201cfixes itself\u201d after a few seconds"],
-         solution="Choose the right level of consistency for each feature. Strong consistency means everyone always sees the latest data (slower, but essential for balances). \u201cRead your own writes\u201d means each user always sees their own changes. Eventual consistency means everyone catches up within moments (fast, fine for feeds and counters).",
-         watch=["Stronger consistency costs speed and availability. Use it where it truly matters.",
-                "Most \u201cmy change disappeared\u201d bugs are fixed by reading a user's own data from the main database right after they change it.",
-                "Caches and replicas each add their own delay. Count them all when deciding what users will see."]),
-    dict(id="leader-election", group="agreement", title="Leader election",
-         problem="Two servers both believe they're in charge (\u201csplit brain\u201d), so scheduled jobs run twice, or both accept conflicting changes.",
-         signs=["Scheduled jobs occasionally run twice", "Conflicting writes after a network glitch", "Failover that leaves two \u201cprimary\u201d servers"],
-         solution="Use a proven coordination service (such as etcd, ZooKeeper or Consul, or a managed database lock) to choose exactly one leader. A leader only stays in charge while a majority of nodes agree, and every action carries a \u201cterm\u201d number so commands from an old leader are rejected.",
-         watch=["Don't build your own election logic. It's one of the hardest problems in computing; use battle-tested tools.",
-                "Test with a network split, not just by stopping a server: a cut-off old leader that keeps running is the dangerous case.",
-                "Keep the leader's job small, so a change of leader is quick and harmless."]),
-]
+    shown = [t for t in topics if t["articles"]]
+    for t in shown:
+        t["sections"] = [s for s in t["sections"] if any(a["section"] == s["id"] for a in t["articles"])]
+        for s in t["sections"]:
+            s["articles"] = sorted((a for a in t["articles"] if a["section"] == s["id"]), key=lambda a: (a["order"], a["title"]))
+        # reading order: by section, then order
+        t["ordered"] = [a for s in t["sections"] for a in s["articles"]]
+        for a in t["ordered"]:
+            a["section_title"] = next(s["title"] for s in t["sections"] if s["id"] == a["section"])
+            a["topic_title"] = t["title"]
+            a["url"] = f"{BASE}{t['id']}/{a['id']}/"
+            render(a)
+    return shown
 
-def e(s):
-    return html.escape(s, quote=True)
 
-def card(a):
-    signs = "".join(f"<li>{e(s)}</li>" for s in a["signs"])
-    watch = "".join(f"<li>{e(s)}</li>" for s in a["watch"])
-    search = e(" ".join([a["title"], a["problem"], a["solution"], " ".join(a["signs"]), " ".join(a["watch"])]).lower())
-    return f"""
-<article class="kb-card" id="{a['id']}" data-group="{a['group']}" data-search="{search}">
-  <h3><a href="#{a['id']}">{e(a['title'])}</a></h3>
-  <div class="kb-problem"><span class="kb-label kb-label-problem">The problem</span><p>{e(a['problem'])}</p></div>
-  <div class="kb-solution"><span class="kb-label kb-label-solution">The solution</span><p>{e(a['solution'])}</p></div>
-  <div class="kb-signs"><span class="kb-label">Signs you have it</span><ul>{signs}</ul></div>
-  <div class="kb-watch"><span class="kb-label kb-label-watch">Watch out for</span><ul>{watch}</ul></div>
-</article>"""
+def render(a):
+    md = markdown.Markdown(extensions=["extra", "sane_lists", "toc"],
+                           extension_configs={"toc": {"toc_depth": "2-2"}})
+    a["body_html"] = md.convert(a["body_md"])
+    a["toc"] = [(tok["id"], tok["name"]) for tok in md.toc_tokens]
+    text = re.sub(r"<[^>]+>", " ", a["body_html"])
+    text = html.unescape(re.sub(r"\s+", " ", text)).strip()
+    a["text"] = text
+    a["minutes"] = max(1, math.ceil(len(text.split()) / 220))
 
-LOGO = '<svg width="38" height="38" viewBox="0 0 48 48" aria-hidden="true"><path d="M35.3 12.7 A16 16 0 1 0 35.3 35.3" stroke="#0E1116" stroke-width="5.5" fill="none" stroke-linecap="round"></path><path d="M39 17 L40.8 22.2 L46 24 L40.8 25.8 L39 31 L37.2 25.8 L32 24 L37.2 22.2 Z" fill="#2B4DE0"></path></svg>'
 
-def build():
-    chips = '<button type="button" class="kb-chip is-active" data-filter="all" aria-pressed="true">All topics</button>' + "".join(
-        f'<button type="button" class="kb-chip" data-filter="{g}" aria-pressed="false">{e(t)}</button>' for g, _t, _s, t in GROUPS)
-    sections = []
-    for g, t, sub, _short in GROUPS:
-        cards = "".join(card(a) for a in ARTICLES if a["group"] == g)
-        sections.append(f'<section class="kb-group" data-group="{g}" aria-labelledby="g-{g}"><div class="kb-group-head"><h2 id="g-{g}">{e(t)}</h2><p>{e(sub)}</p></div><div class="kb-grid">{cards}</div></section>')
-    toc = "".join(f'<li><a href="#{a["id"]}">{e(a["title"])}</a></li>' for a in ARTICLES)
+# ---------------------------------------------------------------- layout
+LOGO = ('<svg width="34" height="34" viewBox="0 0 48 48" aria-hidden="true"><path d="M35.3 12.7 A16 16 0 1 0 35.3 35.3" '
+        'stroke="#0E1116" stroke-width="5.5" fill="none" stroke-linecap="round"></path><path d="M39 17 L40.8 22.2 L46 24 '
+        'L40.8 25.8 L39 31 L37.2 25.8 L32 24 L37.2 22.2 Z" fill="#2B4DE0"></path></svg>')
+ARROW = '<svg class="arrow" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+
+
+def page(title, description, canonical, body, *, search_bar=True, extra_head=""):
+    bar = f"""
+<div class="kb-bar"><div class="wrap kb-bar-inner">
+<a href="{BASE}" class="kb-bar-home">Knowledge base</a>
+{search_box("bar")}
+</div></div>""" if search_bar else ""
     return f"""<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Knowledge base — Common system problems and how to fix them | Cervia</title>
-<meta name="description" content="Plain-English answers to the problems growing software systems run into — slow pages, outages, double charges and out-of-date data — with the fix and the trade-offs of each.">
-<meta property="og:title" content="Cervia knowledge base: common system problems and how to fix them">
-<meta property="og:description" content="Slow pages, outages, double charges, stale data — the problem, the fix, and what to watch out for.">
-<meta property="og:image" content="https://cervia.ai/icon-512.png">
+<title>{e(title)}</title>
+<meta name="description" content="{e(description)}">
+<link rel="canonical" href="{SITE}{canonical}">
+<meta property="og:title" content="{e(title)}">
+<meta property="og:description" content="{e(description)}">
+<meta property="og:url" content="{SITE}{canonical}">
+<meta property="og:image" content="{SITE}/icon-512.png">
 <meta name="theme-color" content="#0E1116">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -164,160 +127,225 @@ def build():
 <link rel="manifest" href="/site.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-<style>
-html{{scroll-behavior:smooth}}@media (prefers-reduced-motion: reduce){{html{{scroll-behavior:auto}}}}
-body{{margin:0;background:#F6F6F3;font-family:Inter,sans-serif;color:#0E1116}}
-a{{color:#0E1116;text-decoration:none}}a:hover{{color:#2B4DE0}}
-h1,h2,h3{{font-family:'Space Grotesk',sans-serif;margin:0}}p{{margin:0}}
-.wrap{{max-width:1200px;margin:0 auto;padding:0 32px}}
-header{{position:sticky;top:0;z-index:50;background:#F6F6F3;border-bottom:1px solid #E2E2DC}}
-header nav{{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;padding:20px 0}}
-.brand{{display:flex;align-items:center;gap:8px;font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:26px;letter-spacing:-.8px}}
-.links{{display:flex;flex-wrap:wrap;align-items:center;gap:28px;font-size:15px;font-weight:500}}
-.links .cta{{background:#0E1116;color:#fff;padding:12px 20px;border-radius:10px}}.links .cta:hover{{color:#fff;opacity:.9}}
-.links .current{{color:#2B4DE0}}
-.hero{{padding:72px 0 40px;display:flex;flex-direction:column;gap:20px;max-width:820px}}
-.eyebrow{{font-size:14px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:#2B4DE0}}
-.hero h1{{font-size:56px;line-height:1.05;letter-spacing:-1.8px;font-weight:600}}
-.hero p{{font-size:19px;line-height:1.6;color:#4A4F57}}
-.principle{{margin-top:8px;background:#fff;border:1px solid #E2E2DC;border-left:0;border-radius:14px;padding:18px 22px;font-size:16px;line-height:1.6;color:#33373D}}
-.principle strong{{color:#0E1116}}
-.tools{{position:sticky;top:85px;z-index:40;background:#F6F6F3;padding:16px 0;border-bottom:1px solid #E2E2DC;display:flex;flex-wrap:wrap;gap:12px;align-items:center}}
-.tools label{{position:absolute;left:-9999px}}
-#kb-search{{flex:1 1 260px;min-width:0;box-sizing:border-box;padding:13px 16px;border:1px solid #C9C9C1;border-radius:10px;font:inherit;font-size:15px;background:#fff}}
-.chips{{display:flex;flex-wrap:wrap;gap:8px}}
-.kb-chip{{font:inherit;font-size:14px;font-weight:500;padding:10px 14px;border-radius:999px;border:1px solid #C9C9C1;background:#fff;color:#0E1116;cursor:pointer;min-height:44px}}
-.kb-chip.is-active{{background:#0E1116;color:#fff;border-color:#0E1116}}
-.layout{{display:flex;flex-wrap:wrap;gap:48px;padding:40px 0 80px}}
-.toc{{flex:0 0 230px;align-self:flex-start;position:sticky;top:170px}}
-.toc p{{font-size:13px;font-weight:600;letter-spacing:1.2px;text-transform:uppercase;color:#5D626B;margin-bottom:12px}}
-.toc ol{{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:9px;font-size:14.5px;color:#4A4F57}}
-.content{{flex:999 1 560px;min-width:0;display:flex;flex-direction:column;gap:56px}}
-.kb-group-head{{display:flex;flex-direction:column;gap:6px;margin-bottom:20px}}
-.kb-group-head h2{{font-size:32px;letter-spacing:-.8px;font-weight:600}}
-.kb-group-head p{{color:#4A4F57;font-size:16px}}
-.kb-grid{{display:flex;flex-direction:column;gap:20px}}
-.kb-card{{scroll-margin-top:180px;background:#fff;border:1px solid #E2E2DC;border-radius:18px;padding:28px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 28px}}
-.kb-card h3{{grid-column:1/-1;font-size:24px;letter-spacing:-.4px;font-weight:600}}
-.kb-problem,.kb-solution{{grid-column:1/-1}}
-.kb-card p,.kb-card li{{font-size:15.5px;line-height:1.6;color:#33373D}}
-.kb-card ul{{margin:6px 0 0;padding-left:20px;display:flex;flex-direction:column;gap:6px}}
-.kb-label{{display:inline-block;font-size:12px;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:#5D626B;margin-bottom:6px}}
-.kb-label-problem{{color:#A4322B}}.kb-label-solution{{color:#1E7A46}}.kb-label-watch{{color:#8A5A00}}
-.kb-problem p{{font-size:17px;color:#0E1116;font-weight:500}}
-.kb-solution{{background:#F2F8F4;border-radius:12px;padding:16px 18px}}
-.kb-watch{{background:#FBF6EA;border-radius:12px;padding:16px 18px}}
-.kb-signs{{background:#F6F6F3;border-radius:12px;padding:16px 18px}}
-.empty{{display:none;padding:40px;text-align:center;color:#4A4F57;background:#fff;border:1px dashed #C9C9C1;border-radius:18px}}
-.cta-band{{background:#0E1116;color:#F6F6F3}}
-.cta-band .wrap{{padding:72px 32px;display:flex;flex-wrap:wrap;gap:24px;align-items:center;justify-content:space-between}}
-.cta-band h2{{font-size:36px;letter-spacing:-1px;font-weight:600;max-width:640px}}
-.cta-band p{{color:#B5BAC3;font-size:17px;margin-top:10px;max-width:640px;line-height:1.6}}
-.cta-band a.btn{{background:#2B4DE0;color:#fff;padding:16px 26px;border-radius:12px;font-weight:600}}
-footer .wrap{{padding:32px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;font-size:14px;color:#5D626B}}
-footer a{{color:#5D626B}}
-.foot-links{{display:flex;flex-wrap:wrap;gap:12px 24px}}
-@media (max-width: 760px){{
-  .wrap{{padding:0 20px}}
-  .links a:not(.cta){{display:none}}
-  .hero{{padding:48px 0 28px}}.hero h1{{font-size:38px;letter-spacing:-1px}}
-  .tools{{position:static;flex-wrap:nowrap;flex-direction:column;align-items:stretch}}
-  .chips{{display:flex;flex-wrap:nowrap;gap:8px;overflow-x:auto;padding-bottom:4px;-webkit-overflow-scrolling:touch}}
-  .kb-chip{{flex:0 0 auto}}
-  #kb-search{{flex:0 0 auto}}
-  .kb-card{{scroll-margin-top:100px}}
-  .toc{{display:none}}
-  .kb-card{{grid-template-columns:minmax(0,1fr);padding:22px}}
-  .cta-band .wrap{{padding:56px 20px}}
-}}
-</style>
+<link rel="stylesheet" href="{BASE}kb.css">
+{extra_head}
 </head>
 <body>
-<header><div class="wrap"><nav aria-label="Main">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="wrap"><nav aria-label="Main">
 <a href="/" class="brand" aria-label="Cervia home">{LOGO}Cervia</a>
 <div class="links">
-<a href="/#services">Services</a><a href="/#ai">AI &amp; automation</a><a href="/#process">How we work</a><a href="/knowledge-base/" class="current" aria-current="page">Knowledge base</a>
+<a href="/#services">Services</a><a href="/#ai">AI &amp; automation</a><a href="/#process">How we work</a><a href="{BASE}" class="current">Knowledge base</a>
 <a href="/#contact" class="cta">Contact us</a>
 </div></nav></div></header>
-
-<main>
-<div class="wrap">
-<div class="hero">
-<p class="eyebrow">Knowledge base</p>
-<h1>Common system problems, and how to fix them.</h1>
-<p>As software grows, the same problems show up again and again: slow pages, outages, double charges, data that doesn't match. Here's each one in plain English: what it looks like, the usual fix, and what that fix can break.</p>
-<p class="principle"><strong>Our rule of thumb:</strong> diagnose before you fix. Every solution here adds new moving parts, so we always start by finding out <em>why</em> something is slow or failing, and reach for the simplest fix that solves it.</p>
-</div>
-
-<div class="tools" role="search">
-<label for="kb-search">Search the knowledge base</label>
-<input id="kb-search" type="search" placeholder="Search problems, e.g. “double charge”, “slow pages”…" autocomplete="off">
-<div class="chips">{chips}</div>
-</div>
-
-<div class="layout">
-<nav class="toc" aria-label="All topics"><p>All topics</p><ol>{toc}</ol></nav>
-<div class="content">
-{''.join(sections)}
-<p class="empty" id="kb-empty" role="status">No topics match your search. Try another word, or <a href="/#contact" style="color:#2B4DE0;font-weight:600">ask us directly</a>.</p>
-</div>
-</div>
-</div>
-
+{bar}
+<main id="main">
+{body}
+</main>
 <section class="cta-band"><div class="wrap">
-<div><h2>Facing one of these problems right now?</h2><p>We help teams find the real cause and fix it properly, without adding new problems along the way. Tell us what's happening and we'll reply within one business day.</p></div>
+<div><h2>Working through one of these right now?</h2><p>We help teams find the real cause and fix it properly. Tell us what's happening and we'll reply within one business day.</p></div>
 <a class="btn" href="/#contact">Contact us</a>
 </div></section>
-</main>
-
 <footer><div class="wrap">
-<p>© 2026 Cervia. All rights reserved.</p>
-<div class="foot-links"><a href="/#services">Services</a><a href="/#process">Process</a><a href="/knowledge-base/">Knowledge base</a><a href="/#contact">Contact us</a><a href="mailto:support@cervia.ai?subject=Enquiry%20from%20cervia.ai">support@cervia.ai</a></div>
+<p>© {dt.date.today().year} Cervia. All rights reserved.</p>
+<div class="foot-links"><a href="/#services">Services</a><a href="/#process">Process</a><a href="{BASE}">Knowledge base</a><a href="/#contact">Contact us</a><a href="mailto:support@cervia.ai?subject=Enquiry%20from%20cervia.ai">support@cervia.ai</a></div>
 </div></footer>
-
-<script>
-(function () {{
-  var input = document.getElementById('kb-search');
-  var chips = Array.prototype.slice.call(document.querySelectorAll('.kb-chip'));
-  var cards = Array.prototype.slice.call(document.querySelectorAll('.kb-card'));
-  var groups = Array.prototype.slice.call(document.querySelectorAll('.kb-group'));
-  var empty = document.getElementById('kb-empty');
-  var filter = 'all';
-  function apply() {{
-    var q = input.value.trim().toLowerCase();
-    var words = q ? q.split(/\\s+/) : [];
-    var shown = 0;
-    cards.forEach(function (c) {{
-      var okGroup = filter === 'all' || c.dataset.group === filter;
-      var hay = c.dataset.search;
-      var okText = words.every(function (w) {{ return hay.indexOf(w) !== -1; }});
-      var on = okGroup && okText;
-      c.style.display = on ? '' : 'none';
-      if (on) shown++;
-    }});
-    groups.forEach(function (g) {{
-      var any = g.querySelector('.kb-card:not([style*="none"])');
-      g.style.display = any ? '' : 'none';
-    }});
-    empty.style.display = shown ? 'none' : 'block';
-  }}
-  input.addEventListener('input', apply);
-  chips.forEach(function (ch) {{
-    ch.addEventListener('click', function () {{
-      filter = ch.dataset.filter;
-      chips.forEach(function (o) {{ var on = o === ch; o.classList.toggle('is-active', on); o.setAttribute('aria-pressed', on ? 'true' : 'false'); }});
-      apply();
-    }});
-  }});
-}})();
-</script>
+<script src="{BASE}kb.js" defer></script>
 </body>
 </html>
 """
 
+
+def search_box(kind):
+    big = kind == "hero"
+    return f"""<div class="kb-search{' kb-search-big' if big else ''}" role="search">
+<label for="kb-q-{kind}" class="sr">Search the knowledge base</label>
+<svg class="kb-search-icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-3.5-3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+<input id="kb-q-{kind}" type="search" data-kb-search placeholder="{'Search articles, e.g. “caching”, “double charge”…' if big else 'Search the knowledge base'}" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="kb-r-{kind}" aria-autocomplete="list">
+<kbd class="kb-key" aria-hidden="true">/</kbd>
+<div class="kb-results" id="kb-r-{kind}" role="listbox" hidden></div>
+</div>"""
+
+
+def crumbs(items):
+    parts = []
+    for i, (label, url) in enumerate(items):
+        last = i == len(items) - 1
+        parts.append(f'<li><span aria-current="page">{e(label)}</span></li>' if last or not url else f'<li><a href="{url}">{e(label)}</a></li>')
+    return f'<nav class="crumbs" aria-label="Breadcrumb"><ol>{"".join(parts)}</ol></nav>'
+
+
+def topic_nav(topics, current_topic=None, current_article=None):
+    """Side menu: every topic; the current topic opens to show its sections and articles."""
+    items = []
+    for t in topics:
+        is_cur = current_topic and t["id"] == current_topic["id"]
+        head = f'<a href="{BASE}{t["id"]}/" class="nav-topic{" is-current" if is_cur and not current_article else ""}"' + \
+               (' aria-current="page"' if is_cur and not current_article else "") + \
+               f'>{e(t["title"])}<span class="count">{len(t["ordered"])}</span></a>'
+        inner = ""
+        if is_cur:
+            secs = []
+            for s in t["sections"]:
+                links = "".join(
+                    f'<li><a href="{a["url"]}"' + (' class="is-current" aria-current="page"' if current_article and a["id"] == current_article["id"] else "") +
+                    f'>{e(a["title"])}</a></li>' for a in s["articles"])
+                secs.append(f'<li class="nav-section"><span>{e(s["title"])}</span><ul>{links}</ul></li>')
+            inner = f'<ul class="nav-sections">{"".join(secs)}</ul>'
+        items.append(f'<li class="{"open" if is_cur else ""}">{head}{inner}</li>')
+    label = f"Browse {current_topic['title']}" if current_topic else "Browse topics"
+    return f"""<aside class="side">
+<details class="side-details" open><summary>{e(label)}</summary>
+<nav aria-label="Knowledge base topics"><p class="side-title">Topics</p><ul class="nav">{''.join(items)}</ul></nav>
+</details>
+</aside>"""
+
+
+def fmt_date(d):
+    return f"{d.day} {d.strftime('%b %Y')}"
+
+
+# ---------------------------------------------------------------- pages
+def home(topics):
+    upcoming = [t for t in yaml.safe_load(open(os.path.join(CONTENT, "topics.yaml"), encoding="utf-8"))
+                if t["id"] not in {x["id"] for x in topics}]
+    cards = []
+    for t in topics:
+        secs = "".join(f"<li>{e(s['title'])}</li>" for s in t["sections"][:5])
+        n = len(t["ordered"])
+        cards.append(f"""<a class="topic-card" href="{BASE}{t['id']}/">
+<h2>{e(t['title'])}</h2>
+<p>{e(t['summary'])}</p>
+<ul>{secs}</ul>
+<span class="topic-meta">{n} article{'s' if n != 1 else ''} {ARROW}</span>
+</a>""")
+    if upcoming:
+        names = "".join(f"<li>{e(t['title'])}</li>" for t in upcoming)
+        cards.append(f"""<div class="topic-card topic-soon">
+<h2>Coming next</h2>
+<p>New topics we're writing now. Want a guide on something specific? <a href="/#contact">Tell us</a>.</p>
+<ul>{names}</ul>
+</div>""")
+    latest = sorted((a for t in topics for a in t["ordered"]), key=lambda a: (a["updated"], a["title"]), reverse=True)[:6]
+    rows = "".join(article_row(a, show_topic=True) for a in latest)
+    total = sum(len(t["ordered"]) for t in topics)
+    old_ids = {a["id"]: a["url"] for t in topics for a in t["ordered"]}
+    body = f"""
+<div class="wrap">
+<section class="home-hero">
+<p class="eyebrow">Knowledge base</p>
+<h1>Practical guides to software, AI and architecture.</h1>
+<p class="lead">Plain-English explanations of the problems growing products run into: what they look like, the usual fix, and what that fix can break. {total} articles across {len(topics)} topic{'s' if len(topics) != 1 else ''}, with more added regularly.</p>
+{search_box("hero")}
+</section>
+<section aria-labelledby="topics-h"><h2 id="topics-h" class="block-title">Browse by topic</h2>
+<div class="topic-grid">{''.join(cards)}</div></section>
+<section aria-labelledby="latest-h" class="latest"><h2 id="latest-h" class="block-title">Recently updated</h2>
+<ul class="article-list">{rows}</ul></section>
+</div>
+<script>/* old single-page links like /knowledge-base/#caching */(function(){{var m={json.dumps(old_ids)};var h=location.hash.slice(1);if(m[h])location.replace(m[h]);}})();</script>"""
+    return page("Knowledge base: software, AI and architecture guides | Cervia",
+                "Plain-English guides to the problems growing software runs into, by topic: system design, AI engineering and more.",
+                BASE, body, search_bar=False)
+
+
+def article_row(a, show_topic=False):
+    where = f"{e(a['topic_title'])} · {e(a['section_title'])}" if show_topic else ""
+    return f"""<li><a class="article-row" href="{a['url']}">
+<span class="row-text">{f'<span class="row-where">{where}</span>' if where else ''}<span class="row-title">{e(a['title'])}</span><span class="row-summary">{e(a['summary'])}</span></span>{ARROW}</a></li>"""
+
+
+def topic_page(topics, t):
+    sections = "".join(f"""<section class="topic-section" id="{s['id']}" aria-labelledby="s-{s['id']}">
+<div class="section-head"><h2 id="s-{s['id']}">{e(s['title'])}</h2><p>{e(s.get('summary', ''))}</p></div>
+<ul class="article-list">{''.join(article_row(a) for a in s['articles'])}</ul></section>""" for s in t["sections"])
+    jump = "".join(f'<a href="#{s["id"]}">{e(s["title"])}</a>' for s in t["sections"])
+    body = f"""
+<div class="wrap">
+{crumbs([("Knowledge base", BASE), (t['title'], None)])}
+<div class="layout">
+{topic_nav(topics, t)}
+<div class="main-col">
+<header class="page-head"><p class="eyebrow">Topic</p><h1>{e(t['title'])}</h1><p class="lead">{e(t['summary'])}</p>
+<div class="jump" aria-label="Sections">{jump}</div></header>
+{sections}
+</div>
+</div>
+</div>"""
+    return page(f"{t['title']} | Cervia knowledge base", t["summary"], f"{BASE}{t['id']}/", body)
+
+
+def article_page(topics, t, a):
+    i = t["ordered"].index(a)
+    prev_a = t["ordered"][i - 1] if i > 0 else None
+    next_a = t["ordered"][i + 1] if i < len(t["ordered"]) - 1 else None
+    pn = ""
+    if prev_a or next_a:
+        pn = '<nav class="prev-next" aria-label="More in this topic">' + \
+             (f'<a class="pn prev" href="{prev_a["url"]}"><span>Previous</span>{e(prev_a["title"])}</a>' if prev_a else "<span></span>") + \
+             (f'<a class="pn next" href="{next_a["url"]}"><span>Next</span>{e(next_a["title"])}</a>' if next_a else "<span></span>") + "</nav>"
+    toc = ""
+    if len(a["toc"]) >= 2:
+        toc = '<aside class="toc"><p class="side-title">On this page</p><ul>' + \
+              "".join(f'<li><a href="#{i_}">{e(n)}</a></li>' for i_, n in a["toc"]) + "</ul></aside>"
+    ld = json.dumps({
+        "@context": "https://schema.org", "@type": "TechArticle", "headline": a["title"], "description": a["summary"],
+        "dateModified": a["updated"].isoformat(), "author": {"@type": "Organization", "name": "Cervia"},
+        "publisher": {"@type": "Organization", "name": "Cervia", "url": SITE}, "url": SITE + a["url"],
+    })
+    body = f"""
+<div class="wrap">
+{crumbs([("Knowledge base", BASE), (t['title'], f"{BASE}{t['id']}/"), (a['section_title'], f"{BASE}{t['id']}/#{a['section']}"), (a['title'], None)])}
+<div class="layout has-toc">
+{topic_nav(topics, t, a)}
+<article class="main-col article">
+<header class="page-head"><p class="eyebrow">{e(a['section_title'])}</p><h1>{e(a['title'])}</h1>
+<p class="lead">{e(a['summary'])}</p>
+<p class="meta">Updated <time datetime="{a['updated'].isoformat()}">{fmt_date(a['updated'])}</time> · {a['minutes']} min read</p></header>
+<div class="prose">{a['body_html']}</div>
+{pn}
+</article>
+{toc}
+</div>
+</div>"""
+    return page(f"{a['title']} | {t['title']} | Cervia knowledge base", a["summary"], a["url"], body,
+                extra_head=f'<script type="application/ld+json">{ld}</script>')
+
+
+# ---------------------------------------------------------------- build
+def build():
+    topics = load()
+    if os.path.isdir(OUT):
+        shutil.rmtree(OUT)
+    os.makedirs(OUT)
+    for name in ("kb.css", "kb.js"):
+        shutil.copy(os.path.join(ASSETS, name), os.path.join(OUT, name))
+
+    def write(rel, content):
+        path = os.path.join(OUT, rel)
+        os.makedirs(os.path.dirname(path), exist_ok=True)
+        open(path, "w", encoding="utf-8").write(content)
+
+    write("index.html", home(topics))
+    urls = ["/", BASE]
+    index = []
+    for t in topics:
+        write(f"{t['id']}/index.html", topic_page(topics, t))
+        urls.append(f"{BASE}{t['id']}/")
+        for a in t["ordered"]:
+            write(f"{t['id']}/{a['id']}/index.html", article_page(topics, t, a))
+            urls.append(a["url"])
+            index.append({"title": a["title"], "summary": a["summary"], "topic": t["title"],
+                          "section": a["section_title"], "url": a["url"], "text": a["text"][:4000]})
+    write("search-index.json", json.dumps(index, ensure_ascii=False, separators=(",", ":")))
+
+    today = dt.date.today().isoformat()
+    sitemap = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + \
+              "".join(f"  <url><loc>{SITE}{u}</loc><lastmod>{today}</lastmod></url>\n" for u in urls) + "</urlset>\n"
+    open(os.path.join(PUBLIC, "sitemap.xml"), "w").write(sitemap)
+    n = sum(len(t["ordered"]) for t in topics)
+    print(f"ok: {len(topics)} topic(s), {n} articles, {len(urls)} pages in sitemap")
+
+
 if __name__ == "__main__":
-    out = os.path.join(sys.argv[1] if len(sys.argv) > 1 else "public", "knowledge-base")
-    os.makedirs(out, exist_ok=True)
-    page = build()
-    open(os.path.join(out, "index.html"), "w", encoding="utf-8").write(page)
-    print("ok", len(ARTICLES), "articles,", len(page), "bytes")
+    build()

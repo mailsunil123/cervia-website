@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Content delivery networks (CDN) | System design | Cervia knowledge base</title>
+<meta name="description" content="Pages, images and downloads load slowly for customers far from your servers, and your servers spend their time sending the same files over and over.">
+<link rel="canonical" href="https://cervia.ai/knowledge-base/system-design/cdn/">
+<meta property="og:title" content="Content delivery networks (CDN) | System design | Cervia knowledge base">
+<meta property="og:description" content="Pages, images and downloads load slowly for customers far from your servers, and your servers spend their time sending the same files over and over.">
+<meta property="og:url" content="https://cervia.ai/knowledge-base/system-design/cdn/">
+<meta property="og:image" content="https://cervia.ai/icon-512.png">
+<meta name="theme-color" content="#0E1116">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/knowledge-base/kb.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Content delivery networks (CDN)", "description": "Pages, images and downloads load slowly for customers far from your servers, and your servers spend their time sending the same files over and over.", "dateModified": "2026-12-28", "author": {"@type": "Organization", "name": "Cervia"}, "publisher": {"@type": "Organization", "name": "Cervia", "url": "https://cervia.ai"}, "url": "https://cervia.ai/knowledge-base/system-design/cdn/"}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="wrap"><nav aria-label="Main">
+<a href="/" class="brand" aria-label="Cervia home"><svg width="34" height="34" viewBox="0 0 48 48" aria-hidden="true"><path d="M35.3 12.7 A16 16 0 1 0 35.3 35.3" stroke="#0E1116" stroke-width="5.5" fill="none" stroke-linecap="round"></path><path d="M39 17 L40.8 22.2 L46 24 L40.8 25.8 L39 31 L37.2 25.8 L32 24 L37.2 22.2 Z" fill="#2B4DE0"></path></svg>Cervia</a>
+<div class="links">
+<a href="/#services">Services</a><a href="/#ai">AI &amp; automation</a><a href="/#process">How we work</a><a href="/knowledge-base/" class="current">Knowledge base</a>
+<a href="/#contact" class="cta">Contact us</a>
+</div></nav></div></header>
+
+<div class="kb-bar"><div class="wrap kb-bar-inner">
+<a href="/knowledge-base/" class="kb-bar-home">Knowledge base</a>
+<div class="kb-search" role="search">
+<label for="kb-q-bar" class="sr">Search the knowledge base</label>
+<svg class="kb-search-icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-3.5-3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+<input id="kb-q-bar" type="search" data-kb-search placeholder="Search the knowledge base" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="kb-r-bar" aria-autocomplete="list">
+<kbd class="kb-key" aria-hidden="true">/</kbd>
+<div class="kb-results" id="kb-r-bar" role="listbox" hidden></div>
+</div>
+</div></div>
+<main id="main">
+
+<div class="wrap">
+<nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/knowledge-base/">Knowledge base</a></li><li><a href="/knowledge-base/system-design/">System design</a></li><li><a href="/knowledge-base/system-design/#traffic">Handling traffic</a></li><li><span aria-current="page">Content delivery networks (CDN)</span></li></ol></nav>
+<div class="layout has-toc">
+<aside class="side">
+<details class="side-details" open><summary>Browse System design</summary>
+<nav aria-label="Knowledge base topics"><p class="side-title">Topics</p><ul class="nav"><li class="open"><a href="/knowledge-base/system-design/" class="nav-topic">System design<span class="count">13</span></a><ul class="nav-sections"><li class="nav-section"><span>Handling traffic</span><ul><li><a href="/knowledge-base/system-design/load-balancing/">Load balancing</a></li><li><a href="/knowledge-base/system-design/cdn/" class="is-current" aria-current="page">Content delivery networks (CDN)</a></li><li><a href="/knowledge-base/system-design/rate-limiting/">Rate limiting</a></li></ul></li><li class="nav-section"><span>Storing and scaling data</span><ul><li><a href="/knowledge-base/system-design/caching/">Caching</a></li><li><a href="/knowledge-base/system-design/replication/">Database replication</a></li><li><a href="/knowledge-base/system-design/sharding/">Sharding</a></li></ul></li><li class="nav-section"><span>Moving slow work to the background</span><ul><li><a href="/knowledge-base/system-design/message-queues/">Message queues</a></li><li><a href="/knowledge-base/system-design/delivery-semantics/">Delivery guarantees</a></li></ul></li><li class="nav-section"><span>Surviving failure</span><ul><li><a href="/knowledge-base/system-design/fault-tolerance/">Fault tolerance</a></li><li><a href="/knowledge-base/system-design/idempotency/">Idempotency (preventing double actions)</a></li></ul></li><li class="nav-section"><span>Keeping servers in agreement</span><ul><li><a href="/knowledge-base/system-design/cap-theorem/">The CAP trade-off</a></li><li><a href="/knowledge-base/system-design/consistency-models/">Consistency models</a></li><li><a href="/knowledge-base/system-design/leader-election/">Leader election</a></li></ul></li></ul></li></ul></nav>
+</details>
+</aside>
+<article class="main-col article">
+<header class="page-head"><p class="eyebrow">Handling traffic</p><h1>Content delivery networks (CDN)</h1>
+<p class="lead">Pages, images and downloads load slowly for customers far from your servers, and your servers spend their time sending the same files over and over.</p>
+<p class="meta">Updated <time datetime="2026-12-28">28 Dec 2026</time> · 1 min read</p></header>
+<div class="prose"><h2 id="signs-you-have-it">Signs you have it</h2>
+<ul>
+<li>Slow page loads in some countries but not others</li>
+<li>Most traffic is images, scripts or video</li>
+<li>Bandwidth bills keep rising</li>
+</ul>
+<h2 id="the-fix">The fix</h2>
+<p>Serve static files (images, CSS, JavaScript, video) from a CDN, a network of servers around the world that keeps copies close to your users. Your own servers only handle the requests that really need them.</p>
+<h2 id="what-to-watch-out-for">What to watch out for</h2>
+<ul>
+<li>Visitors may see an old version after you deploy. Give files versioned names (app.3f2a.js) so new releases are picked up immediately.</li>
+<li>Never cache personalised pages (accounts, carts) for everyone, or one customer may see another's data.</li>
+<li>A CDN speeds up delivery, not a slow application. Fix slow pages at the source too.</li>
+</ul></div>
+<nav class="prev-next" aria-label="More in this topic"><a class="pn prev" href="/knowledge-base/system-design/load-balancing/"><span>Previous</span>Load balancing</a><a class="pn next" href="/knowledge-base/system-design/rate-limiting/"><span>Next</span>Rate limiting</a></nav>
+</article>
+<aside class="toc"><p class="side-title">On this page</p><ul><li><a href="#signs-you-have-it">Signs you have it</a></li><li><a href="#the-fix">The fix</a></li><li><a href="#what-to-watch-out-for">What to watch out for</a></li></ul></aside>
+</div>
+</div>
+</main>
+<section class="cta-band"><div class="wrap">
+<div><h2>Working through one of these right now?</h2><p>We help teams find the real cause and fix it properly. Tell us what's happening and we'll reply within one business day.</p></div>
+<a class="btn" href="/#contact">Contact us</a>
+</div></section>
+<footer><div class="wrap">
+<p>© 2026 Cervia. All rights reserved.</p>
+<div class="foot-links"><a href="/#services">Services</a><a href="/#process">Process</a><a href="/knowledge-base/">Knowledge base</a><a href="/#contact">Contact us</a><a href="mailto:support@cervia.ai?subject=Enquiry%20from%20cervia.ai">support@cervia.ai</a></div>
+</div></footer>
+<script src="/knowledge-base/kb.js" defer></script>
+</body>
+</html>

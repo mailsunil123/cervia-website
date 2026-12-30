@@ -1,0 +1,63 @@
+# Knowledge base topics, in the order they appear.
+# A topic is shown on the site only once it has at least one article.
+# Each article lives in content/knowledge-base/<topic id>/<article id>.md
+# and names one of its topic's sections (see README.md in this folder).
+
+- id: system-design
+  title: System design
+  summary: Keeping software fast and reliable as it grows, from traffic spikes to data that won't stay in sync.
+  sections:
+    - id: traffic
+      title: Handling traffic
+      summary: When more people use your product than one server can handle.
+    - id: data
+      title: Storing and scaling data
+      summary: When the database becomes the bottleneck.
+    - id: background
+      title: Moving slow work to the background
+      summary: When users wait for work that doesn't need them.
+    - id: failure
+      title: Surviving failure
+      summary: When something breaks, and something always does.
+    - id: agreement
+      title: Keeping servers in agreement
+      summary: When several machines must agree on the same truth.
+
+- id: ai-engineering
+  title: AI engineering
+  summary: Building dependable products on large language models, from first prototype to production.
+  sections:
+    - id: foundations
+      title: Foundations
+      summary: How language models work, and what they're good and bad at.
+    - id: rag
+      title: Retrieval and knowledge
+      summary: Getting models to answer from your own documents and data.
+    - id: agents
+      title: Agents and automation
+      summary: Letting AI take actions across your systems, safely.
+    - id: quality
+      title: Quality, cost and safety
+      summary: Measuring answers, controlling spend and keeping AI on the rails.
+
+- id: cloud-devops
+  title: Cloud & DevOps
+  summary: Shipping, running and paying for software in the cloud without surprises.
+  sections:
+    - id: delivery
+      title: Shipping changes
+      summary: Getting code from a laptop to production safely and often.
+    - id: operations
+      title: Running in production
+      summary: Monitoring, incidents and keeping costs in check.
+
+- id: data-engineering
+  title: Data engineering
+  summary: Moving, cleaning and modelling data so people can trust the numbers.
+  sections:
+    - id: pipelines
+      title: Pipelines and integration
+      summary: Getting data from where it is to where it's needed.
+    - id: modelling
+      title: Modelling and quality
+      summary: Shaping data for reporting and catching bad data early.
