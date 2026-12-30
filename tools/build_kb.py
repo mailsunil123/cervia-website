@@ -106,7 +106,14 @@ LOGO = ('<svg width="34" height="34" viewBox="0 0 48 48" aria-hidden="true"><pat
 ARROW = '<svg class="arrow" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>'
 
 
-def page(title, description, canonical, body, *, search_bar=True, extra_head=""):
+CTA = """<section class="cta-band"><div class="wrap">
+<div><h2>Working through one of these right now?</h2><p>We help teams find the real cause and fix it properly. Tell us what's happening and we'll reply within one business day.</p></div>
+<a class="btn" href="/#contact">Contact us</a>
+</div></section>
+"""
+
+
+def page(title, description, canonical, body, *, search_bar=True, extra_head="", cta=True, current="kb"):
     bar = f"""
 <div class="kb-bar"><div class="wrap kb-bar-inner">
 <a href="{BASE}" class="kb-bar-home">Knowledge base</a>
@@ -139,20 +146,18 @@ def page(title, description, canonical, body, *, search_bar=True, extra_head="")
 <header class="site"><div class="wrap"><nav aria-label="Main">
 <a href="/" class="brand" aria-label="Cervia home">{LOGO}Cervia</a>
 <div class="links">
-<a href="/#services">Services</a><a href="/#ai">AI &amp; automation</a><a href="/#process">How we work</a><a href="{BASE}" class="current">Knowledge base</a>
+<a href="/#services">Services</a><a href="/#ai">AI &amp; automation</a><a href="/#process">How we work</a><a href="{BASE}"{' class="current"' if current == "kb" else ""}>Knowledge base</a>
 <a href="/#contact" class="cta">Contact us</a>
 </div></nav></div></header>
 {bar}
 <main id="main">
 {body}
 </main>
-<section class="cta-band"><div class="wrap">
-<div><h2>Working through one of these right now?</h2><p>We help teams find the real cause and fix it properly. Tell us what's happening and we'll reply within one business day.</p></div>
-<a class="btn" href="/#contact">Contact us</a>
-</div></section>
+{CTA if cta else ""}
 <footer><div class="wrap">
-<p>© {dt.date.today().year} Cervia. All rights reserved.</p>
-<div class="foot-links"><a href="/#services">Services</a><a href="/#process">Process</a><a href="{BASE}">Knowledge base</a><a href="/#contact">Contact us</a><a href="mailto:support@cervia.ai?subject=Enquiry%20from%20cervia.ai">support@cervia.ai</a></div>
+
+<p>© {dt.date.today().year} Cervia AI LLC. All rights reserved.</p>
+<div class="foot-links"><a href="/#services">Services</a><a href="/#process">Process</a><a href="{BASE}">Knowledge base</a><a href="/#contact">Contact us</a><a href="mailto:support@cervia.ai?subject=Enquiry%20from%20cervia.ai">support@cervia.ai</a><a href="/privacy/">Privacy</a></div>
 </div></footer>
 <script src="{BASE}kb.js" defer></script>
 </body>
@@ -349,6 +354,23 @@ def build():
             index.append({"title": a["title"], "summary": a["summary"], "topic": t["title"],
                           "section": a["section_title"], "url": a["url"], "text": a["text"][:4000]})
     write("search-index.json", json.dumps(index, ensure_ascii=False, separators=(",", ":")))
+
+    # Privacy policy (content/privacy.md) -> public/privacy/index.html
+    raw = open(os.path.join(ROOT, "content", "privacy.md"), encoding="utf-8").read()
+    m = re.match(r"^---\n(.*?)\n---\n(.*)$", raw, re.S)
+    meta = yaml.safe_load(m.group(1))
+    pmd = markdown.Markdown(extensions=["extra", "sane_lists"])
+    pbody = pmd.convert(m.group(2).strip()).replace("<table>", '<div class="table-wrap"><table>').replace("</table>", "</table></div>")
+    upd = meta["updated"] if isinstance(meta["updated"], dt.date) else dt.date.fromisoformat(str(meta["updated"]))
+    privacy = page("Privacy policy | Cervia", "How Cervia AI LLC collects, uses and protects information on cervia.ai.", "/privacy/", f"""
+<div class="wrap"><div class="legal">
+<header class="page-head"><p class="eyebrow">Legal</p><h1>{e(meta['title'])}</h1>
+<p class="meta">Last updated <time datetime="{upd.isoformat()}">{fmt_date(upd)}</time></p></header>
+<div class="prose">{pbody}</div>
+</div></div>""", search_bar=False, cta=False, current="")
+    os.makedirs(os.path.join(PUBLIC, "privacy"), exist_ok=True)
+    open(os.path.join(PUBLIC, "privacy", "index.html"), "w", encoding="utf-8").write(privacy)
+    urls.append("/privacy/")
 
     today = dt.date.today().isoformat()
     sitemap = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + \

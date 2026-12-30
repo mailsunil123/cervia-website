@@ -156,6 +156,10 @@ header.site nav{display:flex;flex-wrap:wrap;align-items:center;justify-content:s
 .toc a:hover{color:var(--ink)}
 .toc a.is-active{color:var(--accent);border-left-color:var(--accent)}
 
+/* legal pages */
+.legal{max-width:780px;padding:48px 0 80px}
+.legal .page-head h1{font-size:42px}
+
 /* call to action + footer */
 .cta-band{background:var(--ink);color:#F6F6F3}
 .cta-band .wrap{padding:64px 32px;display:flex;flex-wrap:wrap;gap:24px;align-items:center;justify-content:space-between}
