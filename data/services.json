@@ -1,0 +1,30 @@
+[
+  {
+    "title": "Custom software development",
+    "body": "Web platforms, internal tools and APIs built around how your business actually works — clean, tested and maintainable."
+  },
+  {
+    "title": "Web & mobile apps",
+    "body": "Fast, polished applications for browsers, iOS and Android, from MVP to full product launch."
+  },
+  {
+    "title": "Cloud & DevOps",
+    "body": "Scalable cloud architecture, CI/CD pipelines and infrastructure that keeps your systems secure and running."
+  },
+  {
+    "title": "Data engineering",
+    "body": "Pipelines, integrations and dashboards that turn scattered data into decisions you can trust."
+  },
+  {
+    "title": "Technical consulting",
+    "body": "Architecture reviews, technology strategy and fractional CTO support for teams that need senior guidance."
+  },
+  {
+    "title": "Digital marketing",
+    "body": "SEO, content, paid campaigns and analytics that bring in the right customers, with AI-assisted content and clear reporting on what works."
+  },
+  {
+    "title": "AI & automation",
+    "body": "AI assistants, document processing and workflow automation for small and medium businesses."
+  }
+]

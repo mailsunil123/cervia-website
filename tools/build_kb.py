@@ -455,7 +455,7 @@ def write_finder_page(uses):
 <button id="f-again" class="f-again" type="button">Start over</button></div>
 <div id="f-grid" class="f-grid"></div>
 <p id="f-assumed" class="f-small"></p>
-<p class="f-small">Estimates are ranges based on typical small-business results, scaled to the team size you gave. A pilot on your own work is the only way to know for sure.</p>
+<p id="f-est" class="f-small">Estimates are ranges based on typical small-business results, scaled to the team size you gave. A pilot on your own work is the only way to know for sure.</p>
 <div class="f-cta"><div><h2>Want a proper estimate for your business?</h2>
 <p>In a free 30-minute call we’ll look at your real numbers and tell you honestly whether it’s worth doing. We’re based in Duarte, in Los Angeles County.</p></div>
 <a href="/#contact">Book a free call</a></div>

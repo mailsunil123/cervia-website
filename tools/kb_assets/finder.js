@@ -76,16 +76,36 @@
     return c;
   }
 
+  function recCard(rec) {
+    var c = el('article', 'f-pick f-rec');
+    var top = el('div', 'f-top');
+    top.appendChild(el('span', 'f-badge', 'Our recommendation'));
+    top.appendChild(el('span', 'f-service', rec.service));
+    c.appendChild(top);
+    c.appendChild(el('h3', null, rec.title));
+    c.appendChild(el('p', null, rec.summary));
+    var ol = el('ol', 'f-steps');
+    rec.steps.forEach(function (s) { ol.appendChild(el('li', null, s)); });
+    c.appendChild(ol);
+    c.appendChild(el('p', 'f-small', 'AI-generated starting advice. We’d tailor it to your systems and team in a free call.'));
+    var link = el('a', 'f-link', 'Talk to us about this →');
+    link.href = '/#contact';
+    c.appendChild(link);
+    return c;
+  }
+
   function show(data) {
     grid.innerHTML = '';
     var n = 0;
     (data.picks || []).forEach(function (p) { grid.appendChild(card(++n, p)); });
+    if (data.recommendation) grid.insertBefore(recCard(data.recommendation), grid.firstChild);
     if (data.idea) grid.appendChild(ideaCard(data.idea));
-    if (!n && !data.idea) {
+    if (!n && !data.idea && !data.recommendation) {
       title.textContent = data.headline || 'We couldn’t match that to one of our solutions, but we’d be glad to talk it through.';
     } else {
       title.textContent = data.headline || (data.business ? 'Here’s where AI could help your ' + data.business + '.' : 'Here’s where AI could help your business.');
     }
+    document.getElementById('f-est').hidden = !n;
     var note = document.getElementById('f-assumed');
     note.textContent = data.team_size_assumed && (data.picks || []).length
       ? 'You didn’t mention a team size, so these numbers assume about ' + data.team_size_assumed + ' staff.' : '';

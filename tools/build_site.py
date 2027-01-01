@@ -121,4 +121,11 @@ os.makedirs(out_dir, exist_ok=True)
 open(os.path.join(out_dir, "index.html"), "w", encoding="utf-8").write(page)
 open(os.path.join(out_dir, "site.webmanifest"), "w").write(
     '{"name":"Cervia","short_name":"Cervia","icons":[{"src":"/icon-192.png","sizes":"192x192","type":"image/png"},{"src":"/icon-512.png","sizes":"512x512","type":"image/png"}],"theme_color":"#0E1116","background_color":"#F6F6F3","display":"standalone"}\n')
+# Services for the AI opportunity finder (src/server/opportunity.js reads data/services.json)
+import json as _json
+_services = [{"title": x["title"], "body": x["body"]} for x in data["services"]] + [
+    {"title": "AI & automation", "body": "AI assistants, document processing and workflow automation for small and medium businesses."}]
+_root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+os.makedirs(os.path.join(_root, "data"), exist_ok=True)
+open(os.path.join(_root, "data", "services.json"), "w", encoding="utf-8").write(_json.dumps(_services, ensure_ascii=False, indent=2) + "\n")
 print("ok", len(page))

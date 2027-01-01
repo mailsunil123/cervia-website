@@ -65,6 +65,11 @@ Page: `/ai-opportunity-finder/` (built by `tools/build_kb.py`). API: `POST /api/
 `src/server/opportunity.js`. It reads `data/use-cases.json`, which the knowledge base build writes
 from every AI use-case article's `finder:` block (see `content/knowledge-base/README.md`).
 
+It answers in three ways: up to 3 of our use cases with rough numbers worked out in code; a new AI idea
+(no numbers, emailed to support@cervia.ai for review) when nothing fits; and, for software or technology
+requests that aren't AI use cases (a test framework, an app, a cloud move), a recommended approach tied to
+one of our services from `data/services.json`, which `tools/build_site.py` writes from the home page list.
+
 Settings in Airo (Settings → environment variables / secrets):
 
 | Name | Needed | What it does |
