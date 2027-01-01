@@ -73,3 +73,17 @@
     - id: modelling
       title: Modelling and quality
       summary: Shaping data for reporting and catching bad data early.
+
+- id: leadership
+  title: Leadership
+  summary: Leading technology teams, people and change, with ideas from widely read leadership thinking adapted to software and AI work.
+  sections:
+    - id: technology
+      title: Leading technology teams
+      summary: Setting priorities and letting teams make good decisions without you.
+    - id: people
+      title: Leading people
+      summary: Ownership, trust and influence that doesn't depend on a job title.
+    - id: change
+      title: Leading change
+      summary: Explaining why, and making organisational change stick.

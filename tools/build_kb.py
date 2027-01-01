@@ -261,7 +261,7 @@ def home(topics):
 <div class="wrap">
 <section class="home-hero">
 <p class="eyebrow">Knowledge base</p>
-<h1>Practical guides to software, AI and architecture.</h1>
+<h1>Practical guides to software, AI, architecture and leadership.</h1>
 <p class="lead">Plain-English explanations of the problems growing products run into: what they look like, the usual fix, and what that fix can break. {total} articles across {len(topics)} topic{'s' if len(topics) != 1 else ''}, with more added regularly.</p>
 {search_box("hero")}
 </section>
