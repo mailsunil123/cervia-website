@@ -26,7 +26,8 @@ section{scroll-margin-top:88px}
 <a href="#top" aria-label="Cervia home" style="display: flex; align-items: center; gap: 8px; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 26px; letter-spacing: -0.8px">
 <svg width="38" height="38" viewBox="0 0 48 48" aria-hidden="true"><path d="M35.3 12.7 A16 16 0 1 0 35.3 35.3" stroke="#0E1116" stroke-width="5.5" fill="none" stroke-linecap="round"></path><path d="M39 17 L40.8 22.2 L46 24 L40.8 25.8 L39 31 L37.2 25.8 L32 24 L37.2 22.2 Z" fill="{{accent}}"></path></svg>
 Cervia</a>
-<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 28px; font-size: 15px; font-weight: 500">
+<button type="button" class="menu-btn" aria-expanded="false" aria-controls="site-menu" aria-label="Menu" style="display: none"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg>Menu</button>
+<div id="site-menu" class="nav-links" style="display: flex; flex-wrap: wrap; align-items: center; gap: 28px; font-size: 15px; font-weight: 500">
 <a href="#services">Services</a>
 <a href="#ai">AI &amp; automation</a>
 <a href="#process">How we work</a>
@@ -87,6 +88,14 @@ Featured service</p>
 </div>
 </sc-for>
 </div>
+<div style="flex: 1 1 100%; border-top: 1px solid #2A2F38; padding-top: 28px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px">
+<div style="display: flex; align-items: flex-start; gap: 14px; max-width: 720px">
+<svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true" style="flex: none; margin-top: 2px"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z" fill="#8FA6FF"></path><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z" fill="#8FA6FF"></path></svg>
+<div><p style="font-family: 'Space Grotesk', sans-serif; font-size: 20px; font-weight: 600; color: #FFFFFF">Not sure where AI fits your business?</p>
+<p style="font-size: 15.5px; line-height: 1.6; color: #B5BAC3; margin-top: 4px">Describe your business in a sentence and Ask Cervia suggests where AI could save you time, with a rough return, in a few seconds.</p></div>
+</div>
+<a href="/ai-opportunity-finder/" style="background: #2B4DE0; color: #FFFFFF; padding: 14px 22px; border-radius: 12px; font-weight: 600; font-size: 15px; display: inline-flex; align-items: center; gap: 8px">Try Ask Cervia →</a>
+</div>
 </div>
 <div style="display: flex; flex-wrap: wrap; gap: 20px">
 <sc-for list="{{services}}" as="s" hint-placeholder-count="6">
@@ -94,6 +103,7 @@ Featured service</p>
 <div style="width: 44px; height: 44px; border-radius: 12px; background: #EEF1FF; color: #2B4DE0; display: flex; align-items: center; justify-content: center; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 15px">{{s.num}}</div>
 <h3 style="font-size: 21px; font-weight: 600; letter-spacing: -0.3px">{{s.title}}</h3>
 <p style="font-size: 15.5px; line-height: 1.6; color: #4A4F57">{{s.body}}</p>
+<a href="{{s.href}}" style="margin-top: auto; padding-top: 6px; color: #2B4DE0; font-weight: 600; font-size: 15px">{{s.link}} →</a>
 </div>
 </sc-for>
 </div>

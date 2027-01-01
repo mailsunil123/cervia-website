@@ -130,3 +130,14 @@
     heads.forEach(function (h) { obs.observe(h); });
   }
 })();
+
+// Phone menu in the site header.
+(function () {
+  var b = document.querySelector('.menu-btn');
+  var m = b && document.getElementById(b.getAttribute('aria-controls'));
+  if (!m) return;
+  function set(open) { m.classList.toggle('open', open); b.setAttribute('aria-expanded', open ? 'true' : 'false'); }
+  b.addEventListener('click', function () { set(!m.classList.contains('open')); });
+  m.addEventListener('click', function (e) { if (e.target.closest('a')) set(false); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && m.classList.contains('open')) { set(false); b.focus(); } });
+})();

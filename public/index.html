@@ -25,7 +25,12 @@ input,textarea{font:inherit}
 section{scroll-margin-top:88px}
 </style>
 <style>html{scroll-behavior:smooth}@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
-@media (max-width: 640px){h1{font-size:44px !important;letter-spacing:-1.2px !important} h2{font-size:34px !important} #ai{padding:28px !important} header nav > div > a:not(:last-child){display:none}}
+@media (max-width: 640px){h1{font-size:44px !important;letter-spacing:-1.2px !important} h2{font-size:34px !important} #ai{padding:28px !important}}
+.menu-btn{align-items:center;gap:8px;font:600 15px Inter,sans-serif;color:#0E1116;background:#FFFFFF;border:1px solid #C9C9C1;border-radius:10px;padding:10px 14px;min-height:44px;cursor:pointer}
+@media (max-width: 960px){header nav{padding:14px 20px !important} .menu-btn{display:inline-flex !important} .nav-links{display:none !important}
+.nav-links.open{display:flex !important;flex-direction:column;align-items:stretch !important;gap:0 !important;width:100%;padding:6px 0 4px}
+.nav-links.open a{padding:14px 4px;border-top:1px solid #E2E2DC;font-size:16px}
+.nav-links.open a[style]{justify-content:center;text-align:center;margin-top:10px;border-top:0}}
 input,textarea{box-sizing:border-box;width:100%}</style>
 </head>
 <body>
@@ -36,7 +41,8 @@ input,textarea{box-sizing:border-box;width:100%}</style>
 <a href="#top" aria-label="Cervia home" style="display: flex; align-items: center; gap: 8px; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 26px; letter-spacing: -0.8px">
 <svg width="38" height="38" viewBox="0 0 48 48" aria-hidden="true"><path d="M35.3 12.7 A16 16 0 1 0 35.3 35.3" stroke="#0E1116" stroke-width="5.5" fill="none" stroke-linecap="round"></path><path d="M39 17 L40.8 22.2 L46 24 L40.8 25.8 L39 31 L37.2 25.8 L32 24 L37.2 22.2 Z" fill="#2B4DE0"></path></svg>
 Cervia</a>
-<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 28px; font-size: 15px; font-weight: 500">
+<button type="button" class="menu-btn" aria-expanded="false" aria-controls="site-menu" aria-label="Menu" style="display: none"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg>Menu</button>
+<div id="site-menu" class="nav-links" style="display: flex; flex-wrap: wrap; align-items: center; gap: 28px; font-size: 15px; font-weight: 500">
 <a href="#services">Services</a>
 <a href="#ai">AI &amp; automation</a>
 <a href="#process">How we work</a>
@@ -112,6 +118,14 @@ Featured service</p>
 </div>
 
 </div>
+<div style="flex: 1 1 100%; border-top: 1px solid #2A2F38; padding-top: 28px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px">
+<div style="display: flex; align-items: flex-start; gap: 14px; max-width: 720px">
+<svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true" style="flex: none; margin-top: 2px"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z" fill="#8FA6FF"></path><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z" fill="#8FA6FF"></path></svg>
+<div><p style="font-family: 'Space Grotesk', sans-serif; font-size: 20px; font-weight: 600; color: #FFFFFF">Not sure where AI fits your business?</p>
+<p style="font-size: 15.5px; line-height: 1.6; color: #B5BAC3; margin-top: 4px">Describe your business in a sentence and Ask Cervia suggests where AI could save you time, with a rough return, in a few seconds.</p></div>
+</div>
+<a href="/ai-opportunity-finder/" style="background: #2B4DE0; color: #FFFFFF; padding: 14px 22px; border-radius: 12px; font-weight: 600; font-size: 15px; display: inline-flex; align-items: center; gap: 8px">Try Ask Cervia →</a>
+</div>
 </div>
 <div style="display: flex; flex-wrap: wrap; gap: 20px">
 
@@ -119,36 +133,42 @@ Featured service</p>
 <div style="width: 44px; height: 44px; border-radius: 12px; background: #EEF1FF; color: #2B4DE0; display: flex; align-items: center; justify-content: center; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 15px">01</div>
 <h3 style="font-size: 21px; font-weight: 600; letter-spacing: -0.3px">Custom software development</h3>
 <p style="font-size: 15.5px; line-height: 1.6; color: #4A4F57">Web platforms, internal tools and APIs built around how your business actually works — clean, tested and maintainable.</p>
+<a href="/knowledge-base/system-design/" style="margin-top: auto; padding-top: 6px; color: #2B4DE0; font-weight: 600; font-size: 15px">System design guides →</a>
 </div>
 
 <div style="flex: 1 1 300px; border: 1px solid #E2E2DC; border-radius: 16px; padding: 28px; display: flex; flex-direction: column; gap: 14px; background: #FBFBF9">
 <div style="width: 44px; height: 44px; border-radius: 12px; background: #EEF1FF; color: #2B4DE0; display: flex; align-items: center; justify-content: center; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 15px">02</div>
 <h3 style="font-size: 21px; font-weight: 600; letter-spacing: -0.3px">Web &amp; mobile apps</h3>
 <p style="font-size: 15.5px; line-height: 1.6; color: #4A4F57">Fast, polished applications for browsers, iOS and Android, from MVP to full product launch.</p>
+<a href="/knowledge-base/cloud-devops/ci-cd-shipping-changes/" style="margin-top: auto; padding-top: 6px; color: #2B4DE0; font-weight: 600; font-size: 15px">How we ship safely →</a>
 </div>
 
 <div style="flex: 1 1 300px; border: 1px solid #E2E2DC; border-radius: 16px; padding: 28px; display: flex; flex-direction: column; gap: 14px; background: #FBFBF9">
 <div style="width: 44px; height: 44px; border-radius: 12px; background: #EEF1FF; color: #2B4DE0; display: flex; align-items: center; justify-content: center; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 15px">03</div>
 <h3 style="font-size: 21px; font-weight: 600; letter-spacing: -0.3px">Cloud &amp; DevOps</h3>
 <p style="font-size: 15.5px; line-height: 1.6; color: #4A4F57">Scalable cloud architecture, CI/CD pipelines and infrastructure that keeps your systems secure and running.</p>
+<a href="/knowledge-base/cloud-devops/" style="margin-top: auto; padding-top: 6px; color: #2B4DE0; font-weight: 600; font-size: 15px">Cloud &amp; DevOps guides →</a>
 </div>
 
 <div style="flex: 1 1 300px; border: 1px solid #E2E2DC; border-radius: 16px; padding: 28px; display: flex; flex-direction: column; gap: 14px; background: #FBFBF9">
 <div style="width: 44px; height: 44px; border-radius: 12px; background: #EEF1FF; color: #2B4DE0; display: flex; align-items: center; justify-content: center; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 15px">04</div>
 <h3 style="font-size: 21px; font-weight: 600; letter-spacing: -0.3px">Data engineering</h3>
 <p style="font-size: 15.5px; line-height: 1.6; color: #4A4F57">Pipelines, integrations and dashboards that turn scattered data into decisions you can trust.</p>
+<a href="/knowledge-base/data-engineering/" style="margin-top: auto; padding-top: 6px; color: #2B4DE0; font-weight: 600; font-size: 15px">Data engineering guides →</a>
 </div>
 
 <div style="flex: 1 1 300px; border: 1px solid #E2E2DC; border-radius: 16px; padding: 28px; display: flex; flex-direction: column; gap: 14px; background: #FBFBF9">
 <div style="width: 44px; height: 44px; border-radius: 12px; background: #EEF1FF; color: #2B4DE0; display: flex; align-items: center; justify-content: center; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 15px">05</div>
 <h3 style="font-size: 21px; font-weight: 600; letter-spacing: -0.3px">Technical consulting</h3>
 <p style="font-size: 15.5px; line-height: 1.6; color: #4A4F57">Architecture reviews, technology strategy and fractional CTO support for teams that need senior guidance.</p>
+<a href="/knowledge-base/" style="margin-top: auto; padding-top: 6px; color: #2B4DE0; font-weight: 600; font-size: 15px">Browse all our guides →</a>
 </div>
 
 <div style="flex: 1 1 300px; border: 1px solid #E2E2DC; border-radius: 16px; padding: 28px; display: flex; flex-direction: column; gap: 14px; background: #FBFBF9">
 <div style="width: 44px; height: 44px; border-radius: 12px; background: #EEF1FF; color: #2B4DE0; display: flex; align-items: center; justify-content: center; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 15px">06</div>
 <h3 style="font-size: 21px; font-weight: 600; letter-spacing: -0.3px">Digital marketing</h3>
 <p style="font-size: 15.5px; line-height: 1.6; color: #4A4F57">SEO, content, paid campaigns and analytics that bring in the right customers, with AI-assisted content and clear reporting on what works.</p>
+<a href="/knowledge-base/ai-for-business/marketing-content-production/" style="margin-top: auto; padding-top: 6px; color: #2B4DE0; font-weight: 600; font-size: 15px">AI for marketing content →</a>
 </div>
 
 </div>
@@ -252,6 +272,34 @@ Featured service</p>
 </div>
 </section>
 
+<section id="guides" style="border-top: 1px solid #E2E2DC">
+<div style="max-width: 1200px; margin: 0 auto; padding: 88px 32px 8px; display: flex; flex-direction: column; gap: 36px">
+<div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px">
+<div style="display: flex; flex-direction: column; gap: 16px; max-width: 680px">
+<p style="font-size: 14px; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; color: #2B4DE0">From the knowledge base</p>
+<h2 style="font-size: 44px; line-height: 1.1; letter-spacing: -1.2px; font-weight: 600">Practical guides from real projects.</h2>
+</div>
+<a href="/knowledge-base/" style="color: #0E1116; font-weight: 600; font-size: 15px; border: 1px solid #C9C9C1; padding: 12px 18px; border-radius: 12px; background: #FFFFFF">Browse all 32 guides →</a>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 20px"><a href="/knowledge-base/ai-engineering/retrieval-augmented-generation/" style="flex: 1 1 300px; min-width: 0; background: #FFFFFF; border: 1px solid #E2E2DC; border-radius: 16px; padding: 26px; display: flex; flex-direction: column; gap: 10px">
+<p style="font-size: 13px; font-weight: 600; color: #2B4DE0">AI engineering</p>
+<h3 style="font-size: 19px; line-height: 1.3; font-weight: 600; letter-spacing: -0.2px">Retrieval-augmented generation (RAG)</h3>
+<p style="font-size: 15px; line-height: 1.6; color: #4A4F57">You want AI to answer from your own documents and data, not from whatever it learned in training, and to show where each answer came from.</p>
+<span style="margin-top: auto; padding-top: 6px; color: #2B4DE0; font-weight: 600; font-size: 15px">Read the guide →</span>
+</a><a href="/knowledge-base/cloud-devops/monitoring-incidents-and-costs/" style="flex: 1 1 300px; min-width: 0; background: #FFFFFF; border: 1px solid #E2E2DC; border-radius: 16px; padding: 26px; display: flex; flex-direction: column; gap: 10px">
+<p style="font-size: 13px; font-weight: 600; color: #2B4DE0">Cloud &amp; DevOps</p>
+<h3 style="font-size: 19px; line-height: 1.3; font-weight: 600; letter-spacing: -0.2px">Monitoring, incidents and cloud costs</h3>
+<p style="font-size: 15px; line-height: 1.6; color: #4A4F57">Customers notice problems before you do, nobody knows who should respond, and the cloud bill keeps growing for reasons no one can explain.</p>
+<span style="margin-top: auto; padding-top: 6px; color: #2B4DE0; font-weight: 600; font-size: 15px">Read the guide →</span>
+</a><a href="/knowledge-base/data-engineering/data-pipelines-and-integration/" style="flex: 1 1 300px; min-width: 0; background: #FFFFFF; border: 1px solid #E2E2DC; border-radius: 16px; padding: 26px; display: flex; flex-direction: column; gap: 10px">
+<p style="font-size: 13px; font-weight: 600; color: #2B4DE0">Data engineering</p>
+<h3 style="font-size: 19px; line-height: 1.3; font-weight: 600; letter-spacing: -0.2px">Data pipelines and integration</h3>
+<p style="font-size: 15px; line-height: 1.6; color: #4A4F57">The data you need is spread across Shopify, QuickBooks, a CRM and spreadsheets, so every report starts with exports, copy and paste, and arguments about whose numbers are right.</p>
+<span style="margin-top: auto; padding-top: 6px; color: #2B4DE0; font-weight: 600; font-size: 15px">Read the guide →</span>
+</a></div>
+</div>
+</section>
+
 <section id="contact" style="max-width: 1200px; margin: 0 auto; padding: 96px 32px; display: flex; flex-wrap: wrap; gap: 56px">
 <div style="flex: 1 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 18px">
 <p style="font-size: 14px; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; color: #2B4DE0">Contact</p>
@@ -277,13 +325,23 @@ Featured service</p>
 <div style="max-width: 1200px; margin: 0 auto; padding: 32px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; font-size: 14px; color: #5D626B">
 <div style="display: flex; align-items: center; gap: 14px">
 <span style="display: flex; align-items: center; gap: 6px; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 18px; letter-spacing: -0.5px; color: #0E1116"><svg width="26" height="26" viewBox="0 0 48 48" aria-hidden="true"><path d="M35.3 12.7 A16 16 0 1 0 35.3 35.3" stroke="#0E1116" stroke-width="5.5" fill="none" stroke-linecap="round"></path><path d="M39 17 L40.8 22.2 L46 24 L40.8 25.8 L39 31 L37.2 25.8 L32 24 L37.2 22.2 Z" fill="#2B4DE0"></path></svg>Cervia</span>
-<p>© 2026 Cervia AI LLC. All rights reserved.</p>
+<p>© 2027 Cervia AI LLC. All rights reserved.</p>
 </div>
 <div style="display: flex; flex-wrap: wrap; gap: 12px 24px"><a href="#services" style="color: #5D626B">Services</a><a href="#process" style="color: #5D626B">Process</a><a href="/knowledge-base/" style="color: #5D626B">Knowledge base</a><a href="#contact" style="color: #5D626B">Contact us</a><a href="mailto:support@cervia.ai?subject=Enquiry%20from%20cervia.ai" style="color: #5D626B">support@cervia.ai</a><a href="/privacy/" style="color: #5D626B">Privacy</a></div>
 </div>
 </footer>
 </div>
 <script src="/contact.js" defer></script>
+<script>
+// Phone menu
+document.querySelectorAll('.menu-btn').forEach(function (b) {
+  var m = document.getElementById(b.getAttribute('aria-controls'));
+  function set(open) { m.classList.toggle('open', open); b.setAttribute('aria-expanded', open ? 'true' : 'false'); }
+  b.addEventListener('click', function () { set(!m.classList.contains('open')); });
+  m.addEventListener('click', function (e) { if (e.target.closest('a')) set(false); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && m.classList.contains('open')) { set(false); b.focus(); } });
+});
+</script>
 <script>
 // Email links: open the visitor's email app AND copy the address, for people who use webmail.
 (function () {

@@ -161,8 +161,9 @@ def page(title, description, canonical, body, *, search_bar=True, extra_head="",
 <a class="skip" href="#main">Skip to content</a>
 <header class="site"><div class="wrap"><nav aria-label="Main">
 <a href="/" class="brand" aria-label="Cervia home">{LOGO}Cervia</a>
-<div class="links">
-<a href="/#services">Services</a><a href="/#ai">AI &amp; automation</a><a href="/#process">How we work</a><a href="{BASE}"{' class="current"' if current == "kb" else ""}>Knowledge base</a>
+<button type="button" class="menu-btn" aria-expanded="false" aria-controls="site-menu" aria-label="Menu"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Menu</button>
+<div class="links" id="site-menu">
+<a href="/#services">Services</a><a href="/#ai">AI &amp; automation</a><a href="/#process">How we work</a><a href="/#why">Why Cervia</a><a href="{BASE}"{' class="current"' if current == "kb" else ""}>Knowledge base</a>
 <a href="/ai-opportunity-finder/" class="ask{' current' if current == 'finder' else ''}"{' aria-current="page"' if current == 'finder' else ''}><svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z" fill="currentColor"></path></svg>Ask Cervia</a>
 <a href="/#contact" class="cta">Contact us</a>
 </div></nav></div></header>
@@ -370,6 +371,19 @@ def build():
             urls.append(a["url"])
             index.append({"title": a["title"], "summary": a["summary"], "topic": t["title"],
                           "section": a["section_title"], "url": a["url"], "text": a["text"][:4000]})
+    # Three recent guides from different topics, for the home page (tools/build_site.py reads this).
+    picked, seen_topics = [], set()
+    for a in sorted((a for t in topics for a in t["ordered"]), key=lambda a: (a["updated"], a["title"]), reverse=True):
+        if a["topic"] not in seen_topics and a["section"] != "use-cases":
+            seen_topics.add(a["topic"])
+            picked.append({"title": a["title"], "summary": a["summary"], "url": a["url"],
+                           "topic": next(t["title"] for t in topics if t["id"] == a["topic"])})
+        if len(picked) == 3:
+            break
+    os.makedirs(os.path.join(ROOT, "data"), exist_ok=True)
+    open(os.path.join(ROOT, "data", "latest-articles.json"), "w", encoding="utf-8").write(
+        json.dumps({"total": sum(len(t["ordered"]) for t in topics), "articles": picked}, ensure_ascii=False, indent=2) + "\n")
+
     uses = finder_data.export(topics)
     os.makedirs(os.path.join(ROOT, "data"), exist_ok=True)
     open(os.path.join(ROOT, "data", "use-cases.json"), "w", encoding="utf-8").write(json.dumps(uses, ensure_ascii=False, indent=2) + "\n")

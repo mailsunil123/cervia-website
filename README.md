@@ -83,3 +83,13 @@ Check a deployment: `GET /api/opportunity/status` returns `{ aiConfigured, useCa
 The page is live: "Ask Cervia" in the top menu links to it, and it's in the sitemap. To hide it again,
 set `FINDER_LIVE = False` in `tools/build_kb.py` (adds `noindex`, drops it from the sitemap) and remove
 the "Ask Cervia" links from `design/Main.dc.html` and `page()` in `tools/build_kb.py`.
+
+## Build order
+
+Run the knowledge base build first, then the home page, so the home page picks up the latest
+guides (`data/latest-articles.json`) and the services list for the finder (`data/services.json`):
+
+```
+python3 tools/build_kb.py
+python3 tools/build_site.py design/Main.dc.html public
+```

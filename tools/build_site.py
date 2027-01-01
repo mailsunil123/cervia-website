@@ -7,12 +7,12 @@ src = open(src_path, encoding="utf-8").read()
 ACCENT = "#2B4DE0"
 data = {
     "services": [
-        {"num": "01", "title": "Custom software development", "body": "Web platforms, internal tools and APIs built around how your business actually works — clean, tested and maintainable."},
-        {"num": "02", "title": "Web & mobile apps", "body": "Fast, polished applications for browsers, iOS and Android, from MVP to full product launch."},
-        {"num": "03", "title": "Cloud & DevOps", "body": "Scalable cloud architecture, CI/CD pipelines and infrastructure that keeps your systems secure and running."},
-        {"num": "04", "title": "Data engineering", "body": "Pipelines, integrations and dashboards that turn scattered data into decisions you can trust."},
-        {"num": "05", "title": "Technical consulting", "body": "Architecture reviews, technology strategy and fractional CTO support for teams that need senior guidance."},
-        {"num": "06", "title": "Digital marketing", "body": "SEO, content, paid campaigns and analytics that bring in the right customers, with AI-assisted content and clear reporting on what works."},
+        {"num": "01", "title": "Custom software development", "body": "Web platforms, internal tools and APIs built around how your business actually works — clean, tested and maintainable.", "href": "/knowledge-base/system-design/", "link": "System design guides"},
+        {"num": "02", "title": "Web & mobile apps", "body": "Fast, polished applications for browsers, iOS and Android, from MVP to full product launch.", "href": "/knowledge-base/cloud-devops/ci-cd-shipping-changes/", "link": "How we ship safely"},
+        {"num": "03", "title": "Cloud & DevOps", "body": "Scalable cloud architecture, CI/CD pipelines and infrastructure that keeps your systems secure and running.", "href": "/knowledge-base/cloud-devops/", "link": "Cloud & DevOps guides"},
+        {"num": "04", "title": "Data engineering", "body": "Pipelines, integrations and dashboards that turn scattered data into decisions you can trust.", "href": "/knowledge-base/data-engineering/", "link": "Data engineering guides"},
+        {"num": "05", "title": "Technical consulting", "body": "Architecture reviews, technology strategy and fractional CTO support for teams that need senior guidance.", "href": "/knowledge-base/", "link": "Browse all our guides"},
+        {"num": "06", "title": "Digital marketing", "body": "SEO, content, paid campaigns and analytics that bring in the right customers, with AI-assisted content and clear reporting on what works.", "href": "/knowledge-base/ai-for-business/marketing-content-production/", "link": "AI for marketing content"},
     ],
     "aiItems": [
         {"title": "AI-powered features", "body": "Chat, search, summarization and smart assistants built into your products."},
@@ -49,6 +49,39 @@ body = re.sub(r"<helmet>.*?</helmet>", "", body, flags=re.S)
 body = re.sub(r'<sc-for list="\{\{(\w+)\}\}" as="(\w+)"[^>]*>(.*?)</sc-for>', expand, body, flags=re.S)
 body = body.replace("{{accent}}", ACCENT)
 assert "{{" not in body and "sc-for" not in body, "unconverted template left"
+
+# Footer year follows the build date.
+import datetime as _dt
+body = re.sub(r"© \d{4} Cervia", f"© {_dt.date.today().year} Cervia", body)
+
+# "From the knowledge base": three recent guides from different topics, written by tools/build_kb.py.
+_latest_path = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data", "latest-articles.json")
+if os.path.exists(_latest_path):
+    import json as _j
+    _latest = _j.load(open(_latest_path, encoding="utf-8"))
+    _cards = "".join(
+        f'''<a href="{html.escape(a["url"])}" style="flex: 1 1 300px; min-width: 0; background: #FFFFFF; border: 1px solid #E2E2DC; border-radius: 16px; padding: 26px; display: flex; flex-direction: column; gap: 10px">
+<p style="font-size: 13px; font-weight: 600; color: #2B4DE0">{html.escape(a["topic"])}</p>
+<h3 style="font-size: 19px; line-height: 1.3; font-weight: 600; letter-spacing: -0.2px">{html.escape(a["title"])}</h3>
+<p style="font-size: 15px; line-height: 1.6; color: #4A4F57">{html.escape(a["summary"])}</p>
+<span style="margin-top: auto; padding-top: 6px; color: #2B4DE0; font-weight: 600; font-size: 15px">Read the guide →</span>
+</a>''' for a in _latest["articles"])
+    _section = f'''<section id="guides" style="border-top: 1px solid #E2E2DC">
+<div style="max-width: 1200px; margin: 0 auto; padding: 88px 32px 8px; display: flex; flex-direction: column; gap: 36px">
+<div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px">
+<div style="display: flex; flex-direction: column; gap: 16px; max-width: 680px">
+<p style="font-size: 14px; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; color: #2B4DE0">From the knowledge base</p>
+<h2 style="font-size: 44px; line-height: 1.1; letter-spacing: -1.2px; font-weight: 600">Practical guides from real projects.</h2>
+</div>
+<a href="/knowledge-base/" style="color: #0E1116; font-weight: 600; font-size: 15px; border: 1px solid #C9C9C1; padding: 12px 18px; border-radius: 12px; background: #FFFFFF">Browse all {_latest["total"]} guides →</a>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 20px">{_cards}</div>
+</div>
+</section>
+
+'''
+    assert '<section id="contact"' in body
+    body = body.replace('<section id="contact"', _section + '<section id="contact"', 1)
 
 # Contact form: rebuilt markup (replaces the design's static form). Script lives in /contact.js.
 INPUT = "padding: 14px; border: 1px solid #C9C9C1; border-radius: 10px; font-size: 15px; background: #FBFBF9; font-family: inherit"
@@ -107,12 +140,27 @@ page = f"""<!doctype html>
 <link rel="manifest" href="/site.webmanifest">
 {helmet.strip()}
 <style>html{{scroll-behavior:smooth}}@media (prefers-reduced-motion: reduce){{html{{scroll-behavior:auto}}}}
-@media (max-width: 640px){{h1{{font-size:44px !important;letter-spacing:-1.2px !important}} h2{{font-size:34px !important}} #ai{{padding:28px !important}} header nav > div > a:not(:last-child){{display:none}}}}
+@media (max-width: 640px){{h1{{font-size:44px !important;letter-spacing:-1.2px !important}} h2{{font-size:34px !important}} #ai{{padding:28px !important}}}}
+.menu-btn{{align-items:center;gap:8px;font:600 15px Inter,sans-serif;color:#0E1116;background:#FFFFFF;border:1px solid #C9C9C1;border-radius:10px;padding:10px 14px;min-height:44px;cursor:pointer}}
+@media (max-width: 960px){{header nav{{padding:14px 20px !important}} .menu-btn{{display:inline-flex !important}} .nav-links{{display:none !important}}
+.nav-links.open{{display:flex !important;flex-direction:column;align-items:stretch !important;gap:0 !important;width:100%;padding:6px 0 4px}}
+.nav-links.open a{{padding:14px 4px;border-top:1px solid #E2E2DC;font-size:16px}}
+.nav-links.open a[style]{{justify-content:center;text-align:center;margin-top:10px;border-top:0}}}}
 input,textarea{{box-sizing:border-box;width:100%}}</style>
 </head>
 <body>
 {body.strip()}
 <script src="/contact.js" defer></script>
+<script>
+// Phone menu
+document.querySelectorAll('.menu-btn').forEach(function (b) {{
+  var m = document.getElementById(b.getAttribute('aria-controls'));
+  function set(open) {{ m.classList.toggle('open', open); b.setAttribute('aria-expanded', open ? 'true' : 'false'); }}
+  b.addEventListener('click', function () {{ set(!m.classList.contains('open')); }});
+  m.addEventListener('click', function (e) {{ if (e.target.closest('a')) set(false); }});
+  document.addEventListener('keydown', function (e) {{ if (e.key === 'Escape' && m.classList.contains('open')) {{ set(false); b.focus(); }} }});
+}});
+</script>
 {script}
 </body>
 </html>

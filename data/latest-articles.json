@@ -1,0 +1,23 @@
+{
+  "total": 32,
+  "articles": [
+    {
+      "title": "Retrieval-augmented generation (RAG)",
+      "summary": "You want AI to answer from your own documents and data, not from whatever it learned in training, and to show where each answer came from.",
+      "url": "/knowledge-base/ai-engineering/retrieval-augmented-generation/",
+      "topic": "AI engineering"
+    },
+    {
+      "title": "Monitoring, incidents and cloud costs",
+      "summary": "Customers notice problems before you do, nobody knows who should respond, and the cloud bill keeps growing for reasons no one can explain.",
+      "url": "/knowledge-base/cloud-devops/monitoring-incidents-and-costs/",
+      "topic": "Cloud & DevOps"
+    },
+    {
+      "title": "Data pipelines and integration",
+      "summary": "The data you need is spread across Shopify, QuickBooks, a CRM and spreadsheets, so every report starts with exports, copy and paste, and arguments about whose numbers are right.",
+      "url": "/knowledge-base/data-engineering/data-pipelines-and-integration/",
+      "topic": "Data engineering"
+    }
+  ]
+}
