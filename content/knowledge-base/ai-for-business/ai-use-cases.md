@@ -1,12 +1,12 @@
 ---
-title: "6 AI use cases that pay off for small and medium businesses"
+title: "7 AI use cases that pay off for small and medium businesses"
 section: start
 order: 1
-summary: "Most businesses don't need a grand AI strategy to start. These six uses pay for themselves fastest, and they all share the same basic design."
-updated: 2026-12-30
+summary: "Most businesses don't need a grand AI strategy to start. These seven uses pay for themselves fastest, and they all share the same basic design."
+updated: 2027-01-01
 ---
 
-## The six at a glance
+## The seven at a glance
 
 These are the uses we see pay back most reliably for businesses with roughly 10 to 250 people. Each one takes work people already do every day, at volume, and lets AI do the repetitive part while a person keeps control of the decisions.
 
@@ -18,6 +18,7 @@ These are the uses we see pay back most reliably for businesses with roughly 10 
 | [Internal knowledge assistant](/knowledge-base/ai-for-business/internal-knowledge-assistant/) | Answers staff questions from your own documents, with links to the source | 20+ staff and lots of documents | 9–10 months |
 | [Marketing content production](/knowledge-base/ai-for-business/marketing-content-production/) | Drafts posts, newsletters and pages in your brand voice for an editor to finish | Regular content, small team | 7 months |
 | [Customer onboarding](/knowledge-base/ai-for-business/customer-onboarding/) | Collects and checks customers' forms and documents, chases what's missing, sets them up once approved | Onboarding that involves paperwork | 4–10 months |
+| [Insurance pre-authorizations](/knowledge-base/ai-for-business/insurance-pre-authorizations/) | Drafts insurers' pre-authorization requests from the chart, tracks them and drafts appeals, with staff submitting every one | Dental and medical practices sending 50+ requests a month | 5–12 months |
 
 \*From the worked examples in each article. Your numbers will differ: each article shows the assumptions so you can swap in your own.
 
@@ -33,9 +34,9 @@ If a task fails one of these, it can still be a good AI project, but it isn't th
 
 ## They all share one design
 
-Look at the six architecture diagrams and the same shape appears each time:
+Look at the seven architecture diagrams and the same shape appears each time:
 
-1. **Inputs** arrive: a question, an invoice, an enquiry, a document, a new customer.
+1. **Inputs** arrive: a question, an invoice, an enquiry, a document, a new customer, a planned treatment.
 2. **Your own data** is looked up: help articles, supplier lists, past posts. The AI answers from your information, not from general knowledge.
 3. **The AI step** does one well-defined job: answer, extract, sort, draft.
 4. **Checks** catch problems: validation rules, confidence scores, permission checks.
@@ -47,7 +48,7 @@ That's good news. The second project reuses most of the first one's foundations:
 
 ## What they cost and what they return
 
-Here are the six worked examples side by side. Each assumes a business with about 25 staff and a fully loaded staff cost of $40 an hour ($50 for marketing). The [ROI guide](/knowledge-base/ai-for-business/how-to-work-out-ai-roi/) explains the method.
+Here are the seven worked examples side by side. Each assumes a business with about 25 staff and a fully loaded staff cost of $40 an hour ($50 for marketing). The [ROI guide](/knowledge-base/ai-for-business/how-to-work-out-ai-roi/) explains the method.
 
 | Use case | One-time build | Monthly benefit | Monthly running cost | Net per month | Payback | First-year ROI |
 |---|---|---|---|---|---|---|
@@ -59,6 +60,8 @@ Here are the six worked examples side by side. Each assumes a business with abou
 | Marketing content production | $5,000 | $855 | $160 | $695 | 7.2 months | +67% |
 | Customer onboarding (time saved only) | $12,000 | $1,600 | $320 | $1,280 | 9.4 months | +28% |
 | Customer onboarding (plus 1 more customer kept every 2 months) | $12,000 | $3,100 | $320 | $2,780 | 4.3 months | +178% |
+| Insurance pre-authorizations (time saved only) | $15,000 | $1,600 | $316 | $1,284 | 11.7 months | +3% |
+| Insurance pre-authorizations (plus 2 more treatment plans a month) | $15,000 | $3,200 | $316 | $2,884 | 5.2 months | +131% |
 
 Two things stand out:
 

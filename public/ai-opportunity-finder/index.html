@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI opportunity finder | Cervia</title>
+<meta name="description" content="Describe your business and see where AI could save you time and money, with a rough idea of the return.">
+<link rel="canonical" href="https://cervia.ai/ai-opportunity-finder/">
+<meta property="og:title" content="AI opportunity finder | Cervia">
+<meta property="og:description" content="Describe your business and see where AI could save you time and money, with a rough idea of the return.">
+<meta property="og:url" content="https://cervia.ai/ai-opportunity-finder/">
+<meta property="og:image" content="https://cervia.ai/icon-512.png">
+<meta name="theme-color" content="#0E1116">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/knowledge-base/kb.css">
+<meta name="robots" content="noindex">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="wrap"><nav aria-label="Main">
+<a href="/" class="brand" aria-label="Cervia home"><svg width="34" height="34" viewBox="0 0 48 48" aria-hidden="true"><path d="M35.3 12.7 A16 16 0 1 0 35.3 35.3" stroke="#0E1116" stroke-width="5.5" fill="none" stroke-linecap="round"></path><path d="M39 17 L40.8 22.2 L46 24 L40.8 25.8 L39 31 L37.2 25.8 L32 24 L37.2 22.2 Z" fill="#2B4DE0"></path></svg>Cervia</a>
+<div class="links">
+<a href="/#services">Services</a><a href="/#ai">AI &amp; automation</a><a href="/#process">How we work</a><a href="/knowledge-base/">Knowledge base</a>
+<a href="/#contact" class="cta">Contact us</a>
+</div></nav></div></header>
+
+<main id="main">
+
+<div class="wrap"><div class="finder">
+<div>
+<p class="eyebrow">AI opportunity finder</p>
+<h1>Where could AI save your business money?</h1>
+<p class="lede">Describe your business in a sentence or two. In a few seconds you’ll see the places AI is most likely to pay off for you, with a rough idea of the return.</p>
+</div>
+<form id="f-form" class="f-card" novalidate>
+<div>
+<label for="f-text">Tell us about your business</label>
+<textarea id="f-text" rows="4" maxlength="500" aria-describedby="f-error f-count" placeholder="e.g. We’re a dental practice with 8 staff. The front desk spends hours on the phone and chasing new-patient forms."></textarea>
+<div id="f-count" class="f-count" aria-live="off"></div>
+</div>
+<div class="f-row"><span class="f-hint">Try an example:</span><button type="button" class="f-chip ex" data-text="We’re a dental practice in Arcadia with 8 staff. The front desk spends hours on the phone, chasing new-patient forms and insurance pre-authorizations.">Dental practice, 8 staff</button><button type="button" class="f-chip ex" data-text="Accounting firm with 12 staff. We onboard about 20 new clients a month and key in a lot of invoices and receipts.">Accounting firm, 12 staff</button><button type="button" class="f-chip ex" data-text="Online home-goods store, 5 staff, about 1,500 customer emails a month, mostly about orders and returns.">Online store, 5 staff</button></div>
+<fieldset><legend>Where does your team lose the most time? <span style="font-weight:400;color:var(--muted)">(optional, pick any)</span></legend>
+<div class="f-row" style="margin-top:10px"><button type="button" class="f-chip area" aria-pressed="false" data-area="phone-and-email">Phone &amp; email questions</button><button type="button" class="f-chip area" aria-pressed="false" data-area="invoices-and-bills">Invoices &amp; bills</button><button type="button" class="f-chip area" aria-pressed="false" data-area="leads-and-sales">New leads &amp; sales</button><button type="button" class="f-chip area" aria-pressed="false" data-area="forms-and-paperwork">Forms &amp; paperwork</button><button type="button" class="f-chip area" aria-pressed="false" data-area="finding-information">Finding information</button><button type="button" class="f-chip area" aria-pressed="false" data-area="marketing-content">Marketing content</button></div></fieldset>
+<div class="hp" aria-hidden="true"><label for="f-hp">Leave empty</label><input id="f-hp" tabindex="-1" autocomplete="off"></div>
+<div class="f-foot">
+<p class="f-note">AI-generated suggestions to start a conversation, not financial advice. Please don’t include names or patient or customer details. We don’t store what you type. <a href="/privacy/">Privacy</a></p>
+<button id="f-go" class="f-go" type="submit">Find my opportunities <svg class="arrow" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+</div>
+<p id="f-error" class="f-error" role="alert" aria-live="polite"></p>
+</form>
+<div id="f-loading" class="f-loading f-card" hidden role="status"><strong>Looking at your business…</strong>
+<div class="f-grid"><div class="sk"></div><div class="sk"></div><div class="sk"></div></div></div>
+<section id="f-results" class="f-results" hidden aria-live="polite">
+<div class="f-head"><div><p class="eyebrow" style="color:var(--muted)">Your opportunities</p><h2 id="f-title" tabindex="-1"></h2></div>
+<button id="f-again" class="f-again" type="button">Start over</button></div>
+<div id="f-grid" class="f-grid"></div>
+<p id="f-assumed" class="f-small"></p>
+<p class="f-small">Estimates are ranges based on typical small-business results, scaled to the team size you gave. A pilot on your own work is the only way to know for sure.</p>
+<div class="f-cta"><div><h2>Want a proper estimate for your business?</h2>
+<p>In a free 30-minute call we’ll look at your real numbers and tell you honestly whether it’s worth doing. We’re based in Duarte, in Los Angeles County.</p></div>
+<a href="/#contact">Book a free call</a></div>
+</section>
+</div></div>
+<script src="/knowledge-base/finder.js" defer></script>
+</main>
+
+<footer><div class="wrap">
+
+<p>© 2027 Cervia AI LLC. All rights reserved.</p>
+<div class="foot-links"><a href="/#services">Services</a><a href="/#process">Process</a><a href="/knowledge-base/">Knowledge base</a><a href="/#contact">Contact us</a><a href="mailto:support@cervia.ai?subject=Enquiry%20from%20cervia.ai">support@cervia.ai</a><a href="/privacy/">Privacy</a></div>
+</div></footer>
+<script src="/knowledge-base/kb.js" defer></script>
+</body>
+</html>

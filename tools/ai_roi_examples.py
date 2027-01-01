@@ -43,3 +43,12 @@ ob_time = 20*(4*0.5)*40
 ob_run = 20*1 + 100 + 200
 R['onboard_time'] = summary("onboard(time)", ob_time, ob_run, 12000)
 R['onboard_keep'] = summary("onboard(+keep)", ob_time + 3000/2, ob_run, 12000)
+# 7 insurance pre-authorizations: 160 requests/mo, 30 min staff time each today (AMA: 29 PAs/physician/week take 14.6 h),
+#   AI halves it, $40/h; running: AI ~$0.10/request + $300 HIPAA-ready hosting/upkeep; $15k build.
+#   scenario: 2 more treatment plans a month go ahead because approvals come back sooner, $800 gross profit each
+print("pre-auth AI usage per request (12k in / 1.5k out, plus two follow-ups at 3k in / 500 out, mid model):",
+      round(tok(12000,1500) + 2*tok(3000,500), 3))
+pa_time = 160*0.5*0.5*40
+pa_run = 160*0.10 + 300
+R['preauth_time'] = summary("preauth(time)", pa_time, pa_run, 15000)
+R['preauth_more'] = summary("preauth(+tx)", pa_time + 2*800, pa_run, 15000)

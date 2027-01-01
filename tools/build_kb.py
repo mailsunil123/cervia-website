@@ -2,13 +2,14 @@
 
 Content:  content/knowledge-base/topics.yaml           topics and their sections
           content/knowledge-base/<topic>/<article>.md  one file per article
-Assets:   tools/kb_assets/kb.css, kb.js                copied into the output
+Assets:   tools/kb_assets/kb.css, kb.js, finder.js     copied into the output
 Output:   public/knowledge-base/index.html                     home (topics + search)
           public/knowledge-base/<topic>/index.html             topic page
           public/knowledge-base/<topic>/<article>/index.html   article page
           public/knowledge-base/search-index.json              search data
           public/sitemap.xml                                   all public pages
           data/use-cases.json                                  use cases for the AI opportunity finder
+          public/ai-opportunity-finder/index.html              the finder page
 
 Run:  python3 tools/build_kb.py            (needs: pip install markdown pyyaml)
 """
@@ -334,7 +335,7 @@ def build():
     if os.path.isdir(OUT):
         shutil.rmtree(OUT)
     os.makedirs(OUT)
-    for name in ("kb.css", "kb.js"):
+    for name in ("kb.css", "kb.js", "finder.js"):
         shutil.copy(os.path.join(ASSETS, name), os.path.join(OUT, name))
 
     def write(rel, content):
@@ -385,12 +386,78 @@ def build():
     open(os.path.join(PUBLIC, "privacy", "index.html"), "w", encoding="utf-8").write(privacy)
     urls.append("/privacy/")
 
+    # AI opportunity finder page -> public/ai-opportunity-finder/index.html
+    write_finder_page(uses)
+    if FINDER_LIVE:
+        urls.append("/ai-opportunity-finder/")
+
     today = dt.date.today().isoformat()
     sitemap = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + \
               "".join(f"  <url><loc>{SITE}{u}</loc><lastmod>{today}</lastmod></url>\n" for u in urls) + "</urlset>\n"
     open(os.path.join(PUBLIC, "sitemap.xml"), "w").write(sitemap)
     n = sum(len(t["ordered"]) for t in topics)
     print(f"ok: {len(topics)} topic(s), {n} articles, {len(urls)} pages in sitemap")
+
+
+# ---------------------------------------------------------------- AI opportunity finder page
+# False: the page works at its address but asks search engines not to list it and isn't in the
+# sitemap or linked from the site. Set True once ANTHROPIC_API_KEY is set in Airo.
+FINDER_LIVE = False
+FINDER_EXAMPLES = [
+    ("Dental practice, 8 staff", "We’re a dental practice in Arcadia with 8 staff. The front desk spends hours on the phone, chasing new-patient forms and insurance pre-authorizations."),
+    ("Accounting firm, 12 staff", "Accounting firm with 12 staff. We onboard about 20 new clients a month and key in a lot of invoices and receipts."),
+    ("Online store, 5 staff", "Online home-goods store, 5 staff, about 1,500 customer emails a month, mostly about orders and returns."),
+]
+
+
+def write_finder_page(uses):
+    areas = []
+    for key, label in finder_data.AREAS.items():
+        if any(u["area"] == key for u in uses):
+            areas.append(f'<button type="button" class="f-chip area" aria-pressed="false" data-area="{e(key)}">{e(label)}</button>')
+    examples = "".join(f'<button type="button" class="f-chip ex" data-text="{e(t)}">{e(l)}</button>' for l, t in FINDER_EXAMPLES)
+    body = f"""
+<div class="wrap"><div class="finder">
+<div>
+<p class="eyebrow">AI opportunity finder</p>
+<h1>Where could AI save your business money?</h1>
+<p class="lede">Describe your business in a sentence or two. In a few seconds you’ll see the places AI is most likely to pay off for you, with a rough idea of the return.</p>
+</div>
+<form id="f-form" class="f-card" novalidate>
+<div>
+<label for="f-text">Tell us about your business</label>
+<textarea id="f-text" rows="4" maxlength="500" aria-describedby="f-error f-count" placeholder="e.g. We’re a dental practice with 8 staff. The front desk spends hours on the phone and chasing new-patient forms."></textarea>
+<div id="f-count" class="f-count" aria-live="off"></div>
+</div>
+<div class="f-row"><span class="f-hint">Try an example:</span>{examples}</div>
+<fieldset><legend>Where does your team lose the most time? <span style="font-weight:400;color:var(--muted)">(optional, pick any)</span></legend>
+<div class="f-row" style="margin-top:10px">{''.join(areas)}</div></fieldset>
+<div class="hp" aria-hidden="true"><label for="f-hp">Leave empty</label><input id="f-hp" tabindex="-1" autocomplete="off"></div>
+<div class="f-foot">
+<p class="f-note">AI-generated suggestions to start a conversation, not financial advice. Please don’t include names or patient or customer details. We don’t store what you type. <a href="/privacy/">Privacy</a></p>
+<button id="f-go" class="f-go" type="submit">Find my opportunities {ARROW}</button>
+</div>
+<p id="f-error" class="f-error" role="alert" aria-live="polite"></p>
+</form>
+<div id="f-loading" class="f-loading f-card" hidden role="status"><strong>Looking at your business…</strong>
+<div class="f-grid"><div class="sk"></div><div class="sk"></div><div class="sk"></div></div></div>
+<section id="f-results" class="f-results" hidden aria-live="polite">
+<div class="f-head"><div><p class="eyebrow" style="color:var(--muted)">Your opportunities</p><h2 id="f-title" tabindex="-1"></h2></div>
+<button id="f-again" class="f-again" type="button">Start over</button></div>
+<div id="f-grid" class="f-grid"></div>
+<p id="f-assumed" class="f-small"></p>
+<p class="f-small">Estimates are ranges based on typical small-business results, scaled to the team size you gave. A pilot on your own work is the only way to know for sure.</p>
+<div class="f-cta"><div><h2>Want a proper estimate for your business?</h2>
+<p>In a free 30-minute call we’ll look at your real numbers and tell you honestly whether it’s worth doing. We’re based in Duarte, in Los Angeles County.</p></div>
+<a href="/#contact">Book a free call</a></div>
+</section>
+</div></div>
+<script src="{BASE}finder.js" defer></script>"""
+    robots = "" if FINDER_LIVE else '<meta name="robots" content="noindex">'
+    html_out = page("AI opportunity finder | Cervia", "Describe your business and see where AI could save you time and money, with a rough idea of the return.",
+                    "/ai-opportunity-finder/", body, search_bar=False, cta=False, current="", extra_head=robots)
+    os.makedirs(os.path.join(PUBLIC, "ai-opportunity-finder"), exist_ok=True)
+    open(os.path.join(PUBLIC, "ai-opportunity-finder", "index.html"), "w", encoding="utf-8").write(html_out)
 
 
 if __name__ == "__main__":

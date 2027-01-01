@@ -190,5 +190,39 @@
       "net_per_month": 1280,
       "payback_months": 9.4
     }
+  },
+  {
+    "id": "insurance-pre-authorizations",
+    "title": "Insurance pre-authorizations",
+    "summary": "Dental, medical and therapy practices lose hours every week filling in insurers' forms, attaching records and chasing decisions, while patients wait to find out whether treatment is covered.",
+    "url": "/knowledge-base/ai-for-business/insurance-pre-authorizations/",
+    "area": "forms-and-paperwork",
+    "area_label": "Forms & paperwork",
+    "good_fit": "Dental, medical, physical therapy, chiropractic, imaging and other practices that need insurers' approval or a benefits estimate before treatment, and send dozens of these requests a month.",
+    "not_a_fit": "Cash-only practices, or practices that send only a few pre-authorizations a month; and never as a replacement for the clinician's judgement or the insurer's decision.",
+    "signals": [
+      "pre-authorization",
+      "prior authorization",
+      "predetermination",
+      "insurance approval",
+      "insurance forms",
+      "waiting on insurance",
+      "denied claims",
+      "dental practice",
+      "medical practice",
+      "clinic"
+    ],
+    "roi": {
+      "example_team_size": 25,
+      "hours_saved_per_month": 40,
+      "hourly_rate": 40,
+      "running_cost_per_month": 316,
+      "build_cost": 15000,
+      "scales_with_team": false
+    },
+    "worked_example": {
+      "net_per_month": 1284,
+      "payback_months": 11.7
+    }
   }
 ]

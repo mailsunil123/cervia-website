@@ -1,6 +1,6 @@
 ---
 title: Privacy policy
-updated: 2026-12-30
+updated: 2027-01-01
 ---
 
 This policy explains what information Cervia AI LLC ("Cervia", "we", "us") collects through cervia.ai, how we use it, and the choices you have. We've written it in plain English and kept it short, because we collect very little.
@@ -12,6 +12,8 @@ Cervia AI LLC is a software development, AI and consulting business based in Dua
 ## What we collect
 
 **When you contact us.** If you use the contact form, we receive the name, email address, company (if you give one) and message you enter. If you email us directly, we receive your email address and whatever you include in your message.
+
+**When you use the AI opportunity finder.** The description you type and the areas you pick are sent to Anthropic's Claude service to suggest where AI could help your business, and the suggestions are sent back to your browser. We don't store what you type, and we don't include it in any email or log. Our logs record only that a request was made, how long it took and how many suggestions it returned. If the finder suggests an idea that isn't one of our standard solutions, we email ourselves a short description of the idea and the kind and size of business, never your own words. Please don't include names, or any patient or customer details, in the description.
 
 **When you browse the site.** Like most websites, our hosting provider automatically records basic technical information when pages are requested, such as your IP address, browser type, the page requested and the time. We use your IP address briefly to limit how many messages can be sent from one place in a short time, which helps stop spam; we don't store it for that purpose.
 
@@ -34,7 +36,7 @@ We use a small number of service providers, who handle information only to provi
 | GoDaddy | Hosts the website and delivers contact form messages to us | Technical request data; contact form messages |
 | Microsoft (Microsoft 365) | Our email service | Contact form messages and emails you send us |
 | Google (Google Fonts) | Supplies the fonts the site uses | Your IP address and browser details when fonts load |
-| Anthropic (Claude) | AI assistant we may use to help summarise and manage enquiries in our inbox | The content of enquiries we receive |
+| Anthropic (Claude) | Powers the AI opportunity finder, and is an AI assistant we may use to help summarise and manage enquiries in our inbox | What you type into the finder; the content of enquiries we receive |
 
 We may also disclose information if the law requires it, or to protect our rights or the safety of others.
 

@@ -58,3 +58,23 @@ python3 tools/build_kb.py
 ```
 
 See [content/knowledge-base/README.md](content/knowledge-base/README.md) for how to add articles and topics.
+
+## AI opportunity finder
+
+Page: `/ai-opportunity-finder/` (built by `tools/build_kb.py`). API: `POST /api/opportunity` in
+`src/server/opportunity.js`. It reads `data/use-cases.json`, which the knowledge base build writes
+from every AI use-case article's `finder:` block (see `content/knowledge-base/README.md`).
+
+Settings in Airo (Settings → environment variables / secrets):
+
+| Name | Needed | What it does |
+|---|---|---|
+| `ANTHROPIC_API_KEY` | Yes, for AI suggestions | Without it the finder still works, matching the visitor's chosen areas and keywords |
+| `ANTHROPIC_MODEL` | No | Defaults to `claude-haiku-5-5` |
+| `FINDER_DAILY_CAP` | No | Requests a day for the whole site, default 200 |
+
+Check a deployment: `GET /api/opportunity/status` returns `{ aiConfigured, useCases }`.
+
+The page is hidden until launch: it works at its address but has `noindex`, isn't in the sitemap and
+isn't linked. To launch, set `FINDER_LIVE = True` in `tools/build_kb.py`, link it from the home page,
+rebuild, commit and publish.

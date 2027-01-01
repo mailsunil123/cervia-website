@@ -216,3 +216,19 @@ diagram("customer-onboarding", "Customer onboarding", [
     E("ai", "verify", "all there"), E("verify", "approve", "results"),
     E("approve", "setup", "approved"), E("approve", "welcome"),
 ], "Reminders continue until everything is in; a person approves every new customer.")
+
+# 7. Insurance pre-authorizations
+diagram("insurance-pre-authorizations", "Insurance pre-authorizations", [
+    N("plan", "Treatment planned", "actor", 0, 0, "Clinician decides the care"),
+    N("pms", "Practice system", "system", 1, 0, "Chart, codes, notes, x-rays"),
+    N("rules", "Requirement check", "rule", 2, 0, "Does this insurer need it?"),
+    N("staff", "Staff review", "human", 1, 1, "Checks and submits"),
+    N("ai", "AI request builder", "ai", 2, 1, "Drafts request, picks files"),
+    N("payer", "Insurer portal or API", "system", 0, 2, "Decides coverage"),
+    N("track", "Status tracker", "ai", 1, 2, "Follows up, drafts appeals"),
+    N("patient", "Patient told", "actor", 1, 3, "What's covered, visit booked"),
+], [
+    E("plan", "pms"), E("pms", "rules"), E("rules", "ai", "approval needed"),
+    E("ai", "staff", "draft + gaps"), E("staff", "payer", "submitted"),
+    E("payer", "track", "decision"), E("track", "patient", "approved"),
+], "Denials and requests for more information go back to staff with a draft reply.")
