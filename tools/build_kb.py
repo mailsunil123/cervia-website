@@ -39,6 +39,14 @@ BASE = "/knowledge-base/"
 e = lambda s: html.escape(str(s), quote=True)
 
 
+def asset(name):
+    """URL of a file in tools/kb_assets with a version tag from its content. The host tells browsers
+    to keep CSS and JS for a month; the tag changes whenever the file does, so visitors get the new copy."""
+    import hashlib
+    digest = hashlib.sha256(open(os.path.join(ASSETS, name), "rb").read()).hexdigest()[:10]
+    return f"{BASE}{name}?v={digest}"
+
+
 # ---------------------------------------------------------------- content
 def load():
     topics = yaml.safe_load(open(os.path.join(CONTENT, "topics.yaml"), encoding="utf-8"))
@@ -146,7 +154,7 @@ def page(title, description, canonical, body, *, search_bar=True, extra_head="",
 <link rel="manifest" href="/site.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="{BASE}kb.css">
+<link rel="stylesheet" href="{asset('kb.css')}">
 {extra_head}
 </head>
 <body>
@@ -168,7 +176,7 @@ def page(title, description, canonical, body, *, search_bar=True, extra_head="",
 <p>© {dt.date.today().year} Cervia AI LLC. All rights reserved.</p>
 <div class="foot-links"><a href="/#services">Services</a><a href="/#process">Process</a><a href="{BASE}">Knowledge base</a><a href="/#contact">Contact us</a><a href="mailto:support@cervia.ai?subject=Enquiry%20from%20cervia.ai">support@cervia.ai</a><a href="/privacy/">Privacy</a></div>
 </div></footer>
-<script src="{BASE}kb.js" defer></script>
+<script src="{asset('kb.js')}" defer></script>
 </body>
 </html>
 """
@@ -453,7 +461,7 @@ def write_finder_page(uses):
 <a href="/#contact">Book a free call</a></div>
 </section>
 </div></div>
-<script src="{BASE}finder.js" defer></script>"""
+<script src="{asset('finder.js')}" defer></script>"""
     robots = "" if FINDER_LIVE else '<meta name="robots" content="noindex">'
     html_out = page("AI opportunity finder | Cervia", "Describe your business and see where AI could save you time and money, with a rough idea of the return.",
                     "/ai-opportunity-finder/", body, search_bar=False, cta=False, current="finder", extra_head=robots)
