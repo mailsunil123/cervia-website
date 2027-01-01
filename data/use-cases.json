@@ -103,7 +103,7 @@
     "area": "finding-information",
     "area_label": "Finding information",
     "good_fit": "Teams of about 10 or more who spend time searching shared drives, policies, manuals or past work, or asking the same colleagues the same questions.",
-    "not_a_fit": "Very small teams where everyone already knows where everything is, or businesses with little written material to search.",
+    "not_a_fit": "Very small teams where everyone already knows where everything is, or businesses with little written material to search; or when the need is to upload specific document sets and ask precise questions about them, which document upload and Q&A covers.",
     "signals": [
       "finding information",
       "policies",
@@ -258,6 +258,42 @@
     },
     "worked_example": {
       "net_per_month": 1320,
+      "payback_months": 15.2
+    }
+  },
+  {
+    "id": "document-upload-and-qa",
+    "title": "Document upload and Q&A (RAG)",
+    "summary": "Your team keeps opening the same contracts, leases, policies and case files to find one clause or date, and answering a question across fifty documents takes a day of reading.",
+    "url": "/knowledge-base/ai-for-business/document-upload-and-qa/",
+    "area": "finding-information",
+    "area_label": "Finding information",
+    "good_fit": "Document-heavy businesses such as property managers, law firms, insurance brokers, engineering and construction firms, and consultancies that upload sets of contracts, leases, policies, reports or case files and need to ask questions about them, including across many documents at once.",
+    "not_a_fit": "Businesses with few documents; or where the goal is staff answers across documents already in SharePoint, Google Drive or a wiki, which the internal knowledge assistant covers; or anything that needs a lawyer's or other professional's judgement rather than finding what a document says.",
+    "signals": [
+      "upload documents",
+      "contracts",
+      "leases",
+      "ask questions about documents",
+      "search PDFs",
+      "case files",
+      "policies",
+      "clauses",
+      "document review",
+      "RAG",
+      "chat with documents",
+      "tender documents"
+    ],
+    "roi": {
+      "example_team_size": 25,
+      "hours_saved_per_month": 42,
+      "hourly_rate": 40,
+      "running_cost_per_month": 492,
+      "build_cost": 18000,
+      "scales_with_team": true
+    },
+    "worked_example": {
+      "net_per_month": 1188,
       "payback_months": 15.2
     }
   }

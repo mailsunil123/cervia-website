@@ -9,7 +9,7 @@
   sections:
     - id: start
       title: Start here
-      summary: The eight use cases side by side, and how to estimate ROI.
+      summary: The nine use cases side by side, and how to estimate ROI.
     - id: use-cases
       title: Use cases
       finder: true   # every article here must have a finder: block (see README)

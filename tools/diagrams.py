@@ -250,3 +250,18 @@ diagram("connected-operations-dashboard", "Connected operations dashboard", [
     E("db", "rules"), E("rules", "ai"), E("rules", "dash"),
     E("ai", "dash"), E("dash", "act", "confirmed action"), E("act", "log", "", True),
 ], "The action service calls Shopify, Fishbowl or QuickBooks, then the next sync shows the change.")
+
+# 9. Document upload and Q&A (RAG)
+diagram("document-upload-and-qa", "Document upload and Q&A (RAG)", [
+    N("up", "Upload documents", "actor", 0, 0, "PDF, Word, Excel, scans"),
+    N("parse", "Parse and OCR", "rule", 1, 0, "Text with page numbers"),
+    N("embed", "Split and embed", "ai", 2, 0, "Passages become vectors"),
+    N("index", "Search index", "store", 2, 1, "Vectors and keywords"),
+    N("ask", "Ask a question", "actor", 0, 2, "Within a collection"),
+    N("search", "Hybrid search + rerank", "rule", 1, 2, "Best passages only"),
+    N("ai", "AI answer", "ai", 1, 3, "Only from those passages"),
+    N("ans", "Answer + citations", "actor", 2, 3, "Click to open the page"),
+], [
+    E("up", "parse"), E("parse", "embed"), E("embed", "index"),
+    E("ask", "search"), E("index", "search"), E("search", "ai"), E("ai", "ans"),
+], "Questions across many documents run document by document and come back as a table.")

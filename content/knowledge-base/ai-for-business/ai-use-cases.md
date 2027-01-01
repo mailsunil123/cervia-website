@@ -1,12 +1,12 @@
 ---
-title: "8 AI use cases that pay off for small and medium businesses"
+title: "9 AI use cases that pay off for small and medium businesses"
 section: start
 order: 1
-summary: "Most businesses don't need a grand AI strategy to start. These eight uses pay for themselves fastest, and they all share the same basic design."
+summary: "Most businesses don't need a grand AI strategy to start. These nine uses pay for themselves fastest, and they all share the same basic design."
 updated: 2027-01-01
 ---
 
-## The eight at a glance
+## The nine at a glance
 
 These are the uses we see pay back most reliably for businesses with roughly 10 to 250 people. Each one takes work people already do every day, at volume, and lets AI do the repetitive part while a person keeps control of the decisions.
 
@@ -20,6 +20,7 @@ These are the uses we see pay back most reliably for businesses with roughly 10 
 | [Customer onboarding](/knowledge-base/ai-for-business/customer-onboarding/) | Collects and checks customers' forms and documents, chases what's missing, sets them up once approved | Onboarding that involves paperwork | 4–10 months |
 | [Insurance pre-authorizations](/knowledge-base/ai-for-business/insurance-pre-authorizations/) | Drafts insurers' pre-authorization requests from the chart, tracks them and drafts appeals, with staff submitting every one | Dental and medical practices sending 50+ requests a month | 5–12 months |
 | [Connected operations dashboard](/knowledge-base/ai-for-business/connected-operations-dashboard/) | Joins sales, stock and accounting data into one dashboard with alerts and a daily briefing, and lets staff act in each system from there | Businesses running on Shopify, Fishbowl, QuickBooks and similar | 6–15 months |
+| [Document upload and Q&A (RAG)](/knowledge-base/ai-for-business/document-upload-and-qa/) | Lets your team upload contracts, leases, policies or case files and ask questions later, with answers citing the document and page | Document-heavy firms: property, legal, insurance, engineering | 8–15 months |
 
 \*From the worked examples in each article. Your numbers will differ: each article shows the assumptions so you can swap in your own.
 
@@ -35,7 +36,7 @@ If a task fails one of these, it can still be a good AI project, but it isn't th
 
 ## They all share one design
 
-Look at the eight architecture diagrams and the same shape appears each time:
+Look at the nine architecture diagrams and the same shape appears each time:
 
 1. **Inputs** arrive: a question, an invoice, an enquiry, a document, a new customer, a planned treatment, a change in stock.
 2. **Your own data** is looked up: help articles, supplier lists, past posts. The AI answers from your information, not from general knowledge.
@@ -49,7 +50,7 @@ That's good news. The second project reuses most of the first one's foundations:
 
 ## What they cost and what they return
 
-Here are the eight worked examples side by side. Each assumes a business with about 25 staff and a fully loaded staff cost of $40 an hour ($50 for marketing). The [ROI guide](/knowledge-base/ai-for-business/how-to-work-out-ai-roi/) explains the method.
+Here are the nine worked examples side by side. Each assumes a business with about 25 staff and a fully loaded staff cost of $40 an hour ($50 for marketing). The [ROI guide](/knowledge-base/ai-for-business/how-to-work-out-ai-roi/) explains the method.
 
 | Use case | One-time build | Monthly benefit | Monthly running cost | Net per month | Payback | First-year ROI |
 |---|---|---|---|---|---|---|
@@ -65,6 +66,8 @@ Here are the eight worked examples side by side. Each assumes a business with ab
 | Insurance pre-authorizations (plus 2 more treatment plans a month) | $15,000 | $3,200 | $316 | $2,884 | 5.2 months | +131% |
 | Connected operations dashboard (time saved only) | $20,000 | $1,800 | $480 | $1,320 | 15.2 months | −21% |
 | Connected operations dashboard (plus stockouts prevented) | $20,000 | $3,800 | $480 | $3,320 | 6.0 months | +99% |
+| Document upload and Q&A (time saved only) | $18,000 | $1,680 | $492 | $1,188 | 15.2 months | −21% |
+| Document upload and Q&A (plus one costly clause caught a quarter) | $18,000 | $2,680 | $492 | $2,188 | 8.2 months | +46% |
 
 Two things stand out:
 

@@ -48,7 +48,7 @@ Benefits come in three kinds. Keep them separate, because they're not equally ce
 
 ## Working out the build cost
 
-The build covers working out the requirements, connecting to your systems, preparing your data, building the AI steps and checks, testing against real examples, training staff and rolling out. For the eight use cases here, focused first versions typically take **3 to 10 weeks** of work.
+The build covers working out the requirements, connecting to your systems, preparing your data, building the AI steps and checks, testing against real examples, training staff and rolling out. For the nine use cases here, focused first versions typically take **3 to 10 weeks** of work.
 
 Two things change the cost most:
 

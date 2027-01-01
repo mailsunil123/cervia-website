@@ -63,3 +63,15 @@ ops_time = 45*40
 ops_run = 150 + 30 + 300
 R['ops_time'] = summary("ops(time)", ops_time, ops_run, 20000)
 R['ops_stock'] = summary("ops(+stock)", ops_time + 5000*0.40, ops_run, 20000)
+# 9 document upload and Q&A (RAG): 25-person document-heavy firm (e.g. property management), ~5,000 documents.
+#   lookups: 300 a month at 10 min today -> 3 min with cited answers: 35 h saved;
+#   cross-document reviews (e.g. renewal dates across a lease portfolio): 10 h a month, 70% saved: 7 h. Total 42 h at $40.
+#   running: ~400 questions x ~$0.03 + OCR/parsing $30 + hosting, database and file storage $150 + upkeep $300.
+#   one-off indexing: 5,000 docs x 5,000 tokens at $0.06/MTok embeddings. $18k build.
+#   scenario: one missed clause caught each quarter (auto-renewal, rent increase, penalty) worth $3,000
+print("rag one-off embedding cost for 5,000 docs x 5,000 tokens at $0.06/MTok: $", round(5000*5000/1e6*0.06, 2))
+print("rag AI usage per question (12k in / 800 out, mid model):", round(tok(12000, 800), 3))
+rag_time = (300*(10-3)/60 + 10*0.7) * 40
+rag_run = round(400*0.03) + 30 + 150 + 300
+R['rag_time'] = summary("rag(time)", rag_time, rag_run, 18000)
+R['rag_clause'] = summary("rag(+clause)", rag_time + 3000/3, rag_run, 18000)

@@ -7,7 +7,7 @@ updated: 2026-12-30
 finder:
   area: finding-information
   good_fit: Teams of about 10 or more who spend time searching shared drives, policies, manuals or past work, or asking the same colleagues the same questions.
-  not_a_fit: Very small teams where everyone already knows where everything is, or businesses with little written material to search.
+  not_a_fit: Very small teams where everyone already knows where everything is, or businesses with little written material to search; or when the need is to upload specific document sets and ask precise questions about them, which document upload and Q&A covers.
   signals:
   - finding information
   - policies
@@ -52,7 +52,7 @@ Surveys consistently find knowledge workers lose hours a week this way. A Cornel
 5. The AI writes an answer from those passages and **links to each source**, so the person can check it.
 6. Thumbs up and down, and questions with no good answer, show where documents are missing or out of date.
 
-This approach is called **retrieval-augmented generation (RAG)**: the AI looks things up in your material first, then answers from what it found.
+This approach is called **retrieval-augmented generation (RAG)**: the AI looks things up in your material first, then answers from what it found. If instead your team needs to upload specific sets of documents, such as contracts or case files, and ask precise questions about them, see [Document upload and Q&A](/knowledge-base/ai-for-business/document-upload-and-qa/), which also explains each RAG step in more detail.
 
 ## Architecture
 
