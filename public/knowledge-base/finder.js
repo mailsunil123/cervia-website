@@ -82,7 +82,7 @@
     (data.picks || []).forEach(function (p) { grid.appendChild(card(++n, p)); });
     if (data.idea) grid.appendChild(ideaCard(data.idea));
     if (!n && !data.idea) {
-      title.textContent = 'We couldn’t match that to one of our solutions, but we’d be glad to talk it through.';
+      title.textContent = data.headline || 'We couldn’t match that to one of our solutions, but we’d be glad to talk it through.';
     } else {
       title.textContent = data.headline || (data.business ? 'Here’s where AI could help your ' + data.business + '.' : 'Here’s where AI could help your business.');
     }
