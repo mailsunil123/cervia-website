@@ -232,3 +232,21 @@ diagram("insurance-pre-authorizations", "Insurance pre-authorizations", [
     E("ai", "staff", "draft + gaps"), E("staff", "payer", "submitted"),
     E("payer", "track", "decision"), E("track", "patient", "approved"),
 ], "Denials and requests for more information go back to staff with a draft reply.")
+
+# 8. Connected operations dashboard
+diagram("connected-operations-dashboard", "Connected operations dashboard", [
+    N("shop", "Shopify", "system", 0, 0, "Orders, products, customers"),
+    N("fish", "Fishbowl", "system", 1, 0, "Stock, purchase orders"),
+    N("qbo", "QuickBooks", "system", 2, 0, "Invoices, bills, payments"),
+    N("sync", "Sync and matching", "rule", 1, 1, "Changes only, joins records"),
+    N("db", "Reporting database", "store", 0, 2, "One joined copy, with history"),
+    N("rules", "Business rules", "rule", 1, 2, "KPIs, reorder points, alerts"),
+    N("ai", "AI assistant", "ai", 2, 2, "Briefings and answers"),
+    N("dash", "Dashboard", "actor", 1, 3, "Each role sees its own view"),
+    N("act", "Action service", "human", 1, 4, "Permissions, approval, API call"),
+    N("log", "Audit log", "store", 2, 4, "Who did what, and the result"),
+], [
+    E("shop", "sync"), E("fish", "sync"), E("qbo", "sync"), E("sync", "db"),
+    E("db", "rules"), E("rules", "ai"), E("rules", "dash"),
+    E("ai", "dash"), E("dash", "act", "confirmed action"), E("act", "log", "", True),
+], "The action service calls Shopify, Fishbowl or QuickBooks, then the next sync shows the change.")

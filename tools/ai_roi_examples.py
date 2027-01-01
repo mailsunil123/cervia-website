@@ -52,3 +52,14 @@ pa_time = 160*0.5*0.5*40
 pa_run = 160*0.10 + 300
 R['preauth_time'] = summary("preauth(time)", pa_time, pa_run, 15000)
 R['preauth_more'] = summary("preauth(+tx)", pa_time + 2*800, pa_run, 15000)
+# 8 connected operations dashboard (Shopify + Fishbowl + QuickBooks): 25-person product business.
+#   reporting today: 12 h/week across ops, finance and owner = 52 h/mo; dashboard saves 75% (39 h);
+#   actions from the dashboard instead of switching systems save 6 h/mo -> 45 h at $40.
+#   running: hosting + database $150, AI ~$30 (daily briefing + ~1,000 questions), upkeep $300 = $480; $20k build.
+#   scenario: reorder alerts prevent stockouts on best sellers: $5,000 of sales a month kept, 40% gross margin
+print("ops reporting hours/mo:", round(12*52/12, 1), "saved 75%:", round(12*52/12*0.75, 1))
+print("ops AI usage per question (6k in / 800 out, mid model):", round(tok(6000, 800), 3))
+ops_time = 45*40
+ops_run = 150 + 30 + 300
+R['ops_time'] = summary("ops(time)", ops_time, ops_run, 20000)
+R['ops_stock'] = summary("ops(+stock)", ops_time + 5000*0.40, ops_run, 20000)

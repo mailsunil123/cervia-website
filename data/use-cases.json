@@ -224,5 +224,41 @@
       "net_per_month": 1284,
       "payback_months": 11.7
     }
+  },
+  {
+    "id": "connected-operations-dashboard",
+    "title": "Connected operations dashboard",
+    "summary": "Your sales are in Shopify, your stock in Fishbowl and your money in QuickBooks, so every answer means exporting spreadsheets, and every action means logging into another system.",
+    "url": "/knowledge-base/ai-for-business/connected-operations-dashboard/",
+    "area": "reports-and-spreadsheets",
+    "area_label": "Reports & spreadsheets",
+    "good_fit": "Product, e-commerce, wholesale and distribution businesses that run on several systems such as Shopify, Fishbowl, QuickBooks, a CRM or a warehouse tool, and spend hours each week combining exports into reports or switching between systems to act.",
+    "not_a_fit": "Businesses that run almost everything in one system that already has good reports, or whose systems have no API or export to connect to.",
+    "signals": [
+      "dashboard",
+      "reports",
+      "spreadsheets",
+      "exports",
+      "Shopify",
+      "Fishbowl",
+      "QuickBooks",
+      "inventory",
+      "stock levels",
+      "multiple systems",
+      "KPIs",
+      "reorder"
+    ],
+    "roi": {
+      "example_team_size": 25,
+      "hours_saved_per_month": 45,
+      "hourly_rate": 40,
+      "running_cost_per_month": 480,
+      "build_cost": 20000,
+      "scales_with_team": true
+    },
+    "worked_example": {
+      "net_per_month": 1320,
+      "payback_months": 15.2
+    }
   }
 ]

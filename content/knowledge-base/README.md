@@ -42,7 +42,7 @@ its rough ROI. Start from `_use-case-template.md`.
 
 | Field | What to put |
 |---|---|
-| `area` | The "where does your team lose time" button it belongs to: `phone-and-email`, `invoices-and-bills`, `leads-and-sales`, `forms-and-paperwork`, `finding-information` or `marketing-content` |
+| `area` | The "where does your team lose time" button it belongs to: `phone-and-email`, `invoices-and-bills`, `leads-and-sales`, `forms-and-paperwork`, `finding-information`, `marketing-content` or `reports-and-spreadsheets` |
 | `good_fit` | Which businesses it suits. The AI reads this to judge the fit |
 | `not_a_fit` | When not to suggest it, so the AI doesn't stretch |
 | `signals` | At least 2 words or phrases a visitor might use, such as "invoices" or "chasing forms" |

@@ -37,6 +37,7 @@ const AREAS = {
   'forms-and-paperwork': 'Forms & paperwork',
   'finding-information': 'Finding information',
   'marketing-content': 'Marketing content',
+  'reports-and-spreadsheets': 'Reports & spreadsheets',
 };
 
 const FROM = 'umu71zvgjf@airoapp.ai'; // see contact.js for why this sender

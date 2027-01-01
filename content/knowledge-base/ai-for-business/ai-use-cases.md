@@ -1,12 +1,12 @@
 ---
-title: "7 AI use cases that pay off for small and medium businesses"
+title: "8 AI use cases that pay off for small and medium businesses"
 section: start
 order: 1
-summary: "Most businesses don't need a grand AI strategy to start. These seven uses pay for themselves fastest, and they all share the same basic design."
+summary: "Most businesses don't need a grand AI strategy to start. These eight uses pay for themselves fastest, and they all share the same basic design."
 updated: 2027-01-01
 ---
 
-## The seven at a glance
+## The eight at a glance
 
 These are the uses we see pay back most reliably for businesses with roughly 10 to 250 people. Each one takes work people already do every day, at volume, and lets AI do the repetitive part while a person keeps control of the decisions.
 
@@ -19,6 +19,7 @@ These are the uses we see pay back most reliably for businesses with roughly 10 
 | [Marketing content production](/knowledge-base/ai-for-business/marketing-content-production/) | Drafts posts, newsletters and pages in your brand voice for an editor to finish | Regular content, small team | 7 months |
 | [Customer onboarding](/knowledge-base/ai-for-business/customer-onboarding/) | Collects and checks customers' forms and documents, chases what's missing, sets them up once approved | Onboarding that involves paperwork | 4–10 months |
 | [Insurance pre-authorizations](/knowledge-base/ai-for-business/insurance-pre-authorizations/) | Drafts insurers' pre-authorization requests from the chart, tracks them and drafts appeals, with staff submitting every one | Dental and medical practices sending 50+ requests a month | 5–12 months |
+| [Connected operations dashboard](/knowledge-base/ai-for-business/connected-operations-dashboard/) | Joins sales, stock and accounting data into one dashboard with alerts and a daily briefing, and lets staff act in each system from there | Businesses running on Shopify, Fishbowl, QuickBooks and similar | 6–15 months |
 
 \*From the worked examples in each article. Your numbers will differ: each article shows the assumptions so you can swap in your own.
 
@@ -34,9 +35,9 @@ If a task fails one of these, it can still be a good AI project, but it isn't th
 
 ## They all share one design
 
-Look at the seven architecture diagrams and the same shape appears each time:
+Look at the eight architecture diagrams and the same shape appears each time:
 
-1. **Inputs** arrive: a question, an invoice, an enquiry, a document, a new customer, a planned treatment.
+1. **Inputs** arrive: a question, an invoice, an enquiry, a document, a new customer, a planned treatment, a change in stock.
 2. **Your own data** is looked up: help articles, supplier lists, past posts. The AI answers from your information, not from general knowledge.
 3. **The AI step** does one well-defined job: answer, extract, sort, draft.
 4. **Checks** catch problems: validation rules, confidence scores, permission checks.
@@ -48,7 +49,7 @@ That's good news. The second project reuses most of the first one's foundations:
 
 ## What they cost and what they return
 
-Here are the seven worked examples side by side. Each assumes a business with about 25 staff and a fully loaded staff cost of $40 an hour ($50 for marketing). The [ROI guide](/knowledge-base/ai-for-business/how-to-work-out-ai-roi/) explains the method.
+Here are the eight worked examples side by side. Each assumes a business with about 25 staff and a fully loaded staff cost of $40 an hour ($50 for marketing). The [ROI guide](/knowledge-base/ai-for-business/how-to-work-out-ai-roi/) explains the method.
 
 | Use case | One-time build | Monthly benefit | Monthly running cost | Net per month | Payback | First-year ROI |
 |---|---|---|---|---|---|---|
@@ -62,6 +63,8 @@ Here are the seven worked examples side by side. Each assumes a business with ab
 | Customer onboarding (plus 1 more customer kept every 2 months) | $12,000 | $3,100 | $320 | $2,780 | 4.3 months | +178% |
 | Insurance pre-authorizations (time saved only) | $15,000 | $1,600 | $316 | $1,284 | 11.7 months | +3% |
 | Insurance pre-authorizations (plus 2 more treatment plans a month) | $15,000 | $3,200 | $316 | $2,884 | 5.2 months | +131% |
+| Connected operations dashboard (time saved only) | $20,000 | $1,800 | $480 | $1,320 | 15.2 months | −21% |
+| Connected operations dashboard (plus stockouts prevented) | $20,000 | $3,800 | $480 | $3,320 | 6.0 months | +99% |
 
 Two things stand out:
 

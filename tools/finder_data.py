@@ -26,6 +26,7 @@ AREAS = {
     "forms-and-paperwork": "Forms & paperwork",
     "finding-information": "Finding information",
     "marketing-content": "Marketing content",
+    "reports-and-spreadsheets": "Reports & spreadsheets",
 }
 
 TEXT = ("good_fit", "not_a_fit")

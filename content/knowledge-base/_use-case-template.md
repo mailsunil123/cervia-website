@@ -5,7 +5,7 @@ order: 7
 summary: "The problem this solves, in one or two sentences."
 updated: 2027-01-01
 finder:
-  area: phone-and-email   # phone-and-email, invoices-and-bills, leads-and-sales, forms-and-paperwork, finding-information or marketing-content
+  area: phone-and-email   # phone-and-email, invoices-and-bills, leads-and-sales, forms-and-paperwork, finding-information, marketing-content or reports-and-spreadsheets
   good_fit: "Which businesses this suits, and the sign that they need it."
   not_a_fit: "When not to suggest it."
   signals: ["words a visitor might use", "another phrase", "a third"]
