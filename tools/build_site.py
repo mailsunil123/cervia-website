@@ -95,7 +95,8 @@ page = f"""<!doctype html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Cervia — Software development, AI &amp; consulting</title>
-<meta name="description" content="Cervia designs, builds and ships custom software, AI and automation solutions, and offers senior technical consulting.">
+<meta name="description" content="Cervia designs, builds and ships custom software, AI and automation solutions, with 20 years of software design and delivery experience. Based in Duarte, Los Angeles County, California.">
+<script type="application/ld+json">{{"@context":"https://schema.org","@type":"ProfessionalService","name":"Cervia","legalName":"Cervia AI LLC","url":"https://cervia.ai/","email":"support@cervia.ai","logo":"https://cervia.ai/icon-512.png","description":"Software development, AI and automation, and technical consulting.","address":{{"@type":"PostalAddress","addressLocality":"Duarte","addressRegion":"CA","addressCountry":"US"}},"areaServed":"US"}}</script>
 <meta property="og:title" content="Cervia — Software development, AI &amp; consulting">
 <meta property="og:description" content="We design, build and ship software that moves your business forward.">
 <meta property="og:image" content="https://cervia.ai/icon-512.png">
