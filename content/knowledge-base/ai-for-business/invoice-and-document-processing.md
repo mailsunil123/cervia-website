@@ -4,6 +4,26 @@ section: use-cases
 order: 2
 summary: "Someone types the details of every invoice, receipt or form into your systems by hand. It's slow, error-prone, and the backlog grows every month-end."
 updated: 2026-12-30
+finder:
+  area: invoices-and-bills
+  good_fit: Businesses that key in hundreds of supplier invoices, receipts, purchase orders or similar documents a month.
+  not_a_fit: Businesses with only a few dozen invoices a month, or that already receive all bills as structured data from their suppliers.
+  signals:
+  - invoices
+  - receipts
+  - bills
+  - data entry
+  - accounts payable
+  - bookkeeping
+  - purchase orders
+  - paperwork
+  roi:
+    example_team_size: 25
+    hours_saved_per_month: 105
+    hourly_rate: 40
+    running_cost_per_month: 280
+    build_cost: 15000
+    scales_with_team: false
 ---
 
 ## At a glance

@@ -4,6 +4,26 @@ section: use-cases
 order: 1
 summary: "Customers wait for answers to the same questions again and again, and your team spends its day repeating itself instead of solving the hard problems."
 updated: 2026-12-30
+finder:
+  area: phone-and-email
+  good_fit: Businesses that get hundreds of customer emails, chats or calls a month, many of them the same questions about hours, orders, bookings, returns or prices.
+  not_a_fit: Businesses with only a handful of customer questions a month, or where nearly every question needs a person's judgement, such as complex legal or medical advice.
+  signals:
+  - customer emails
+  - same questions
+  - support inbox
+  - phone calls
+  - live chat
+  - returns
+  - order status
+  - front desk
+  roi:
+    example_team_size: 25
+    hours_saved_per_month: 90
+    hourly_rate: 40
+    running_cost_per_month: 500
+    build_cost: 20000
+    scales_with_team: false
 ---
 
 ## At a glance

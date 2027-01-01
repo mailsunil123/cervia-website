@@ -4,6 +4,26 @@ section: use-cases
 order: 4
 summary: "Staff spend hours each week hunting for policies, procedures, past proposals and answers that already exist somewhere in your documents, or interrupting the one person who knows."
 updated: 2026-12-30
+finder:
+  area: finding-information
+  good_fit: Teams of about 10 or more who spend time searching shared drives, policies, manuals or past work, or asking the same colleagues the same questions.
+  not_a_fit: Very small teams where everyone already knows where everything is, or businesses with little written material to search.
+  signals:
+  - finding information
+  - policies
+  - procedures
+  - shared drive
+  - manuals
+  - training new staff
+  - knowledge
+  - asking colleagues
+  roi:
+    example_team_size: 25
+    hours_saved_per_month: 54.17
+    hourly_rate: 40
+    running_cost_per_month: 576
+    build_cost: 15000
+    scales_with_team: true
 ---
 
 ## At a glance

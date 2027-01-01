@@ -8,6 +8,7 @@ Output:   public/knowledge-base/index.html                     home (topics + se
           public/knowledge-base/<topic>/<article>/index.html   article page
           public/knowledge-base/search-index.json              search data
           public/sitemap.xml                                   all public pages
+          data/use-cases.json                                  use cases for the AI opportunity finder
 
 Run:  python3 tools/build_kb.py            (needs: pip install markdown pyyaml)
 """
@@ -22,6 +23,9 @@ import sys
 
 import markdown
 import yaml
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import finder_data  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CONTENT = os.path.join(ROOT, "content", "knowledge-base")
@@ -60,6 +64,9 @@ def load():
                     problems.append(f"{path}: front matter needs `{key}`")
             if a.get("section") not in t["section_ids"]:
                 problems.append(f"{path}: section `{a.get('section')}` is not one of {t['section_ids']} (topics.yaml)")
+            sec = next((s for s in t.get("sections", []) if s["id"] == a.get("section")), {})
+            if sec.get("finder"):
+                problems += finder_data.check(path, a)
             if not re.fullmatch(r"[a-z0-9]+(-[a-z0-9]+)*", a["id"]):
                 problems.append(f"{path}: file name must be lowercase-words-with-dashes")
             a["order"] = a.get("order", 999)
@@ -353,6 +360,12 @@ def build():
             urls.append(a["url"])
             index.append({"title": a["title"], "summary": a["summary"], "topic": t["title"],
                           "section": a["section_title"], "url": a["url"], "text": a["text"][:4000]})
+    uses = finder_data.export(topics)
+    os.makedirs(os.path.join(ROOT, "data"), exist_ok=True)
+    open(os.path.join(ROOT, "data", "use-cases.json"), "w", encoding="utf-8").write(json.dumps(uses, ensure_ascii=False, indent=2) + "\n")
+    for u in uses:
+        w = u["worked_example"]
+        print(f"  finder: {u['title']:<40} net ${w['net_per_month']:>6,}/mo  payback {w['payback_months']} mo")
     write("search-index.json", json.dumps(index, ensure_ascii=False, separators=(",", ":")))
 
     # Privacy policy (content/privacy.md) -> public/privacy/index.html

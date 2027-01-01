@@ -4,6 +4,26 @@ section: use-cases
 order: 6
 summary: "New customers say yes, then wait weeks while you chase forms, documents and signatures by email. Some lose patience and leave before the work even starts."
 updated: 2026-12-30
+finder:
+  area: forms-and-paperwork
+  good_fit: Businesses that take on new clients, patients or customers regularly and spend hours collecting forms, documents and signatures from each one.
+  not_a_fit: Businesses with few new customers a year, or where signing up is already a simple online checkout.
+  signals:
+  - onboarding
+  - new clients
+  - new patients
+  - intake forms
+  - paperwork
+  - documents
+  - signatures
+  - chasing forms
+  roi:
+    example_team_size: 25
+    hours_saved_per_month: 40
+    hourly_rate: 40
+    running_cost_per_month: 320
+    build_cost: 12000
+    scales_with_team: false
 ---
 
 ## At a glance

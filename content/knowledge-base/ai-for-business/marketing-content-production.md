@@ -4,6 +4,26 @@ section: use-cases
 order: 5
 summary: "Your small team can't keep up with the blog posts, newsletters and social media you know you should be publishing, so it happens in bursts or not at all."
 updated: 2026-12-30
+finder:
+  area: marketing-content
+  good_fit: Businesses that regularly produce blog posts, social media posts, newsletters or product descriptions and find it slow to keep up.
+  not_a_fit: Businesses that do little marketing content, or whose content must be written entirely by a named expert.
+  signals:
+  - marketing
+  - social media
+  - blog posts
+  - newsletter
+  - content
+  - product descriptions
+  - SEO
+  - posting regularly
+  roi:
+    example_team_size: 25
+    hours_saved_per_month: 17.1
+    hourly_rate: 50
+    running_cost_per_month: 160
+    build_cost: 5000
+    scales_with_team: false
 ---
 
 ## At a glance

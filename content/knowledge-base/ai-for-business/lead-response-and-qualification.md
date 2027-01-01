@@ -4,6 +4,26 @@ section: use-cases
 order: 3
 summary: "New enquiries sit for hours before anyone replies, good leads go cold, and your salespeople waste time on spam and poor fits."
 updated: 2026-12-30
+finder:
+  area: leads-and-sales
+  good_fit: Businesses that get a steady flow of enquiries from their website, email or ads and lose some because nobody replies quickly enough.
+  not_a_fit: Businesses that win nearly all work through a few long-standing relationships, or get only a few enquiries a month.
+  signals:
+  - new leads
+  - enquiries
+  - quotes
+  - slow to reply
+  - sales
+  - web form
+  - follow up
+  - booking requests
+  roi:
+    example_team_size: 25
+    hours_saved_per_month: 30
+    hourly_rate: 40
+    running_cost_per_month: 160
+    build_cost: 10000
+    scales_with_team: false
 ---
 
 ## At a glance

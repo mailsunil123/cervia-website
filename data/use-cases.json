@@ -1,0 +1,194 @@
+[
+  {
+    "id": "customer-support-assistant",
+    "title": "Customer support assistant",
+    "summary": "Customers wait for answers to the same questions again and again, and your team spends its day repeating itself instead of solving the hard problems.",
+    "url": "/knowledge-base/ai-for-business/customer-support-assistant/",
+    "area": "phone-and-email",
+    "area_label": "Phone & email questions",
+    "good_fit": "Businesses that get hundreds of customer emails, chats or calls a month, many of them the same questions about hours, orders, bookings, returns or prices.",
+    "not_a_fit": "Businesses with only a handful of customer questions a month, or where nearly every question needs a person's judgement, such as complex legal or medical advice.",
+    "signals": [
+      "customer emails",
+      "same questions",
+      "support inbox",
+      "phone calls",
+      "live chat",
+      "returns",
+      "order status",
+      "front desk"
+    ],
+    "roi": {
+      "example_team_size": 25,
+      "hours_saved_per_month": 90,
+      "hourly_rate": 40,
+      "running_cost_per_month": 500,
+      "build_cost": 20000,
+      "scales_with_team": false
+    },
+    "worked_example": {
+      "net_per_month": 3100,
+      "payback_months": 6.5
+    }
+  },
+  {
+    "id": "invoice-and-document-processing",
+    "title": "Invoice and document processing",
+    "summary": "Someone types the details of every invoice, receipt or form into your systems by hand. It's slow, error-prone, and the backlog grows every month-end.",
+    "url": "/knowledge-base/ai-for-business/invoice-and-document-processing/",
+    "area": "invoices-and-bills",
+    "area_label": "Invoices & bills",
+    "good_fit": "Businesses that key in hundreds of supplier invoices, receipts, purchase orders or similar documents a month.",
+    "not_a_fit": "Businesses with only a few dozen invoices a month, or that already receive all bills as structured data from their suppliers.",
+    "signals": [
+      "invoices",
+      "receipts",
+      "bills",
+      "data entry",
+      "accounts payable",
+      "bookkeeping",
+      "purchase orders",
+      "paperwork"
+    ],
+    "roi": {
+      "example_team_size": 25,
+      "hours_saved_per_month": 105,
+      "hourly_rate": 40,
+      "running_cost_per_month": 280,
+      "build_cost": 15000,
+      "scales_with_team": false
+    },
+    "worked_example": {
+      "net_per_month": 3920,
+      "payback_months": 3.8
+    }
+  },
+  {
+    "id": "lead-response-and-qualification",
+    "title": "Lead response and qualification",
+    "summary": "New enquiries sit for hours before anyone replies, good leads go cold, and your salespeople waste time on spam and poor fits.",
+    "url": "/knowledge-base/ai-for-business/lead-response-and-qualification/",
+    "area": "leads-and-sales",
+    "area_label": "New leads & sales",
+    "good_fit": "Businesses that get a steady flow of enquiries from their website, email or ads and lose some because nobody replies quickly enough.",
+    "not_a_fit": "Businesses that win nearly all work through a few long-standing relationships, or get only a few enquiries a month.",
+    "signals": [
+      "new leads",
+      "enquiries",
+      "quotes",
+      "slow to reply",
+      "sales",
+      "web form",
+      "follow up",
+      "booking requests"
+    ],
+    "roi": {
+      "example_team_size": 25,
+      "hours_saved_per_month": 30,
+      "hourly_rate": 40,
+      "running_cost_per_month": 160,
+      "build_cost": 10000,
+      "scales_with_team": false
+    },
+    "worked_example": {
+      "net_per_month": 1040,
+      "payback_months": 9.6
+    }
+  },
+  {
+    "id": "internal-knowledge-assistant",
+    "title": "Internal knowledge assistant",
+    "summary": "Staff spend hours each week hunting for policies, procedures, past proposals and answers that already exist somewhere in your documents, or interrupting the one person who knows.",
+    "url": "/knowledge-base/ai-for-business/internal-knowledge-assistant/",
+    "area": "finding-information",
+    "area_label": "Finding information",
+    "good_fit": "Teams of about 10 or more who spend time searching shared drives, policies, manuals or past work, or asking the same colleagues the same questions.",
+    "not_a_fit": "Very small teams where everyone already knows where everything is, or businesses with little written material to search.",
+    "signals": [
+      "finding information",
+      "policies",
+      "procedures",
+      "shared drive",
+      "manuals",
+      "training new staff",
+      "knowledge",
+      "asking colleagues"
+    ],
+    "roi": {
+      "example_team_size": 25,
+      "hours_saved_per_month": 54.17,
+      "hourly_rate": 40,
+      "running_cost_per_month": 576,
+      "build_cost": 15000,
+      "scales_with_team": true
+    },
+    "worked_example": {
+      "net_per_month": 1591,
+      "payback_months": 9.4
+    }
+  },
+  {
+    "id": "marketing-content-production",
+    "title": "Marketing content production",
+    "summary": "Your small team can't keep up with the blog posts, newsletters and social media you know you should be publishing, so it happens in bursts or not at all.",
+    "url": "/knowledge-base/ai-for-business/marketing-content-production/",
+    "area": "marketing-content",
+    "area_label": "Marketing content",
+    "good_fit": "Businesses that regularly produce blog posts, social media posts, newsletters or product descriptions and find it slow to keep up.",
+    "not_a_fit": "Businesses that do little marketing content, or whose content must be written entirely by a named expert.",
+    "signals": [
+      "marketing",
+      "social media",
+      "blog posts",
+      "newsletter",
+      "content",
+      "product descriptions",
+      "SEO",
+      "posting regularly"
+    ],
+    "roi": {
+      "example_team_size": 25,
+      "hours_saved_per_month": 17.1,
+      "hourly_rate": 50,
+      "running_cost_per_month": 160,
+      "build_cost": 5000,
+      "scales_with_team": false
+    },
+    "worked_example": {
+      "net_per_month": 695,
+      "payback_months": 7.2
+    }
+  },
+  {
+    "id": "customer-onboarding",
+    "title": "Customer onboarding",
+    "summary": "New customers say yes, then wait weeks while you chase forms, documents and signatures by email. Some lose patience and leave before the work even starts.",
+    "url": "/knowledge-base/ai-for-business/customer-onboarding/",
+    "area": "forms-and-paperwork",
+    "area_label": "Forms & paperwork",
+    "good_fit": "Businesses that take on new clients, patients or customers regularly and spend hours collecting forms, documents and signatures from each one.",
+    "not_a_fit": "Businesses with few new customers a year, or where signing up is already a simple online checkout.",
+    "signals": [
+      "onboarding",
+      "new clients",
+      "new patients",
+      "intake forms",
+      "paperwork",
+      "documents",
+      "signatures",
+      "chasing forms"
+    ],
+    "roi": {
+      "example_team_size": 25,
+      "hours_saved_per_month": 40,
+      "hourly_rate": 40,
+      "running_cost_per_month": 320,
+      "build_cost": 12000,
+      "scales_with_team": false
+    },
+    "worked_example": {
+      "net_per_month": 1280,
+      "payback_months": 9.4
+    }
+  }
+]
