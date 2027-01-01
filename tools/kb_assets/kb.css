@@ -176,7 +176,7 @@ footer a:hover{color:var(--ink)}
   html{scroll-padding-top:80px}
   .wrap{padding:0 20px}
   .kb-bar-inner{padding:10px 20px;gap:12px}
-  .links a:not(.cta){display:none}
+  .links a:not(.cta):not(.ask){display:none}
   .layout,.layout.has-toc{grid-template-columns:minmax(0,1fr);gap:20px;padding-top:16px}
   .side{position:static;max-height:none;overflow:visible;padding:0}
   .side-details{background:#fff;border:1px solid var(--line);border-radius:12px}
@@ -242,3 +242,5 @@ footer a:hover{color:var(--ink)}
 @media (prefers-reduced-motion:reduce){.f-loading .sk{animation:none}}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 .f-go .arrow{color:#fff}
+.links .ask{display:inline-flex;align-items:center;gap:6px;color:var(--accent);border:1.5px solid var(--accent);padding:9.5px 15px;border-radius:10px;font-weight:600}
+.links .ask:hover,.links .ask.current{background:var(--accent-soft);color:var(--accent)}

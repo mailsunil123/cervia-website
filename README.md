@@ -75,6 +75,6 @@ Settings in Airo (Settings → environment variables / secrets):
 
 Check a deployment: `GET /api/opportunity/status` returns `{ aiConfigured, useCases }`.
 
-The page is hidden until launch: it works at its address but has `noindex`, isn't in the sitemap and
-isn't linked. To launch, set `FINDER_LIVE = True` in `tools/build_kb.py`, link it from the home page,
-rebuild, commit and publish.
+The page is live: "Ask Cervia" in the top menu links to it, and it's in the sitemap. To hide it again,
+set `FINDER_LIVE = False` in `tools/build_kb.py` (adds `noindex`, drops it from the sitemap) and remove
+the "Ask Cervia" links from `design/Main.dc.html` and `page()` in `tools/build_kb.py`.

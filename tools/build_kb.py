@@ -155,6 +155,7 @@ def page(title, description, canonical, body, *, search_bar=True, extra_head="",
 <a href="/" class="brand" aria-label="Cervia home">{LOGO}Cervia</a>
 <div class="links">
 <a href="/#services">Services</a><a href="/#ai">AI &amp; automation</a><a href="/#process">How we work</a><a href="{BASE}"{' class="current"' if current == "kb" else ""}>Knowledge base</a>
+<a href="/ai-opportunity-finder/" class="ask{' current' if current == 'finder' else ''}"{' aria-current="page"' if current == 'finder' else ''}><svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z" fill="currentColor"></path></svg>Ask Cervia</a>
 <a href="/#contact" class="cta">Contact us</a>
 </div></nav></div></header>
 {bar}
@@ -402,7 +403,7 @@ def build():
 # ---------------------------------------------------------------- AI opportunity finder page
 # False: the page works at its address but asks search engines not to list it and isn't in the
 # sitemap or linked from the site. Set True once ANTHROPIC_API_KEY is set in Airo.
-FINDER_LIVE = False
+FINDER_LIVE = True
 FINDER_EXAMPLES = [
     ("Dental practice, 8 staff", "We’re a dental practice in Arcadia with 8 staff. The front desk spends hours on the phone, chasing new-patient forms and insurance pre-authorizations."),
     ("Accounting firm, 12 staff", "Accounting firm with 12 staff. We onboard about 20 new clients a month and key in a lot of invoices and receipts."),
@@ -455,7 +456,7 @@ def write_finder_page(uses):
 <script src="{BASE}finder.js" defer></script>"""
     robots = "" if FINDER_LIVE else '<meta name="robots" content="noindex">'
     html_out = page("AI opportunity finder | Cervia", "Describe your business and see where AI could save you time and money, with a rough idea of the return.",
-                    "/ai-opportunity-finder/", body, search_bar=False, cta=False, current="", extra_head=robots)
+                    "/ai-opportunity-finder/", body, search_bar=False, cta=False, current="finder", extra_head=robots)
     os.makedirs(os.path.join(PUBLIC, "ai-opportunity-finder"), exist_ok=True)
     open(os.path.join(PUBLIC, "ai-opportunity-finder", "index.html"), "w", encoding="utf-8").write(html_out)
 
