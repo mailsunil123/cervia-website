@@ -1,10 +1,10 @@
 {
-  "total": 39,
+  "total": 44,
   "articles": [
     {
-      "title": "Start with purpose",
-      "summary": "You announce a new platform, process or reorganisation, explain exactly what will change, and the team greets it with shrugs or resistance.",
-      "url": "/knowledge-base/leadership/start-with-purpose/",
+      "title": "Technology budgets and reporting to the board",
+      "summary": "The technology budget is seen as a cost to cut, tech debt is a word the executive team has learned to ignore, and board updates are a list of projects nobody outside engineering can judge.",
+      "url": "/knowledge-base/leadership/technology-budgets-and-board-reporting/",
       "topic": "Leadership"
     },
     {

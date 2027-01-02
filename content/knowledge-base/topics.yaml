@@ -87,3 +87,6 @@
     - id: change
       title: Leading change
       summary: Explaining why, and making organisational change stick.
+    - id: organisation
+      title: Running an engineering organisation
+      summary: "Measuring delivery, scaling teams, budgets, regulation and AI adoption, the work of a head of engineering."
